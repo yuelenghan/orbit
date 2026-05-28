@@ -1,0 +1,6 @@
+{
+  "name": "sonarqube-skill",
+  "version": "1.0.5",
+  "author": "Orbit contributors",
+  "type": "module"
+}

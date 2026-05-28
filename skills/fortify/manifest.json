@@ -1,0 +1,46 @@
+{
+  "version": "1.0.17",
+  "commitSha": "a4732411f4d886133fa840ec95cdae93a19c80d8",
+  "files": {
+    "app/dist/cli.js": {
+      "sha256": "e2ae14c6d6bba3167a0886ff6ac283ce5ebff67d2d4feba1bca3f0308c536a3c"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "0fd560248f62750596f40e054421734c86e3f07858763bb6a83322b63f873566"
+    },
+    "assets/version.json": {
+      "sha256": "a3a84be592c51815a1a7cd4587cfae06536d11944e0b4cd74fea4430b593243d"
+    },
+    "bin/fortify": {
+      "sha256": "09be96e813dff66bda550aaae297d3609d276621f3147e46e8cee7b8a74c5c55"
+    },
+    "bin/fortify.cmd": {
+      "sha256": "4bcfb255696e27f1598ed310a353520e5e099bca9eea6405d52fdc441cfabfa8"
+    },
+    "examples/common-workflows.md": {
+      "sha256": "2b6490ddb318b40d56551e0d909632996cbd2c64861a19cf448aff60d8d07187"
+    },
+    "LICENSES/NOTICE.txt": {
+      "sha256": "317de0538c266f81f5470caaa733fa47a2a3c0590242755b10504aa857fae047"
+    },
+    "package.json": {
+      "sha256": "4fdb8070b0b15c00974caf99a89bd31156e4908a363d03d27b6e6bb6a2bbed54"
+    },
+    "README.txt": {
+      "sha256": "78f522666710eedc8a61de5bd24af5509f85d4d26644a7a214e3d3a7482b2655"
+    },
+    "references/api-coverage-baseline.json": {
+      "sha256": "8601455cdf8c5a5bfd62f05ea80024586fd506f616dfda592549c8569df05ac3"
+    },
+    "references/commands.md": {
+      "sha256": "3260516feac4894857508430a35d07d40d56c3d05ff3cf4661d2c211f16b1778"
+    },
+    "references/usage.md": {
+      "sha256": "94473e0d2f30cfe25d16a40012981a109b5c9bd3a0211a916505cccf9e05ea48"
+    },
+    "SKILL.md": {
+      "sha256": "c60dc5a85990b0e723c84c7fc808875ca0e9383187dff33c18f75f9825a6b523"
+    }
+  },
+  "author": "Orbit contributors"
+}

@@ -1,0 +1,8 @@
+.DS_Store
+.worktrees/
+.claude/
+.playwright-mcp/
+node_modules/
+*.tsbuildinfo
+docs/
+*.html

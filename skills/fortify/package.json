@@ -1,0 +1,8 @@
+{
+  "name": "fortify",
+  "type": "module",
+  "version": "1.0.17",
+  "author": "Orbit contributors",
+  "description": "Packaged Fortify skill metadata",
+  "commitSha": "a4732411f4d886133fa840ec95cdae93a19c80d8"
+}

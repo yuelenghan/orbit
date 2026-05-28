@@ -1,0 +1,54 @@
+{
+  "name": "jenkins",
+  "version": "1.0.1",
+  "authentication": {
+    "mode": "http-basic-api-token",
+    "fields": [
+      "baseUrl",
+      "user",
+      "token"
+    ]
+  },
+  "commands": {
+    "job list": {
+      "method": "GET",
+      "path_template": "/api/json?tree=jobs[name,fullName,url,color,_class]"
+    },
+    "job get": {
+      "method": "GET",
+      "path_template": "/job/{jobPath}/api/json?tree=name,fullName,fullDisplayName,displayName,description,url,buildable,inQueue,color,nextBuildNumber,lastBuild[number,url,result,building],lastCompletedBuild[number,url,result],lastSuccessfulBuild[number,url,result],lastFailedBuild[number,url,result],healthReport[description,score]"
+    },
+    "job build": {
+      "method": "POST",
+      "path_template": "/job/{jobPath}/build"
+    },
+    "job build-with-params": {
+      "method": "POST",
+      "path_template": "/job/{jobPath}/buildWithParameters"
+    },
+    "build get": {
+      "method": "GET",
+      "path_template": "/job/{jobPath}/{buildNumber}/api/json?tree=id,number,url,result,building,displayName,fullDisplayName,description,duration,estimatedDuration,timestamp,queueId,keepLog,artifacts[fileName,relativePath]"
+    },
+    "build console": {
+      "method": "GET",
+      "path_template": "/job/{jobPath}/{buildNumber}/consoleText"
+    },
+    "queue list": {
+      "method": "GET",
+      "path_template": "/queue/api/json?tree=items[id,why,blocked,buildable,stuck,task[name,url,color],params,inQueueSince,cancelled,executable[number,url]]"
+    },
+    "queue get": {
+      "method": "GET",
+      "path_template": "/queue/item/{id}/api/json?tree=id,why,blocked,buildable,stuck,task[name,url,color],params,inQueueSince,cancelled,executable[number,url]"
+    },
+    "queue cancel": {
+      "method": "POST",
+      "path_template": "/queue/cancelItem?id={id}"
+    },
+    "system info": {
+      "method": "GET",
+      "path_template": "/api/json?tree=mode,nodeDescription,numExecutors,quietingDown,useCrumbs,primaryView[name,url],views[name,url],jobs[name,fullName,url,color]"
+    }
+  }
+}

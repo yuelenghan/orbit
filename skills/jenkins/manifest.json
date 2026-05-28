@@ -1,0 +1,106 @@
+{
+  "version": "1.0.1",
+  "commitSha": "unknown",
+  "generatedAt": "2026-05-26T09:09:19.885Z",
+  "files": {
+    "LICENSES/NOTICE.txt": {
+      "sha256": "84559238db2881807c398f73381600d1d0b5435250b8f5fe08c3f9d761235935"
+    },
+    "README.txt": {
+      "sha256": "79afb5b0af20e026e2a90f98107720dc209e3dfda5d2e0981a2e9e952aa968f7"
+    },
+    "SKILL.md": {
+      "sha256": "477134f6e40b0ff229f907426fdd867045cebc033e7b3697e780534ffd51ed0f"
+    },
+    "app/dist/cli.js": {
+      "sha256": "e010d1b864bb734e2fb1a3025ca4709b771d09274ceb3f2d850deda7fb7ec848"
+    },
+    "app/dist/commands/build.js": {
+      "sha256": "321e0931bf155ea7a36279f18c7f1ce6a5627ee1c56848d955ad984d237c661c"
+    },
+    "app/dist/commands/config.js": {
+      "sha256": "b3a2a47e2fd9e338f902b7c47b8faea5dcd1d850c54515dc508d5547172361b9"
+    },
+    "app/dist/commands/job.js": {
+      "sha256": "dab14a5553816d9418907ee590a6f9f1fb2ce01ef1e34a7b6f6fe7d323e7f74c"
+    },
+    "app/dist/commands/queue.js": {
+      "sha256": "657dfd4512ef7301145fd798fe260b62a311085bfe3f676fe2ad16de68dc92e2"
+    },
+    "app/dist/commands/runtime.js": {
+      "sha256": "c6cef8dc914fa4164d75638c5bdf4a24c7e38c57eb966a616e87fec4e747ddba"
+    },
+    "app/dist/commands/system.js": {
+      "sha256": "1d12367806080085915cc36bf29f91f4bafcd61a70eb68a97b80635a2713e614"
+    },
+    "app/dist/config/env.js": {
+      "sha256": "ea718fa83999699f5a11fdfa1e80fc180c3cea68ebfc789680ac284e6c48c9dc"
+    },
+    "app/dist/config/store.js": {
+      "sha256": "96a3f941b763e76efb8e8d211f4c7d4df7947eb5b1bd88c3bf92632421018358"
+    },
+    "app/dist/jenkins/client.js": {
+      "sha256": "7ca9cea5463efdf60afda7cf21cfe5a3fe0539c5c8b73b5a35593fc0c1eaa9e4"
+    },
+    "app/dist/jenkins/http.js": {
+      "sha256": "e5475a93a580363fbe307d0672be46e06cd718316aea58430f390a19c5bbeaba"
+    },
+    "app/dist/lib/cli-helpers.js": {
+      "sha256": "0fe10494903cc8a3b89656c5043e633be4994d5221786ebbefb8953c3f0ee990"
+    },
+    "app/dist/lib/errors.js": {
+      "sha256": "dedd1a74bc062d52cecf97f6ad5f9fb9bb51acc08790f5ec147b614d04b91826"
+    },
+    "app/dist/lib/jenkins-paths.js": {
+      "sha256": "9a69c6496affc7127db01e6d573850a7cc8c1f9149447d32169922fc5bd24d20"
+    },
+    "app/dist/lib/output.js": {
+      "sha256": "493bf7b2eb842a32664253a4f6a476b6e1f68713a51a92ef32f8e8d640f69c1d"
+    },
+    "app/dist/lib/package-version.js": {
+      "sha256": "75c8e2f812cd1cbdf82ce065b0f2b2aafba55ea1d187dfed579a54a6dc2ff017"
+    },
+    "app/dist/runtime/metadata.js": {
+      "sha256": "a29076988b3b718a9cab2491d5987e99f9e7abaa061141917d877a3ef6736e3f"
+    },
+    "app/dist/services/build-service.js": {
+      "sha256": "1003a47c5bf437f22a693be4b7cc4f2e38ca321f64a017973a966929e23d9061"
+    },
+    "app/dist/services/job-service.js": {
+      "sha256": "5bbd90ae3cd32076a79b939ad234f2a2de9f16b65cc8b4aefbeca5b007a633d2"
+    },
+    "app/dist/services/queue-service.js": {
+      "sha256": "9129555389f4bf5c65591d6a7c700b9249e474be00d5303e94989367f9036024"
+    },
+    "app/dist/services/system-service.js": {
+      "sha256": "634e5c5f430ff24f8c30a15d92efc6231397eb476142b12d17ec296656dbf7a8"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "a2a848465fac60218c5f46880f97525da7b45bb88c7cd5d3209a6f3bdf07a2f9"
+    },
+    "assets/version.json": {
+      "sha256": "8a496822516fe894cfc7967185d206d25d569a2b9a90281aed04f66af8d3adb1"
+    },
+    "bin/jenkins": {
+      "sha256": "93d0f40dd910e7f7403b0e2ef9cf28dab11af46d009dba5002a663071cd6d500"
+    },
+    "bin/jenkins.cmd": {
+      "sha256": "e434ffaf8df435708a3d8a32d6bd6845cb20453e95d06bdbcf4ab5aa82c7f048"
+    },
+    "examples/common-workflows.md": {
+      "sha256": "7c6e2739dacc62b134871160cda972d81741a221de5c3d0313c3893191986a41"
+    },
+    "package.json": {
+      "sha256": "61744b3ba4204a80885f74de2344a2a561917798c4bab5b90a31eec08942db0e"
+    },
+    "references/api-coverage-baseline.json": {
+      "sha256": "6d42a8aa5245d78b52b9f0629d33a3ad698ae30fda93ade77f028341b0107bf0"
+    },
+    "references/commands.md": {
+      "sha256": "e6896adee91571e165041ddeda124fc7a22e874ce1d315655fa1837047cfe7e2"
+    },
+    "references/usage.md": {
+      "sha256": "be2d4429765effe4b777115e6c25b184757bedecbb873f0455c0ba895399812f"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Fortify Usage Policy
+
+- If `CONFIG_MISSING` or `CONFIG_INVALID` is returned, ask the user for `SSC_URL` and `SSC_TOKEN` in the conversation.
+- If the user already provided those values directly, persist them immediately through `config set` before continuing.
+- Persist those values with `fortify config set` before retrying the original request.
+- Do not ask the user to edit `~/.config/fortify/config.json` manually.
+- Do not ask the user to install Node, Java, Python, or Fortify as a prerequisite for the packaged launcher.
+- The published `fortify.zip` currently supports only the `darwin-arm64` runtime target.
+- On `darwin-arm64`, the launcher reuses a compatible system Node first; if unavailable or too old, it bootstraps the packaged Node version into a local cache.
+- On `darwin-arm64`, the launcher reuses a compatible system Java first; if unavailable or too old, it falls back to a bundled JRE only for old packages and otherwise bootstraps the configured Java runtime into the local cache.
+- Query and passthrough commands bootstrap the official `fcli.jar` into the local cache when the jar is not already available.
+- `FORTIFY_RUNTIME_BASE_URL` overrides the default Node runtime mirror, `FORTIFY_JAVA_RUNTIME_URL` overrides the default Java runtime URL, `FORTIFY_FCLI_URL` overrides the default `fcli.jar` URL, and `FORTIFY_RUNTIME_CACHE_DIR` overrides the shared runtime cache directory.
+- On macOS/Linux, prefer `bash "<skill-root>/bin/fortify" ...` so the launcher still works if zip extraction drops execute bits.
+- A fresh `darwin-arm64` user should be able to extract `fortify.zip` and run the packaged launcher without installing Node, Java, Python, or Fortify separately; the first run may download Node, Java, and/or `fcli.jar` if compatible local prerequisites or cached assets are not present.
+- For requests like "all projects with high issues", prefer `fortify query projects --severity "high"` over ad hoc `fcli` loops; it uses a stable packaged aggregation path.
+- If the request asks for SSC inventory data that the structured query surface does not model, use read-only passthrough instead of forcing `query projects`.
+- Use `bash "<skill-root>/bin/fortify" fcli -- ssc app list -o json` for requests like "获取 Fortify 上的所有项目", "列出 Fortify 的全部项目", and creation-time-oriented project inventories.
+- Use `bash "<skill-root>/bin/fortify" fcli -- ssc appversion list -q 'application.name=="sample-service"' --include active,inactive -o json` for requests like "列出某个项目的所有版本".
+- After fetching inventory JSON, sort or filter locally in the agent on fields already returned by SSC, such as `id`, `name`, and `creationDate`.
+- `RUNTIME_MISSING`, `RUNTIME_NOT_EXECUTABLE`, `UNSUPPORTED_PLATFORM`, `AUTH_FAILED`, and `SSC_REQUEST_FAILED` are stable machine-readable blockers.
+- Read passthrough commands run directly.
+- Write passthrough commands return `CONFIRMATION_REQUIRED` until `--allow-write` is provided.
+- Dangerous passthrough commands return `DANGEROUS_CONFIRMATION_REQUIRED` until `--allow-dangerous` is provided.
+- If the structured query omits `--severity`, it falls back to all severities when the stored default filter would otherwise return an empty result.

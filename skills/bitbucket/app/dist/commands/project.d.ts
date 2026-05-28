@@ -1,0 +1,4 @@
+import type { BitbucketClient } from '../bitbucket/client.js';
+export declare const SUPPORTED_PROJECT_ACTIONS: readonly ["list", "get", "create", "update", "delete", "reviewer-group-list", "reviewer-group-create", "reviewer-group-get", "reviewer-group-update", "reviewer-group-delete", "merge-strategy-get", "merge-strategy-set", "auto-decline-get", "auto-decline-set", "auto-decline-delete", "auto-merge-get", "auto-merge-set", "auto-merge-delete", "avatar", "avatar-update", "hook-avatar", "hook-scripts", "hook-script-set", "hook-script-remove", "settings-restriction-get", "settings-restriction-set", "settings-restriction-delete", "settings-restriction-all"];
+export declare function getProjectHelp(action?: string): string;
+export declare function runProjectCommand(argv: string[], client: BitbucketClient): Promise<unknown>;

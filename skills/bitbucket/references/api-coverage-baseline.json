@@ -1,0 +1,5054 @@
+{
+  "version": "bitbucket-data-center-9.4",
+  "meta": {
+    "source_of_truth": [
+      "https://developer.atlassian.com/server/bitbucket/rest/v904/intro/",
+      "https://developer.atlassian.com/server/bitbucket/9.4.swagger.v3.json"
+    ],
+    "inference_rule": "covered=project has same method+path wired today; partial=same family is partially covered or path/method variant needs verification; unknown=no current coverage observed",
+    "notes": [
+      "Paths are normalized to /rest/... form for baseline readability.",
+      "Some plugin-backed families use /rest/<plugin>/latest alongside /rest/api/latest."
+    ]
+  },
+  "declared": {
+    "cli": {
+      "commands": [
+        "repo list",
+        "repo get",
+        "repo create",
+        "repo update",
+        "repo delete",
+        "repo fork",
+        "repo setting-get",
+        "repo setting-create",
+        "repo setting-update",
+        "repo setting-delete",
+        "repo browse",
+        "repo raw",
+        "repo content",
+        "repo file-upsert",
+        "repo files",
+        "repo archive",
+        "repo pr-settings",
+        "repo pr-settings-update",
+        "repo default-reviewer-conditions",
+        "repo default-reviewer-conditions-create",
+        "repo default-reviewer-conditions-update",
+        "repo default-reviewer-conditions-delete",
+        "repo project-default-reviewer-conditions",
+        "repo project-default-reviewer-conditions-create",
+        "repo project-default-reviewer-conditions-update",
+        "repo project-default-reviewer-conditions-delete",
+        "repo required-reviewers",
+        "repo branch-restrictions",
+        "repo branch-restrictions-create",
+        "repo branch-restriction-get",
+        "repo branch-restriction-delete",
+        "repo default-tasks",
+        "repo default-tasks-create",
+        "repo default-tasks-update",
+        "repo default-tasks-delete",
+        "repo default-tasks-clear",
+        "repo diff",
+        "repo diff-path",
+        "repo auto-decline-get",
+        "repo auto-decline-set",
+        "repo auto-decline-delete",
+        "repo auto-merge-get",
+        "repo auto-merge-set",
+        "repo auto-merge-delete",
+        "repo watch",
+        "repo unwatch",
+        "repo label-list",
+        "repo label-add",
+        "repo label-remove",
+        "repo last-modified",
+        "repo last-modified-path",
+        "repo attachment-get",
+        "repo attachment-delete",
+        "repo attachment-metadata-get",
+        "repo attachment-metadata-set",
+        "repo attachment-metadata-delete",
+        "repo reviewer-group-list",
+        "repo reviewer-group-create",
+        "repo reviewer-group-get",
+        "repo reviewer-group-update",
+        "repo reviewer-group-delete",
+        "repo reviewer-group-users",
+        "repo search",
+        "repo readme",
+        "repo contributing",
+        "repo license",
+        "repo forks",
+        "repo project-branch-restriction-get",
+        "repo project-branch-restriction-delete",
+        "repo sync-status",
+        "repo sync-disable",
+        "repo sync",
+        "repo changes",
+        "repo patch",
+        "repo recent-repos",
+        "repo branch-info",
+        "branch list",
+        "branch create",
+        "branch delete",
+        "branch default-get",
+        "branch default-set",
+        "project list",
+        "project get",
+        "project create",
+        "project update",
+        "project delete",
+        "project reviewer-group-list",
+        "project reviewer-group-create",
+        "project reviewer-group-get",
+        "project reviewer-group-update",
+        "project reviewer-group-delete",
+        "project merge-strategy-get",
+        "project merge-strategy-set",
+        "project auto-decline-get",
+        "project auto-decline-set",
+        "project auto-decline-delete",
+        "project auto-merge-get",
+        "project auto-merge-set",
+        "project auto-merge-delete",
+        "tag list",
+        "tag get",
+        "tag create",
+        "tag delete",
+        "commit list",
+        "commit get",
+        "commit changes",
+        "commit comments",
+        "commit comment-create",
+        "commit comment-get",
+        "commit comment-update",
+        "commit comment-delete",
+        "commit pull-requests",
+        "commit build-status",
+        "commit build-status-create",
+        "commit diff-path",
+        "commit diff-stats-summary",
+        "commit merge-base",
+        "compare changes",
+        "compare commits",
+        "compare diff",
+        "compare diff-stats-summary",
+        "pr list",
+        "pr get",
+        "pr comments",
+        "pr activities",
+        "pr commits",
+        "pr create",
+        "pr update",
+        "pr changes",
+        "pr diff",
+        "pr patch",
+        "pr file-diff",
+        "pr review-comment",
+        "pr comment",
+        "pr update-comment",
+        "pr reply-comment",
+        "pr delete-comment",
+        "pr resolve-thread",
+        "pr unresolve-thread",
+        "pr merge-check",
+        "pr build-status",
+        "pr merge",
+        "pr decline",
+        "pr reopen",
+        "pr delete",
+        "pr reviewer-list",
+        "pr reviewer-add",
+        "pr reviewer-add-put",
+        "pr reviewer-remove",
+        "pr participant-read",
+        "pr approve",
+        "pr unapprove",
+        "pr auto-merge-get",
+        "pr auto-merge-enable",
+        "pr auto-merge-disable",
+        "pr blocker-comments",
+        "pr blocker-comment-create",
+        "pr blocker-comment-get",
+        "pr blocker-comment-update",
+        "pr blocker-comment-delete",
+        "pr rebase-check",
+        "pr rebase",
+        "pr diff-path",
+        "pr diff-stats-summary",
+        "pr merge-base",
+        "pr watch",
+        "pr unwatch",
+        "pr participant-add",
+        "pr apply-suggestion",
+        "pr commit-message-suggestion",
+        "pr dashboard-suggestions",
+        "pr dashboard-list",
+        "pr review-get",
+        "pr review-submit",
+        "pr review-discard",
+        "pr inbox",
+        "pr inbox-count",
+        "pr participant-search",
+        "pr comment-react",
+        "pr comment-unreact",
+        "perm global-user-list",
+        "perm global-user-grant",
+        "perm global-user-revoke",
+        "perm global-group-list",
+        "perm global-group-grant",
+        "perm global-group-revoke",
+        "perm global-group-none",
+        "perm global-user-none",
+        "perm project-user-list",
+        "perm project-user-grant",
+        "perm project-user-revoke",
+        "perm project-group-list",
+        "perm project-group-grant",
+        "perm project-group-revoke",
+        "perm repo-user-list",
+        "perm repo-user-grant",
+        "perm repo-user-revoke",
+        "perm repo-group-list",
+        "perm repo-group-grant",
+        "perm repo-group-revoke",
+        "perm repo-user-none",
+        "perm repo-group-none",
+        "perm repo-delete-all",
+        "perm repo-search",
+        "perm project-user-none",
+        "perm project-group-none",
+        "perm project-search",
+        "perm project-delete-all",
+        "perm project-permission-check",
+        "webhook list",
+        "webhook get",
+        "webhook create",
+        "webhook update",
+        "webhook delete",
+        "webhook test",
+        "webhook latest-event",
+        "webhook statistics",
+        "webhook summary",
+        "webhook repo-list",
+        "webhook repo-create",
+        "webhook repo-get",
+        "webhook repo-update",
+        "webhook repo-delete",
+        "webhook repo-search",
+        "webhook repo-test",
+        "webhook repo-latest-event",
+        "hook list",
+        "hook get",
+        "hook enable",
+        "hook disable",
+        "hook script-create",
+        "hook project-list",
+        "hook project-enable",
+        "hook project-disable",
+        "hook script-get",
+        "hook script-update",
+        "hook script-delete",
+        "hook script-content",
+        "hook repo-get",
+        "hook repo-delete",
+        "hook repo-settings-get",
+        "hook repo-settings-update",
+        "build status-list",
+        "build status-create",
+        "build status-delete",
+        "build stats",
+        "build stats-get",
+        "build insight-report-list",
+        "build insight-report-get",
+        "build insight-report-create",
+        "build insight-report-delete",
+        "build insight-annotation-list",
+        "build insight-annotation-create",
+        "build insight-annotation-delete",
+        "build insight-annotation-set",
+        "build required-list",
+        "build required-create",
+        "build required-update",
+        "build required-delete",
+        "build jenkins-trigger",
+        "build trigger",
+        "build deployment-get",
+        "build deployment-create",
+        "build deployment-delete",
+        "auth project-token-list",
+        "auth project-token-create",
+        "auth project-token-get",
+        "auth project-token-update",
+        "auth project-token-delete",
+        "auth repo-token-list",
+        "auth repo-token-create",
+        "auth repo-token-get",
+        "auth repo-token-update",
+        "auth repo-token-delete",
+        "auth user-token-list",
+        "auth user-token-create",
+        "auth user-token-get",
+        "auth user-token-update",
+        "auth user-token-delete",
+        "jira create-issue",
+        "jira issue-commits",
+        "jira entity-link",
+        "jira pr-issues",
+        "system application-properties",
+        "system license",
+        "system license-update",
+        "system default-branch-get",
+        "system default-branch-set",
+        "system default-branch-clear",
+        "system banner-get",
+        "system banner-set",
+        "system banner-clear",
+        "system cluster",
+        "system mesh-nodes",
+        "system mesh-node-register",
+        "system mesh-node-get",
+        "system mesh-node-update",
+        "system mesh-node-delete",
+        "system markup-preview",
+        "system merge-strategies-get",
+        "system merge-strategies-set",
+        "user list",
+        "user get",
+        "user admin-list",
+        "user admin-create",
+        "user admin-update",
+        "user admin-delete",
+        "user admin-add-group",
+        "user admin-remove-group",
+        "user admin-add-groups",
+        "user admin-clear-captcha",
+        "user admin-set-credentials",
+        "user admin-erasure-get",
+        "user admin-erasure-create",
+        "user admin-more-members",
+        "user admin-more-non-members",
+        "user admin-rename",
+        "user admin-directories",
+        "group list",
+        "group members",
+        "group admin-list",
+        "group admin-create",
+        "group admin-delete",
+        "group admin-add-user",
+        "group admin-remove-user",
+        "group admin-add-users",
+        "group more-non-members",
+        "config set",
+        "config get",
+        "config clear",
+        "version",
+        "doctor",
+        "repo files-path",
+        "repo ref-change-activities",
+        "repo ref-change-activities-branches",
+        "repo hook-scripts",
+        "repo hook-script-set",
+        "repo hook-script-remove",
+        "repo default-branch-get",
+        "repo default-branch-set",
+        "repo recreate",
+        "repo related",
+        "commit watch",
+        "commit unwatch",
+        "commit comment-react",
+        "commit comment-unreact",
+        "project avatar",
+        "project avatar-update",
+        "project hook-avatar",
+        "project hook-scripts",
+        "project hook-script-set",
+        "project hook-script-remove",
+        "project settings-restriction-get",
+        "project settings-restriction-set",
+        "project settings-restriction-delete",
+        "project settings-restriction-all",
+        "perm project-permission-grant",
+        "webhook repo-statistics",
+        "webhook repo-summary",
+        "hook project-get",
+        "hook project-settings-get",
+        "hook project-settings-update",
+        "build commit-annotations",
+        "pr participant-unassign-deprecated",
+        "system ssh-admin-get",
+        "system ssh-admin-set",
+        "system ssh-key-types",
+        "system mesh-pem",
+        "system mesh-connectivity",
+        "system mesh-support-zips",
+        "system mesh-support-zip",
+        "system build-capabilities",
+        "system deployment-capabilities",
+        "user update",
+        "user set-credentials",
+        "user avatar-update",
+        "user avatar-delete",
+        "user settings-get",
+        "user settings-update",
+        "user admin-add-group-deprecated",
+        "group admin-add-user-deprecated",
+        "group admin-remove-user-deprecated",
+        "auth repo-ssh-list",
+        "auth repo-ssh-add",
+        "auth repo-ssh-get",
+        "auth repo-ssh-delete",
+        "auth repo-ssh-permission",
+        "auth project-ssh-list",
+        "auth project-ssh-add",
+        "auth project-ssh-get",
+        "auth project-ssh-delete",
+        "auth project-ssh-permission",
+        "auth ssh-revoke",
+        "auth ssh-projects",
+        "auth ssh-repos",
+        "auth user-ssh-list",
+        "auth user-ssh-add",
+        "auth user-ssh-delete-all",
+        "auth user-ssh-get",
+        "auth user-ssh-delete",
+        "auth ssh-settings",
+        "auth idp-list",
+        "auth idp-create",
+        "auth idp-get",
+        "auth idp-delete",
+        "auth idp-update",
+        "auth jit-users",
+        "auth login-options",
+        "auth sso-get",
+        "auth sso-update",
+        "auth basicauth-get",
+        "auth basicauth-update",
+        "auth tsv-authenticate",
+        "auth tsv-captcha",
+        "auth tsv-recovery-code",
+        "auth tsv-totp-code",
+        "auth tsv-elevate-status",
+        "auth tsv-elevate-password",
+        "auth tsv-elevate-recovery",
+        "auth tsv-elevate-totp",
+        "auth tsv-sso-status",
+        "auth tsv-status",
+        "auth tsv-complete-enforced",
+        "auth tsv-complete-update",
+        "auth tsv-complete-voluntary",
+        "auth tsv-rotate-recovery",
+        "auth tsv-start-enforced",
+        "auth tsv-start-update",
+        "auth tsv-start-voluntary",
+        "auth tsv-unenroll",
+        "auth tsv-unenroll-user",
+        "security repo-rule-list",
+        "security repo-rule-create",
+        "security repo-rule-get",
+        "security repo-rule-update",
+        "security repo-rule-delete",
+        "security repo-allowlist-list",
+        "security repo-allowlist-create",
+        "security repo-allowlist-get",
+        "security repo-allowlist-update",
+        "security repo-allowlist-delete",
+        "security repo-exempt-get",
+        "security repo-exempt-set",
+        "security repo-exempt-delete",
+        "security project-rule-list",
+        "security project-rule-create",
+        "security project-rule-get",
+        "security project-rule-update",
+        "security project-rule-delete",
+        "security project-allowlist-list",
+        "security project-allowlist-create",
+        "security project-allowlist-get",
+        "security project-allowlist-update",
+        "security project-allowlist-delete",
+        "security project-exempt-list",
+        "security project-exempt-set",
+        "security global-rule-list",
+        "security global-rule-create",
+        "security global-rule-get",
+        "security global-rule-update",
+        "security global-rule-delete",
+        "security global-exempt-list",
+        "security global-exempt-set",
+        "security x509-list",
+        "security x509-create",
+        "security x509-crl-update",
+        "security x509-delete",
+        "security signing-config-get",
+        "security signing-config-set",
+        "security gpg-list",
+        "security gpg-create",
+        "security gpg-delete-all",
+        "security gpg-delete",
+        "mirror farm-nodes",
+        "mirror clone-urls",
+        "mirror progress",
+        "mirror out-of-sync",
+        "mirror repo-lock-owner",
+        "mirror repo-sync-status",
+        "mirror ref-queue",
+        "mirror ref-queue-count",
+        "mirror lock-owners",
+        "mirror all-sync-status",
+        "mirror sync-settings-get",
+        "mirror sync-settings-set",
+        "mirror mode-get",
+        "mirror mode-set",
+        "mirror mirrored-projects",
+        "mirror mirror-projects-add",
+        "mirror mirror-project-add",
+        "mirror mirror-project-remove",
+        "mirror upstream-server",
+        "mirror zdu-end",
+        "mirror zdu-start",
+        "mirror preferred-mirror-get",
+        "mirror preferred-mirror-set",
+        "mirror preferred-mirror-delete",
+        "mirror analytics-settings",
+        "mirror upstream-authenticate",
+        "mirror servers-list",
+        "mirror server-get",
+        "mirror server-upgrade",
+        "mirror server-delete",
+        "mirror server-event",
+        "mirror upstream-project",
+        "mirror upstream-project-repos",
+        "mirror upstream-repos",
+        "mirror upstream-repo",
+        "mirror upstream-repo-mirrors",
+        "mirror requests-list",
+        "mirror request-create",
+        "mirror request-get",
+        "mirror request-delete",
+        "mirror request-accept",
+        "mirror request-reject",
+        "admin mail-get",
+        "admin mail-set",
+        "admin mail-delete",
+        "admin mail-sender-get",
+        "admin mail-sender-set",
+        "admin mail-sender-delete",
+        "admin rate-limit-history",
+        "admin rate-limit-get",
+        "admin rate-limit-set",
+        "admin rate-limit-users-list",
+        "admin rate-limit-users-set",
+        "admin rate-limit-user-get",
+        "admin rate-limit-user-set",
+        "admin rate-limit-user-delete",
+        "admin label-list",
+        "admin label-get",
+        "admin label-repos",
+        "admin log-get",
+        "admin log-set",
+        "admin root-log-get",
+        "admin root-log-set",
+        "admin export-start",
+        "admin export-preview",
+        "admin export-get",
+        "admin export-cancel",
+        "admin export-messages",
+        "admin import-start",
+        "admin import-get",
+        "admin import-cancel",
+        "admin import-messages",
+        "admin mesh-start",
+        "admin mesh-preview",
+        "admin mesh-repos",
+        "admin mesh-summaries",
+        "admin mesh-summary",
+        "admin mesh-get",
+        "admin mesh-cancel",
+        "admin mesh-messages",
+        "admin mesh-job-summary",
+        "admin archive-policy-get",
+        "admin archive-policy-set",
+        "admin delete-policy-get",
+        "admin delete-policy-set",
+        "admin dismiss-retention"
+      ]
+    },
+    "skill": {
+      "commands": [
+        "repo list",
+        "repo get",
+        "repo create",
+        "repo update",
+        "repo delete",
+        "repo fork",
+        "repo setting-get",
+        "repo setting-create",
+        "repo setting-update",
+        "repo setting-delete",
+        "repo browse",
+        "repo raw",
+        "repo content",
+        "repo file-upsert",
+        "repo files",
+        "repo archive",
+        "repo pr-settings",
+        "repo pr-settings-update",
+        "repo default-reviewer-conditions",
+        "repo default-reviewer-conditions-create",
+        "repo default-reviewer-conditions-update",
+        "repo default-reviewer-conditions-delete",
+        "repo project-default-reviewer-conditions",
+        "repo project-default-reviewer-conditions-create",
+        "repo project-default-reviewer-conditions-update",
+        "repo project-default-reviewer-conditions-delete",
+        "repo required-reviewers",
+        "repo branch-restrictions",
+        "repo branch-restrictions-create",
+        "repo branch-restriction-get",
+        "repo branch-restriction-delete",
+        "repo default-tasks",
+        "repo default-tasks-create",
+        "repo default-tasks-update",
+        "repo default-tasks-delete",
+        "repo default-tasks-clear",
+        "repo diff",
+        "repo diff-path",
+        "repo auto-decline-get",
+        "repo auto-decline-set",
+        "repo auto-decline-delete",
+        "repo auto-merge-get",
+        "repo auto-merge-set",
+        "repo auto-merge-delete",
+        "repo watch",
+        "repo unwatch",
+        "repo label-list",
+        "repo label-add",
+        "repo label-remove",
+        "repo last-modified",
+        "repo last-modified-path",
+        "repo attachment-get",
+        "repo attachment-delete",
+        "repo attachment-metadata-get",
+        "repo attachment-metadata-set",
+        "repo attachment-metadata-delete",
+        "repo reviewer-group-list",
+        "repo reviewer-group-create",
+        "repo reviewer-group-get",
+        "repo reviewer-group-update",
+        "repo reviewer-group-delete",
+        "repo reviewer-group-users",
+        "repo search",
+        "repo readme",
+        "repo contributing",
+        "repo license",
+        "repo forks",
+        "repo project-branch-restriction-get",
+        "repo project-branch-restriction-delete",
+        "repo sync-status",
+        "repo sync-disable",
+        "repo sync",
+        "repo changes",
+        "repo patch",
+        "repo recent-repos",
+        "repo branch-info",
+        "branch list",
+        "branch create",
+        "branch delete",
+        "branch default-get",
+        "branch default-set",
+        "tag list",
+        "tag get",
+        "tag create",
+        "tag delete",
+        "project list",
+        "project get",
+        "project create",
+        "project update",
+        "project delete",
+        "project reviewer-group-list",
+        "project reviewer-group-create",
+        "project reviewer-group-get",
+        "project reviewer-group-update",
+        "project reviewer-group-delete",
+        "project merge-strategy-get",
+        "project merge-strategy-set",
+        "project auto-decline-get",
+        "project auto-decline-set",
+        "project auto-decline-delete",
+        "project auto-merge-get",
+        "project auto-merge-set",
+        "project auto-merge-delete",
+        "commit list",
+        "commit get",
+        "commit changes",
+        "commit comments",
+        "commit comment-create",
+        "commit comment-get",
+        "commit comment-update",
+        "commit comment-delete",
+        "commit pull-requests",
+        "commit build-status",
+        "commit build-status-create",
+        "commit diff-path",
+        "commit diff-stats-summary",
+        "commit merge-base",
+        "compare changes",
+        "compare commits",
+        "compare diff",
+        "compare diff-stats-summary",
+        "pr list",
+        "pr get",
+        "pr comments",
+        "pr activities",
+        "pr commits",
+        "pr create",
+        "pr update",
+        "pr changes",
+        "pr diff",
+        "pr patch",
+        "pr file-diff",
+        "pr review-comment",
+        "pr comment",
+        "pr update-comment",
+        "pr reply-comment",
+        "pr delete-comment",
+        "pr resolve-thread",
+        "pr unresolve-thread",
+        "pr merge-check",
+        "pr build-status",
+        "pr merge",
+        "pr decline",
+        "pr reopen",
+        "pr delete",
+        "pr reviewer-list",
+        "pr reviewer-add",
+        "pr reviewer-add-put",
+        "pr reviewer-remove",
+        "pr participant-read",
+        "pr approve",
+        "pr unapprove",
+        "pr auto-merge-get",
+        "pr auto-merge-enable",
+        "pr auto-merge-disable",
+        "pr blocker-comments",
+        "pr blocker-comment-create",
+        "pr blocker-comment-get",
+        "pr blocker-comment-update",
+        "pr blocker-comment-delete",
+        "pr rebase-check",
+        "pr rebase",
+        "pr diff-path",
+        "pr diff-stats-summary",
+        "pr merge-base",
+        "pr watch",
+        "pr unwatch",
+        "pr participant-add",
+        "pr apply-suggestion",
+        "pr commit-message-suggestion",
+        "pr dashboard-suggestions",
+        "pr dashboard-list",
+        "pr review-get",
+        "pr review-submit",
+        "pr review-discard",
+        "pr inbox",
+        "pr inbox-count",
+        "pr participant-search",
+        "pr comment-react",
+        "pr comment-unreact",
+        "perm global-user-list",
+        "perm global-user-grant",
+        "perm global-user-revoke",
+        "perm global-group-list",
+        "perm global-group-grant",
+        "perm global-group-revoke",
+        "perm global-group-none",
+        "perm global-user-none",
+        "perm project-user-list",
+        "perm project-user-grant",
+        "perm project-user-revoke",
+        "perm project-group-list",
+        "perm project-group-grant",
+        "perm project-group-revoke",
+        "perm repo-user-list",
+        "perm repo-user-grant",
+        "perm repo-user-revoke",
+        "perm repo-group-list",
+        "perm repo-group-grant",
+        "perm repo-group-revoke",
+        "perm repo-user-none",
+        "perm repo-group-none",
+        "perm repo-delete-all",
+        "perm repo-search",
+        "perm project-user-none",
+        "perm project-group-none",
+        "perm project-search",
+        "perm project-delete-all",
+        "perm project-permission-check",
+        "webhook list",
+        "webhook get",
+        "webhook create",
+        "webhook update",
+        "webhook delete",
+        "webhook test",
+        "webhook latest-event",
+        "webhook statistics",
+        "webhook summary",
+        "webhook repo-list",
+        "webhook repo-create",
+        "webhook repo-get",
+        "webhook repo-update",
+        "webhook repo-delete",
+        "webhook repo-search",
+        "webhook repo-test",
+        "webhook repo-latest-event",
+        "hook list",
+        "hook get",
+        "hook enable",
+        "hook disable",
+        "hook script-create",
+        "hook project-list",
+        "hook project-enable",
+        "hook project-disable",
+        "hook script-get",
+        "hook script-update",
+        "hook script-delete",
+        "hook script-content",
+        "hook repo-get",
+        "hook repo-delete",
+        "hook repo-settings-get",
+        "hook repo-settings-update",
+        "build status-list",
+        "build status-create",
+        "build status-delete",
+        "build stats",
+        "build stats-get",
+        "build insight-report-list",
+        "build insight-report-get",
+        "build insight-report-create",
+        "build insight-report-delete",
+        "build insight-annotation-list",
+        "build insight-annotation-create",
+        "build insight-annotation-delete",
+        "build insight-annotation-set",
+        "build required-list",
+        "build required-create",
+        "build required-update",
+        "build required-delete",
+        "build jenkins-trigger",
+        "build trigger",
+        "build deployment-get",
+        "build deployment-create",
+        "build deployment-delete",
+        "auth project-token-list",
+        "auth project-token-create",
+        "auth project-token-get",
+        "auth project-token-update",
+        "auth project-token-delete",
+        "auth repo-token-list",
+        "auth repo-token-create",
+        "auth repo-token-get",
+        "auth repo-token-update",
+        "auth repo-token-delete",
+        "auth user-token-list",
+        "auth user-token-create",
+        "auth user-token-get",
+        "auth user-token-update",
+        "auth user-token-delete",
+        "jira create-issue",
+        "jira issue-commits",
+        "jira entity-link",
+        "jira pr-issues",
+        "system application-properties",
+        "system license",
+        "system license-update",
+        "system default-branch-get",
+        "system default-branch-set",
+        "system default-branch-clear",
+        "system banner-get",
+        "system banner-set",
+        "system banner-clear",
+        "system cluster",
+        "system mesh-nodes",
+        "system mesh-node-register",
+        "system mesh-node-get",
+        "system mesh-node-update",
+        "system mesh-node-delete",
+        "system markup-preview",
+        "system merge-strategies-get",
+        "system merge-strategies-set",
+        "user list",
+        "user get",
+        "user admin-list",
+        "user admin-create",
+        "user admin-update",
+        "user admin-delete",
+        "user admin-add-group",
+        "user admin-remove-group",
+        "user admin-add-groups",
+        "user admin-clear-captcha",
+        "user admin-set-credentials",
+        "user admin-erasure-get",
+        "user admin-erasure-create",
+        "user admin-more-members",
+        "user admin-more-non-members",
+        "user admin-rename",
+        "user admin-directories",
+        "group list",
+        "group members",
+        "group admin-list",
+        "group admin-create",
+        "group admin-delete",
+        "group admin-add-user",
+        "group admin-remove-user",
+        "group admin-add-users",
+        "group more-non-members",
+        "config set",
+        "config get",
+        "config clear",
+        "version",
+        "doctor",
+        "repo files-path",
+        "repo ref-change-activities",
+        "repo ref-change-activities-branches",
+        "repo hook-scripts",
+        "repo hook-script-set",
+        "repo hook-script-remove",
+        "repo default-branch-get",
+        "repo default-branch-set",
+        "repo recreate",
+        "repo related",
+        "commit watch",
+        "commit unwatch",
+        "commit comment-react",
+        "commit comment-unreact",
+        "project avatar",
+        "project avatar-update",
+        "project hook-avatar",
+        "project hook-scripts",
+        "project hook-script-set",
+        "project hook-script-remove",
+        "project settings-restriction-get",
+        "project settings-restriction-set",
+        "project settings-restriction-delete",
+        "project settings-restriction-all",
+        "perm project-permission-grant",
+        "webhook repo-statistics",
+        "webhook repo-summary",
+        "hook project-get",
+        "hook project-settings-get",
+        "hook project-settings-update",
+        "build commit-annotations",
+        "pr participant-unassign-deprecated",
+        "system ssh-admin-get",
+        "system ssh-admin-set",
+        "system ssh-key-types",
+        "system mesh-pem",
+        "system mesh-connectivity",
+        "system mesh-support-zips",
+        "system mesh-support-zip",
+        "system build-capabilities",
+        "system deployment-capabilities",
+        "user update",
+        "user set-credentials",
+        "user avatar-update",
+        "user avatar-delete",
+        "user settings-get",
+        "user settings-update",
+        "user admin-add-group-deprecated",
+        "group admin-add-user-deprecated",
+        "group admin-remove-user-deprecated",
+        "auth repo-ssh-list",
+        "auth repo-ssh-add",
+        "auth repo-ssh-get",
+        "auth repo-ssh-delete",
+        "auth repo-ssh-permission",
+        "auth project-ssh-list",
+        "auth project-ssh-add",
+        "auth project-ssh-get",
+        "auth project-ssh-delete",
+        "auth project-ssh-permission",
+        "auth ssh-revoke",
+        "auth ssh-projects",
+        "auth ssh-repos",
+        "auth user-ssh-list",
+        "auth user-ssh-add",
+        "auth user-ssh-delete-all",
+        "auth user-ssh-get",
+        "auth user-ssh-delete",
+        "auth ssh-settings",
+        "auth idp-list",
+        "auth idp-create",
+        "auth idp-get",
+        "auth idp-delete",
+        "auth idp-update",
+        "auth jit-users",
+        "auth login-options",
+        "auth sso-get",
+        "auth sso-update",
+        "auth basicauth-get",
+        "auth basicauth-update",
+        "auth tsv-authenticate",
+        "auth tsv-captcha",
+        "auth tsv-recovery-code",
+        "auth tsv-totp-code",
+        "auth tsv-elevate-status",
+        "auth tsv-elevate-password",
+        "auth tsv-elevate-recovery",
+        "auth tsv-elevate-totp",
+        "auth tsv-sso-status",
+        "auth tsv-status",
+        "auth tsv-complete-enforced",
+        "auth tsv-complete-update",
+        "auth tsv-complete-voluntary",
+        "auth tsv-rotate-recovery",
+        "auth tsv-start-enforced",
+        "auth tsv-start-update",
+        "auth tsv-start-voluntary",
+        "auth tsv-unenroll",
+        "auth tsv-unenroll-user",
+        "security repo-rule-list",
+        "security repo-rule-create",
+        "security repo-rule-get",
+        "security repo-rule-update",
+        "security repo-rule-delete",
+        "security repo-allowlist-list",
+        "security repo-allowlist-create",
+        "security repo-allowlist-get",
+        "security repo-allowlist-update",
+        "security repo-allowlist-delete",
+        "security repo-exempt-get",
+        "security repo-exempt-set",
+        "security repo-exempt-delete",
+        "security project-rule-list",
+        "security project-rule-create",
+        "security project-rule-get",
+        "security project-rule-update",
+        "security project-rule-delete",
+        "security project-allowlist-list",
+        "security project-allowlist-create",
+        "security project-allowlist-get",
+        "security project-allowlist-update",
+        "security project-allowlist-delete",
+        "security project-exempt-list",
+        "security project-exempt-set",
+        "security global-rule-list",
+        "security global-rule-create",
+        "security global-rule-get",
+        "security global-rule-update",
+        "security global-rule-delete",
+        "security global-exempt-list",
+        "security global-exempt-set",
+        "security x509-list",
+        "security x509-create",
+        "security x509-crl-update",
+        "security x509-delete",
+        "security signing-config-get",
+        "security signing-config-set",
+        "security gpg-list",
+        "security gpg-create",
+        "security gpg-delete-all",
+        "security gpg-delete",
+        "mirror farm-nodes",
+        "mirror clone-urls",
+        "mirror progress",
+        "mirror out-of-sync",
+        "mirror repo-lock-owner",
+        "mirror repo-sync-status",
+        "mirror ref-queue",
+        "mirror ref-queue-count",
+        "mirror lock-owners",
+        "mirror all-sync-status",
+        "mirror sync-settings-get",
+        "mirror sync-settings-set",
+        "mirror mode-get",
+        "mirror mode-set",
+        "mirror mirrored-projects",
+        "mirror mirror-projects-add",
+        "mirror mirror-project-add",
+        "mirror mirror-project-remove",
+        "mirror upstream-server",
+        "mirror zdu-end",
+        "mirror zdu-start",
+        "mirror preferred-mirror-get",
+        "mirror preferred-mirror-set",
+        "mirror preferred-mirror-delete",
+        "mirror analytics-settings",
+        "mirror upstream-authenticate",
+        "mirror servers-list",
+        "mirror server-get",
+        "mirror server-upgrade",
+        "mirror server-delete",
+        "mirror server-event",
+        "mirror upstream-project",
+        "mirror upstream-project-repos",
+        "mirror upstream-repos",
+        "mirror upstream-repo",
+        "mirror upstream-repo-mirrors",
+        "mirror requests-list",
+        "mirror request-create",
+        "mirror request-get",
+        "mirror request-delete",
+        "mirror request-accept",
+        "mirror request-reject",
+        "admin mail-get",
+        "admin mail-set",
+        "admin mail-delete",
+        "admin mail-sender-get",
+        "admin mail-sender-set",
+        "admin mail-sender-delete",
+        "admin rate-limit-history",
+        "admin rate-limit-get",
+        "admin rate-limit-set",
+        "admin rate-limit-users-list",
+        "admin rate-limit-users-set",
+        "admin rate-limit-user-get",
+        "admin rate-limit-user-set",
+        "admin rate-limit-user-delete",
+        "admin label-list",
+        "admin label-get",
+        "admin label-repos",
+        "admin log-get",
+        "admin log-set",
+        "admin root-log-get",
+        "admin root-log-set",
+        "admin export-start",
+        "admin export-preview",
+        "admin export-get",
+        "admin export-cancel",
+        "admin export-messages",
+        "admin import-start",
+        "admin import-get",
+        "admin import-cancel",
+        "admin import-messages",
+        "admin mesh-start",
+        "admin mesh-preview",
+        "admin mesh-repos",
+        "admin mesh-summaries",
+        "admin mesh-summary",
+        "admin mesh-get",
+        "admin mesh-cancel",
+        "admin mesh-messages",
+        "admin mesh-job-summary",
+        "admin archive-policy-get",
+        "admin archive-policy-set",
+        "admin delete-policy-get",
+        "admin delete-policy-set",
+        "admin dismiss-retention"
+      ]
+    }
+  },
+  "family_coverage_summary": [
+    {
+      "resource_family": "projects",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "repositories",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "branches",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "tags",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "commits",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "compare",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "browse/content",
+      "suggested": "partial"
+    },
+    {
+      "resource_family": "pull requests",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "comments/tasks/participants",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "default reviewers/restrictions",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "users/groups",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "permissions",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "webhooks/hooks",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "admin/system",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "builds/insights",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "authentication",
+      "suggested": "covered"
+    },
+    {
+      "resource_family": "jira integration",
+      "suggested": "covered"
+    }
+  ],
+  "api": {
+    "granularity": "method+path",
+    "version": "9.4",
+    "entries": [
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects",
+        "coverage": "covered",
+        "notes": "List projects"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects",
+        "coverage": "covered",
+        "notes": "Create project"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}",
+        "coverage": "covered",
+        "notes": "Get project"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}",
+        "coverage": "covered",
+        "notes": "Update project"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}",
+        "coverage": "covered",
+        "notes": "Delete project"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/reviewer-groups",
+        "coverage": "covered",
+        "notes": "List project reviewer groups"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/reviewer-groups",
+        "coverage": "covered",
+        "notes": "Create project reviewer group"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Get project reviewer group"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Update project reviewer group"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Delete project reviewer group"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/pull-requests/{scmId}",
+        "coverage": "covered",
+        "notes": "Get project merge strategy"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/pull-requests/{scmId}",
+        "coverage": "covered",
+        "notes": "Set project merge strategy"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Get project auto-decline settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Set project auto-decline settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Delete project auto-decline settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Get project auto-merge settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Set project auto-merge settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Delete project auto-merge settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos",
+        "coverage": "covered",
+        "notes": "List repositories in project"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos",
+        "coverage": "covered",
+        "notes": "Create repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Get repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Update repository metadata"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Delete repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Fork repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/diff",
+        "coverage": "covered",
+        "notes": "Get repository diff"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/diff/{path}",
+        "coverage": "covered",
+        "notes": "Get diff for a specific path"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Get auto-decline settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Set auto-decline settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-decline",
+        "coverage": "covered",
+        "notes": "Delete auto-decline settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Get auto-merge settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Set auto-merge settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-merge",
+        "coverage": "covered",
+        "notes": "Delete auto-merge settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/watch",
+        "coverage": "covered",
+        "notes": "Watch repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/watch",
+        "coverage": "covered",
+        "notes": "Unwatch repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/labels",
+        "coverage": "covered",
+        "notes": "List repository labels"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/labels",
+        "coverage": "covered",
+        "notes": "Add label to repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/labels/{labelName}",
+        "coverage": "covered",
+        "notes": "Remove label from repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/last-modified",
+        "coverage": "covered",
+        "notes": "Get last modified info"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/last-modified/{path}",
+        "coverage": "covered",
+        "notes": "Get last modified info for path"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}",
+        "coverage": "covered",
+        "notes": "Get attachment"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}",
+        "coverage": "covered",
+        "notes": "Delete attachment"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}/metadata",
+        "coverage": "covered",
+        "notes": "Get attachment metadata"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}/metadata",
+        "coverage": "covered",
+        "notes": "Save attachment metadata"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}/metadata",
+        "coverage": "covered",
+        "notes": "Delete attachment metadata"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/repos",
+        "coverage": "covered",
+        "notes": "Search repositories across all projects"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/readme",
+        "coverage": "covered",
+        "notes": "Get repository README content"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/contributing",
+        "coverage": "covered",
+        "notes": "Get repository contributing guidelines"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/license",
+        "coverage": "covered",
+        "notes": "Get repository license"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/forks",
+        "coverage": "covered",
+        "notes": "List repository forks"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/sync/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Get fork synchronization status"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/sync/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Disable fork synchronization"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/sync/latest/projects/{projectKey}/repos/{repositorySlug}/synchronize",
+        "coverage": "covered",
+        "notes": "Manual fork synchronization"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/changes",
+        "coverage": "covered",
+        "notes": "Get changes in a repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/patch",
+        "coverage": "covered",
+        "notes": "Get patch content"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/profile/recent/repos",
+        "coverage": "covered",
+        "notes": "Get recently accessed repositories"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/branch-utils/latest/projects/{projectKey}/repos/{repositorySlug}/branches/info/{commitId}",
+        "coverage": "covered",
+        "notes": "Get branch info by commit"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups",
+        "coverage": "covered",
+        "notes": "List repository reviewer groups"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups",
+        "coverage": "covered",
+        "notes": "Create repository reviewer group"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Get repository reviewer group"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Update repository reviewer group"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}",
+        "coverage": "covered",
+        "notes": "Delete repository reviewer group"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}/users",
+        "coverage": "covered",
+        "notes": "List users in repository reviewer group"
+      },
+      {
+        "resource_family": "branches",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches",
+        "coverage": "covered",
+        "notes": "List/search branches"
+      },
+      {
+        "resource_family": "branches",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches",
+        "coverage": "covered",
+        "notes": "Create branch"
+      },
+      {
+        "resource_family": "branches",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches/default",
+        "coverage": "covered",
+        "notes": "Get default branch"
+      },
+      {
+        "resource_family": "branches",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches/default",
+        "coverage": "covered",
+        "notes": "Set default branch"
+      },
+      {
+        "resource_family": "branches",
+        "method": "POST",
+        "path_template": "/rest/branch-utils/latest/projects/{projectKey}/repos/{repositorySlug}/branches",
+        "coverage": "covered",
+        "notes": "Create branch via branch-utils plugin REST"
+      },
+      {
+        "resource_family": "branches",
+        "method": "DELETE",
+        "path_template": "/rest/branch-utils/latest/projects/{projectKey}/repos/{repositorySlug}/branches",
+        "coverage": "covered",
+        "notes": "Delete branch via branch-utils plugin REST"
+      },
+      {
+        "resource_family": "tags",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/tags",
+        "coverage": "covered",
+        "notes": "List tags"
+      },
+      {
+        "resource_family": "tags",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/tags",
+        "coverage": "covered",
+        "notes": "Create tag (api)"
+      },
+      {
+        "resource_family": "tags",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/tags/{name}",
+        "coverage": "covered",
+        "notes": "Get tag"
+      },
+      {
+        "resource_family": "tags",
+        "method": "POST",
+        "path_template": "/rest/git/latest/projects/{projectKey}/repos/{repositorySlug}/tags",
+        "coverage": "covered",
+        "notes": "Create tag (git API)"
+      },
+      {
+        "resource_family": "tags",
+        "method": "DELETE",
+        "path_template": "/rest/git/latest/projects/{projectKey}/repos/{repositorySlug}/tags/{name}",
+        "coverage": "covered",
+        "notes": "Delete tag (git API)"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits",
+        "coverage": "covered",
+        "notes": "List commits"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}",
+        "coverage": "covered",
+        "notes": "Get commit"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/changes",
+        "coverage": "covered",
+        "notes": "Get commit changes"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments",
+        "coverage": "covered",
+        "notes": "List commit comments"
+      },
+      {
+        "resource_family": "commits",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments",
+        "coverage": "covered",
+        "notes": "Create commit comment"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Get a single commit comment"
+      },
+      {
+        "resource_family": "commits",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Update a commit comment"
+      },
+      {
+        "resource_family": "commits",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Delete a commit comment"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/pull-requests",
+        "coverage": "covered",
+        "notes": "Find PRs containing commit"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/build-status/latest/commits/{commitId}",
+        "coverage": "covered",
+        "notes": "Build status read; project currently uses /rest/build-status/1.0/commits/{commitId}"
+      },
+      {
+        "resource_family": "commits",
+        "method": "POST",
+        "path_template": "/rest/build-status/latest/commits/{commitId}",
+        "coverage": "covered",
+        "notes": "Create build status"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/diff/{path}",
+        "coverage": "covered",
+        "notes": "Get diff for a specific path at a commit"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/diff-stats-summary/{path}",
+        "coverage": "covered",
+        "notes": "Get diff stats summary for a path at a commit"
+      },
+      {
+        "resource_family": "commits",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/merge-base",
+        "coverage": "covered",
+        "notes": "Get common ancestor of two commits"
+      },
+      {
+        "resource_family": "compare",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/changes",
+        "coverage": "covered",
+        "notes": "Compare changes between two refs using from/to query params"
+      },
+      {
+        "resource_family": "compare",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/commits",
+        "coverage": "covered",
+        "notes": "Compare commits between two refs using from/to query params"
+      },
+      {
+        "resource_family": "compare",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/diff{path}",
+        "coverage": "covered",
+        "notes": "Get compare diff for one path using from/to query params"
+      },
+      {
+        "resource_family": "compare",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/diff-stats-summary{path}",
+        "coverage": "covered",
+        "notes": "Get compare diff stats summary using from/to query params"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/browse",
+        "coverage": "covered",
+        "notes": "Browse tree/file by query"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/browse/{path}",
+        "coverage": "covered",
+        "notes": "Get file content"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/browse/{path}",
+        "coverage": "covered",
+        "notes": "Edit file content"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/raw/{path}",
+        "coverage": "covered",
+        "notes": "Get raw file content"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/files",
+        "coverage": "covered",
+        "notes": "List files in directory"
+      },
+      {
+        "resource_family": "browse/content",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/archive",
+        "coverage": "covered",
+        "notes": "Download repository archive"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests",
+        "coverage": "covered",
+        "notes": "List pull requests"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests",
+        "coverage": "covered",
+        "notes": "Create pull request"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}",
+        "coverage": "covered",
+        "notes": "Get pull request"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}",
+        "coverage": "covered",
+        "notes": "Update pull request metadata"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}",
+        "coverage": "covered",
+        "notes": "Delete pull request; body: {version}"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}.diff",
+        "coverage": "covered",
+        "notes": "Get PR diff"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}.patch",
+        "coverage": "covered",
+        "notes": "Get PR patch"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/changes",
+        "coverage": "covered",
+        "notes": "List PR changes"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/merge",
+        "coverage": "covered",
+        "notes": "Mergeability check"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/merge",
+        "coverage": "covered",
+        "notes": "Project uses ?version=... form"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/decline",
+        "coverage": "covered",
+        "notes": "Project uses ?version=... form"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/reopen",
+        "coverage": "covered",
+        "notes": "Project uses ?version=... form"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/approve",
+        "coverage": "covered",
+        "notes": "Approve PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/approve",
+        "coverage": "covered",
+        "notes": "Unapprove PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/activities",
+        "coverage": "covered",
+        "notes": "PR activity feed"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/commits",
+        "coverage": "covered",
+        "notes": "List PR commits"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "PUT",
+        "path_template": "/rest/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/reactions/{emoticon}",
+        "coverage": "covered",
+        "notes": "React to a PR comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/reactions/{emoticon}",
+        "coverage": "covered",
+        "notes": "Remove a reaction from a PR comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/auto-merge",
+        "coverage": "covered",
+        "notes": "Get PR auto-merge status"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/auto-merge",
+        "coverage": "covered",
+        "notes": "Enable PR auto-merge"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/auto-merge",
+        "coverage": "covered",
+        "notes": "Disable PR auto-merge"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments",
+        "coverage": "covered",
+        "notes": "List PR blocker comments"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments",
+        "coverage": "covered",
+        "notes": "Create PR blocker comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Get PR blocker comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Update PR blocker comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Delete PR blocker comment"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/git/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/rebase",
+        "coverage": "covered",
+        "notes": "Check PR rebase eligibility"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/git/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/rebase",
+        "coverage": "covered",
+        "notes": "Rebase a PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/diff/{path}",
+        "coverage": "covered",
+        "notes": "Get PR diff for a specific path"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/diff-stats-summary/{path}",
+        "coverage": "covered",
+        "notes": "Get PR diff stats summary for a path"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/merge-base",
+        "coverage": "covered",
+        "notes": "Get PR merge base commit"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/watch",
+        "coverage": "covered",
+        "notes": "Watch PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/watch",
+        "coverage": "covered",
+        "notes": "Unwatch PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants",
+        "coverage": "covered",
+        "notes": "Add participant to PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/apply-suggestion",
+        "coverage": "covered",
+        "notes": "Apply code suggestion"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/commit-message-suggestion",
+        "coverage": "covered",
+        "notes": "Get merge commit message suggestion"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/dashboard/pull-request-suggestions",
+        "coverage": "covered",
+        "notes": "Dashboard PR suggestions"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/dashboard/pull-requests",
+        "coverage": "covered",
+        "notes": "Dashboard pull requests list"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/review",
+        "coverage": "covered",
+        "notes": "Get draft review for a PR"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/review",
+        "coverage": "covered",
+        "notes": "Submit a PR review"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/review",
+        "coverage": "covered",
+        "notes": "Discard a draft review"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/inbox/pull-requests",
+        "coverage": "covered",
+        "notes": "List pull requests in user inbox"
+      },
+      {
+        "resource_family": "pull requests",
+        "method": "GET",
+        "path_template": "/rest/api/latest/inbox/pull-requests/count",
+        "coverage": "covered",
+        "notes": "Get count of pull requests in inbox"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments",
+        "coverage": "covered",
+        "notes": "List PR comments"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments",
+        "coverage": "covered",
+        "notes": "Create PR comment"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Get PR comment"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Update PR comment"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}",
+        "coverage": "covered",
+        "notes": "Delete PR comment"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/replies",
+        "coverage": "covered",
+        "notes": "Verified: works on Bitbucket DC; 9.4 OpenAPI uses POST /comments with parent.id instead \u2014 both paths functional"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants",
+        "coverage": "covered",
+        "notes": "List participants"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants/{userSlug}",
+        "coverage": "covered",
+        "notes": "PUT participant reviewer add is implemented via reviewer-add-put"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants/{userSlug}",
+        "coverage": "covered",
+        "notes": "Unassign participant"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/participants",
+        "coverage": "covered",
+        "notes": "Search PR participants"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/tasks",
+        "coverage": "covered",
+        "notes": "List project default tasks"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "POST",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/tasks",
+        "coverage": "covered",
+        "notes": "Create project default task"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "GET",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks",
+        "coverage": "covered",
+        "notes": "List repo default tasks"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "PUT",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/tasks/{taskId}",
+        "coverage": "covered",
+        "notes": "Update a specific project default task"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/tasks/{taskId}",
+        "coverage": "covered",
+        "notes": "Delete a specific project default task"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "PUT",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks/{taskId}",
+        "coverage": "covered",
+        "notes": "Update a specific repo default task"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks/{taskId}",
+        "coverage": "covered",
+        "notes": "Delete a specific repo default task"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/tasks",
+        "coverage": "covered",
+        "notes": "Delete all project default tasks"
+      },
+      {
+        "resource_family": "comments/tasks/participants",
+        "method": "DELETE",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks",
+        "coverage": "covered",
+        "notes": "Delete all repo default tasks"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/conditions",
+        "coverage": "covered",
+        "notes": "List project default reviewer conditions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/condition",
+        "coverage": "covered",
+        "notes": "Create project default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "PUT",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Update project default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "DELETE",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Delete project default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/conditions",
+        "coverage": "covered",
+        "notes": "List repo default reviewer conditions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/condition",
+        "coverage": "covered",
+        "notes": "Create repo default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "PUT",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Update repo default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "DELETE",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Delete repo default reviewer condition"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/reviewers",
+        "coverage": "covered",
+        "notes": "Compute required reviewers for PR creation"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/restrictions",
+        "coverage": "covered",
+        "notes": "List project ref restrictions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/restrictions",
+        "coverage": "covered",
+        "notes": "Create project ref restrictions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/restrictions/{id}",
+        "coverage": "covered",
+        "notes": "Get a project branch restriction by ID"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "DELETE",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/restrictions/{id}",
+        "coverage": "covered",
+        "notes": "Delete a project branch restriction by ID"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions",
+        "coverage": "covered",
+        "notes": "List repo ref restrictions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions",
+        "coverage": "covered",
+        "notes": "Create repo ref restrictions"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions/{id}",
+        "coverage": "covered",
+        "notes": "Get a single branch restriction"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "DELETE",
+        "path_template": "/rest/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions/{id}",
+        "coverage": "covered",
+        "notes": "Delete a single branch restriction"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/pull-requests",
+        "coverage": "covered",
+        "notes": "Get pull request restrictions/settings"
+      },
+      {
+        "resource_family": "default reviewers/restrictions",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/pull-requests",
+        "coverage": "covered",
+        "notes": "Update pull request restrictions/settings"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/users",
+        "coverage": "covered",
+        "notes": "List users"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "Get user profile"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/groups",
+        "coverage": "covered",
+        "notes": "List groups"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/users",
+        "coverage": "covered",
+        "notes": "Admin list users"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users",
+        "coverage": "covered",
+        "notes": "Admin create user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/users",
+        "coverage": "covered",
+        "notes": "Admin update user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/users",
+        "coverage": "covered",
+        "notes": "Admin delete user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/groups",
+        "coverage": "covered",
+        "notes": "Admin list groups"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/groups",
+        "coverage": "covered",
+        "notes": "Admin create group"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/groups",
+        "coverage": "covered",
+        "notes": "Admin delete group"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users/add-groups",
+        "coverage": "covered",
+        "notes": "Add user to multiple groups"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/groups/add-users",
+        "coverage": "covered",
+        "notes": "Add multiple users to a group"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/users/captcha",
+        "coverage": "covered",
+        "notes": "Clear CAPTCHA for a user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/users/credentials",
+        "coverage": "covered",
+        "notes": "Set password for a user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/users/erasure",
+        "coverage": "covered",
+        "notes": "Check user removal status"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users/erasure",
+        "coverage": "covered",
+        "notes": "Erase user information"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/users/more-members",
+        "coverage": "covered",
+        "notes": "Get groups for a user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/users/more-non-members",
+        "coverage": "covered",
+        "notes": "Find groups a user is NOT in"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users/rename",
+        "coverage": "covered",
+        "notes": "Rename a user"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/user-directories",
+        "coverage": "covered",
+        "notes": "List user directories"
+      },
+      {
+        "resource_family": "users/groups",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/groups/more-non-members",
+        "coverage": "covered",
+        "notes": "Get users NOT in a group"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/permissions/users",
+        "coverage": "covered",
+        "notes": "List global user permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/permissions/users",
+        "coverage": "covered",
+        "notes": "Grant global user permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/permissions/users",
+        "coverage": "covered",
+        "notes": "Revoke global user permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/permissions/groups",
+        "coverage": "covered",
+        "notes": "List global group permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/permissions/groups",
+        "coverage": "covered",
+        "notes": "Grant global group permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/permissions/groups",
+        "coverage": "covered",
+        "notes": "Revoke global group permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/permissions/groups/none",
+        "coverage": "covered",
+        "notes": "List groups with no global permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/permissions/users/none",
+        "coverage": "covered",
+        "notes": "List users with no global permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/users",
+        "coverage": "covered",
+        "notes": "List project user permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/users",
+        "coverage": "covered",
+        "notes": "Grant project user permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/users",
+        "coverage": "covered",
+        "notes": "Revoke project user permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/groups",
+        "coverage": "covered",
+        "notes": "List project group permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/groups",
+        "coverage": "covered",
+        "notes": "Grant project group permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/groups",
+        "coverage": "covered",
+        "notes": "Revoke project group permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users",
+        "coverage": "covered",
+        "notes": "List repository user permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users",
+        "coverage": "covered",
+        "notes": "Grant repository user permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users",
+        "coverage": "covered",
+        "notes": "Revoke repository user permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups",
+        "coverage": "covered",
+        "notes": "List repository group permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups",
+        "coverage": "covered",
+        "notes": "Grant repository group permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups",
+        "coverage": "covered",
+        "notes": "Revoke repository group permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users/none",
+        "coverage": "covered",
+        "notes": "List users without repository permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups/none",
+        "coverage": "covered",
+        "notes": "List groups without repository permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions",
+        "coverage": "covered",
+        "notes": "Revoke ALL repository permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/search",
+        "coverage": "covered",
+        "notes": "Search repository permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/users/none",
+        "coverage": "covered",
+        "notes": "List users without project permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/groups/none",
+        "coverage": "covered",
+        "notes": "List groups without project permission"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/search",
+        "coverage": "covered",
+        "notes": "Search project permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions",
+        "coverage": "covered",
+        "notes": "Revoke ALL project permissions"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/{permission}/all",
+        "coverage": "covered",
+        "notes": "Check default project permission"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks",
+        "coverage": "covered",
+        "notes": "List project webhooks"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks",
+        "coverage": "covered",
+        "notes": "Create project webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Get project webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Update project webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Delete project webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/test",
+        "coverage": "covered",
+        "notes": "Test project webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}/latest",
+        "coverage": "covered",
+        "notes": "Get last webhook invocation details"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}/statistics",
+        "coverage": "covered",
+        "notes": "Get webhook statistics"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/webhooks/{webhookId}/statistics/summary",
+        "coverage": "covered",
+        "notes": "Get webhook statistics summary"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks",
+        "coverage": "covered",
+        "notes": "List repo webhooks"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks",
+        "coverage": "covered",
+        "notes": "Create repo webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Get repo webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Update repo webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}",
+        "coverage": "covered",
+        "notes": "Delete repo webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/search",
+        "coverage": "covered",
+        "notes": "Search repo webhooks"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/test",
+        "coverage": "covered",
+        "notes": "Test repo webhook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/latest",
+        "coverage": "covered",
+        "notes": "Get last repo webhook invocation details"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks",
+        "coverage": "covered",
+        "notes": "List repo hooks"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/enabled",
+        "coverage": "covered",
+        "notes": "Enable repo hook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/enabled",
+        "coverage": "covered",
+        "notes": "Disable repo hook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}",
+        "coverage": "covered",
+        "notes": "Get repo hook details"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}",
+        "coverage": "covered",
+        "notes": "Delete repo hook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/settings",
+        "coverage": "covered",
+        "notes": "Get repo hook settings"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/settings",
+        "coverage": "covered",
+        "notes": "Update repo hook settings"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "POST",
+        "path_template": "/rest/api/latest/hook-scripts",
+        "coverage": "covered",
+        "notes": "Create hook script"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Get hook script"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Update hook script"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Delete hook script"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/hook-scripts/{scriptId}/content",
+        "coverage": "covered",
+        "notes": "Get hook script content"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks",
+        "coverage": "covered",
+        "notes": "List project hooks"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/enabled",
+        "coverage": "covered",
+        "notes": "Enable project hook"
+      },
+      {
+        "resource_family": "webhooks/hooks",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/enabled",
+        "coverage": "covered",
+        "notes": "Disable project hook"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds",
+        "coverage": "covered",
+        "notes": "List build statuses for a commit"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds",
+        "coverage": "covered",
+        "notes": "Create or update a build status"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds",
+        "coverage": "covered",
+        "notes": "Delete a build status"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/build-status/latest/commits/stats",
+        "coverage": "covered",
+        "notes": "Get build status stats for multiple commits"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/build-status/latest/commits/stats/{commitId}",
+        "coverage": "covered",
+        "notes": "Get build status stats for a single commit"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports",
+        "coverage": "covered",
+        "notes": "List code insight reports"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}",
+        "coverage": "covered",
+        "notes": "Get code insight report"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "PUT",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}",
+        "coverage": "covered",
+        "notes": "Create or update code insight report"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "DELETE",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}",
+        "coverage": "covered",
+        "notes": "Delete code insight report"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations",
+        "coverage": "covered",
+        "notes": "List annotations for report"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations",
+        "coverage": "covered",
+        "notes": "Bulk create annotations"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "DELETE",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations",
+        "coverage": "covered",
+        "notes": "Delete all annotations for report"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "PUT",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations/{externalId}",
+        "coverage": "covered",
+        "notes": "Create or update a single annotation"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/conditions",
+        "coverage": "covered",
+        "notes": "List required build conditions"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/condition",
+        "coverage": "covered",
+        "notes": "Create required build condition"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "PUT",
+        "path_template": "/rest/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Update required build condition"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "DELETE",
+        "path_template": "/rest/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}",
+        "coverage": "covered",
+        "notes": "Delete required build condition"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/jenkins/latest/projects/{projectKey}/repos/{repositorySlug}/branch/branch-trigger-jenkins-build",
+        "coverage": "covered",
+        "notes": "Trigger a Jenkins branch build through the plugin-private allowlisted endpoint"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/deployments",
+        "coverage": "covered",
+        "notes": "Get deployments for a commit"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/deployments",
+        "coverage": "covered",
+        "notes": "Create or update a deployment for a commit"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/deployments",
+        "coverage": "covered",
+        "notes": "Delete a deployment for a commit"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}",
+        "coverage": "covered",
+        "notes": "List project HTTP access tokens"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}",
+        "coverage": "covered",
+        "notes": "Create project HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Get project HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Update project HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Delete project HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "List repository HTTP access tokens"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}",
+        "coverage": "covered",
+        "notes": "Create repository HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Get repository HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Update repository HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Delete repository HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "List personal HTTP access tokens"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/access-tokens/latest/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "Create personal HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/access-tokens/latest/users/{userSlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Get personal HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/access-tokens/latest/users/{userSlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Update personal HTTP access token"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/access-tokens/latest/users/{userSlug}/{tokenId}",
+        "coverage": "covered",
+        "notes": "Delete personal HTTP access token"
+      },
+      {
+        "resource_family": "jira integration",
+        "method": "POST",
+        "path_template": "/rest/jira/latest/comments/{commentId}/issues",
+        "coverage": "covered",
+        "notes": "Create Jira issue from a commit comment"
+      },
+      {
+        "resource_family": "jira integration",
+        "method": "GET",
+        "path_template": "/rest/jira/latest/issues/{issueKey}/commits",
+        "coverage": "covered",
+        "notes": "Get commits for a Jira issue key"
+      },
+      {
+        "resource_family": "jira integration",
+        "method": "GET",
+        "path_template": "/rest/jira/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/issues",
+        "coverage": "covered",
+        "notes": "Get Jira issues for a pull request"
+      },
+      {
+        "resource_family": "jira integration",
+        "method": "GET",
+        "path_template": "/rest/jira/latest/projects/{projectKey}/primary-enhanced-entitylink",
+        "coverage": "covered",
+        "notes": "Get entity link for a project"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/application-properties",
+        "coverage": "covered",
+        "notes": "Get application properties"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/license",
+        "coverage": "covered",
+        "notes": "Get license info"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/license",
+        "coverage": "covered",
+        "notes": "Update license"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/banner",
+        "coverage": "covered",
+        "notes": "Get announcement banner"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/banner",
+        "coverage": "covered",
+        "notes": "Set announcement banner"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/banner",
+        "coverage": "covered",
+        "notes": "Delete announcement banner"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/cluster",
+        "coverage": "covered",
+        "notes": "Get cluster information"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/default-branch",
+        "coverage": "covered",
+        "notes": "Get global default branch"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/default-branch",
+        "coverage": "covered",
+        "notes": "Set global default branch"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/default-branch",
+        "coverage": "covered",
+        "notes": "Clear global default branch"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/nodes",
+        "coverage": "covered",
+        "notes": "List Mesh nodes"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/git/mesh/nodes",
+        "coverage": "covered",
+        "notes": "Register Mesh node"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/nodes/{id}",
+        "coverage": "covered",
+        "notes": "Get Mesh node"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/git/mesh/nodes/{id}",
+        "coverage": "covered",
+        "notes": "Update Mesh node"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/git/mesh/nodes/{id}",
+        "coverage": "covered",
+        "notes": "Delete Mesh node"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/markup/preview",
+        "coverage": "covered",
+        "notes": "Preview markdown rendering"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/pull-requests/{scmId}",
+        "coverage": "covered",
+        "notes": "Get global merge strategies"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/pull-requests/{scmId}",
+        "coverage": "covered",
+        "notes": "Update global merge strategies"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/groups/more-members",
+        "coverage": "covered",
+        "notes": "Get group members"
+      },
+      {
+        "resource_family": "permissions",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users/remove-group",
+        "coverage": "covered",
+        "notes": "Remove user from group"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/hooks/{hookKey}/avatar",
+        "coverage": "covered",
+        "notes": "Get project avatar"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/avatar.png",
+        "coverage": "covered",
+        "notes": "Get avatar for project"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/avatar.png",
+        "coverage": "covered",
+        "notes": "Update project avatar"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/hook-scripts",
+        "coverage": "covered",
+        "notes": "Get configured hook scripts"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Create/update a hook script"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Remove a hook script"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/permissions/{permission}/all",
+        "coverage": "covered",
+        "notes": "Grant project permission"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/watch",
+        "coverage": "covered",
+        "notes": "Watch commit"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/watch",
+        "coverage": "covered",
+        "notes": "Stop watching commit"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/default-branch",
+        "coverage": "covered",
+        "notes": "Get repository default branch"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/default-branch",
+        "coverage": "covered",
+        "notes": "Update default branch for repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/files/{path}",
+        "coverage": "covered",
+        "notes": "Get files in directory"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/hook-scripts",
+        "coverage": "covered",
+        "notes": "Get hook scripts"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Create/update a hook script"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/hook-scripts/{scriptId}",
+        "coverage": "covered",
+        "notes": "Remove a hook script"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/recreate",
+        "coverage": "covered",
+        "notes": "Retry repository creation"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/ref-change-activities",
+        "coverage": "covered",
+        "notes": "Get ref change activity"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/ref-change-activities/branches",
+        "coverage": "covered",
+        "notes": "Get branches with ref change activities"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/related",
+        "coverage": "covered",
+        "notes": "Get related repository"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/statistics",
+        "coverage": "covered",
+        "notes": "Get webhook statistics"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/statistics/summary",
+        "coverage": "covered",
+        "notes": "Get webhook statistics summary"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings-restriction",
+        "coverage": "covered",
+        "notes": "Get enforcing project setting"
+      },
+      {
+        "resource_family": "projects",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings-restriction",
+        "coverage": "covered",
+        "notes": "Enforce project restriction"
+      },
+      {
+        "resource_family": "projects",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings-restriction",
+        "coverage": "covered",
+        "notes": "Stop enforcing project restriction"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings-restriction/all",
+        "coverage": "covered",
+        "notes": "Get all enforcing project settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks/{hookKey}",
+        "coverage": "covered",
+        "notes": "Get a repository hook"
+      },
+      {
+        "resource_family": "projects",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/settings",
+        "coverage": "covered",
+        "notes": "Get repository hook settings"
+      },
+      {
+        "resource_family": "projects",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/settings",
+        "coverage": "covered",
+        "notes": "Update repository hook settings"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "PUT",
+        "path_template": "/rest/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}/reactions/{emoticon}",
+        "coverage": "covered",
+        "notes": "React to a comment"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "DELETE",
+        "path_template": "/rest/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}/reactions/{emoticon}",
+        "coverage": "covered",
+        "notes": "Remove a reaction from comment"
+      },
+      {
+        "resource_family": "repositories",
+        "method": "POST",
+        "path_template": "/rest/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks",
+        "coverage": "covered",
+        "notes": "Add a default task"
+      },
+      {
+        "resource_family": "builds/insights",
+        "method": "GET",
+        "path_template": "/rest/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/annotations",
+        "coverage": "covered",
+        "notes": "Get Code Insights annotations for a commit"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/admin",
+        "coverage": "covered",
+        "notes": "Get global SSH key settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/admin",
+        "coverage": "covered",
+        "notes": "Update global SSH key settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/admin/supported-key-types",
+        "coverage": "covered",
+        "notes": "Get supported SSH key algorithms and lengths"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/config/control-plane.pem",
+        "coverage": "covered",
+        "notes": "Get the control plane PEM"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/diagnostics/connectivity",
+        "coverage": "covered",
+        "notes": "Generate Mesh connectivity report"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/support-zips",
+        "coverage": "covered",
+        "notes": "Get support zips for all Mesh nodes"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/git/mesh/support-zips/{id}",
+        "coverage": "covered",
+        "notes": "Get support zip for node"
+      },
+      {
+        "resource_family": "deprecated",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/groups/add-user",
+        "coverage": "covered",
+        "notes": "Add user to group"
+      },
+      {
+        "resource_family": "deprecated",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/groups/remove-user",
+        "coverage": "covered",
+        "notes": "Remove user from group"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/mail-server",
+        "coverage": "covered",
+        "notes": "Get mail configuration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/mail-server",
+        "coverage": "covered",
+        "notes": "Update mail configuration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/mail-server",
+        "coverage": "covered",
+        "notes": "Delete mail configuration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/mail-server/sender-address",
+        "coverage": "covered",
+        "notes": "Get server mail address"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/mail-server/sender-address",
+        "coverage": "covered",
+        "notes": "Update server mail address"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/mail-server/sender-address",
+        "coverage": "covered",
+        "notes": "Update mail configuration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/rate-limit/history",
+        "coverage": "covered",
+        "notes": "Get rate limit history"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings",
+        "coverage": "covered",
+        "notes": "Get rate limit settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings",
+        "coverage": "covered",
+        "notes": "Set rate limit"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings/users",
+        "coverage": "covered",
+        "notes": "Get rate limit settings for user"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings/users",
+        "coverage": "covered",
+        "notes": "Set rate limit settings for users"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "Get user specific rate limit settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "Set rate limit settings for user"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/admin/rate-limit/settings/users/{userSlug}",
+        "coverage": "covered",
+        "notes": "Delete user specific rate limit settings"
+      },
+      {
+        "resource_family": "deprecated",
+        "method": "POST",
+        "path_template": "/rest/api/latest/admin/users/add-group",
+        "coverage": "covered",
+        "notes": "Add user to group"
+      },
+      {
+        "resource_family": "system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/build/capabilities",
+        "coverage": "covered",
+        "notes": "Get build capabilities"
+      },
+      {
+        "resource_family": "system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/deployment/capabilities",
+        "coverage": "covered",
+        "notes": "Get deployment capabilities"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/labels",
+        "coverage": "covered",
+        "notes": "Get all labels"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/labels/{labelName}",
+        "coverage": "covered",
+        "notes": "Get label"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/labels/{labelName}/labeled",
+        "coverage": "covered",
+        "notes": "Get labelables for label"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/logs/logger/{loggerName}",
+        "coverage": "covered",
+        "notes": "Get current log level"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/logs/logger/{loggerName}/{levelName}",
+        "coverage": "covered",
+        "notes": "Set log level"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/logs/rootLogger",
+        "coverage": "covered",
+        "notes": "Get root log level"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/logs/rootLogger/{levelName}",
+        "coverage": "covered",
+        "notes": "Set root log level"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/exports",
+        "coverage": "covered",
+        "notes": "Start export job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/exports/preview",
+        "coverage": "covered",
+        "notes": "Preview export"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/exports/{jobId}",
+        "coverage": "covered",
+        "notes": "Get export job details"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/exports/{jobId}/cancel",
+        "coverage": "covered",
+        "notes": "Cancel export job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/exports/{jobId}/messages",
+        "coverage": "covered",
+        "notes": "Get job messages"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/imports",
+        "coverage": "covered",
+        "notes": "Start import job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/imports/{jobId}",
+        "coverage": "covered",
+        "notes": "Get import job status"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/imports/{jobId}/cancel",
+        "coverage": "covered",
+        "notes": "Cancel import job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/imports/{jobId}/messages",
+        "coverage": "covered",
+        "notes": "Get import job messages"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/mesh",
+        "coverage": "covered",
+        "notes": "Start Mesh migration job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/mesh/preview",
+        "coverage": "covered",
+        "notes": "Preview Mesh migration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/repos",
+        "coverage": "covered",
+        "notes": "Find repositories by Mesh migration state"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/summaries",
+        "coverage": "covered",
+        "notes": "Get all Mesh migration job summaries"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/summary",
+        "coverage": "covered",
+        "notes": "Get summary for Mesh migration job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/{jobId}",
+        "coverage": "covered",
+        "notes": "Get Mesh migration job details"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/migration/mesh/{jobId}/cancel",
+        "coverage": "covered",
+        "notes": "Cancel Mesh migration job"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/{jobId}/messages",
+        "coverage": "covered",
+        "notes": "Get Mesh migration job messages"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/migration/mesh/{jobId}/summary",
+        "coverage": "covered",
+        "notes": "Get Mesh migration job summary"
+      },
+      {
+        "resource_family": "deprecated",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants",
+        "coverage": "covered",
+        "notes": "Unassign pull request participant"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist",
+        "coverage": "covered",
+        "notes": "Find repository secret scanning allowlist rules"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist",
+        "coverage": "covered",
+        "notes": "Create repository secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Get a repository secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Edit an existing repository secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Delete a repository secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Get whether a repository is exempt"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Exempt a repo from secret scanning"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Delete an exempt repository"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Find repository secret scanning rules"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Create repository secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Get a repository secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Edit an existing repository secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Delete a repository secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/allowlist",
+        "coverage": "covered",
+        "notes": "Find project secret scanning allowlist rules"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/allowlist",
+        "coverage": "covered",
+        "notes": "Create project secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Get a project secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Edit an existing project secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/allowlist/{id}",
+        "coverage": "covered",
+        "notes": "Delete a project secret scanning allowlist rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Find repos exempt from secret scanning for a project"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Bulk exempt repos from secret scanning"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Find project secret scanning rules"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Create project secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Get a project secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Edit an existing project secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/projects/{projectKey}/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Delete a project secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Find all repos exempt from secret scan"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/secret-scanning/exempt",
+        "coverage": "covered",
+        "notes": "Bulk exempt repos from secret scanning"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Find global secret scanning rules"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/secret-scanning/rules",
+        "coverage": "covered",
+        "notes": "Create global secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Get a global secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Edit a global secret scanning rule."
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/secret-scanning/rules/{id}",
+        "coverage": "covered",
+        "notes": "Delete a global secret scanning rule"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/signing/x509-certificates",
+        "coverage": "covered",
+        "notes": "Get all X.509 certificates"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/signing/x509-certificates",
+        "coverage": "covered",
+        "notes": "Create an X.509 certificate"
+      },
+      {
+        "resource_family": "security",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/signing/x509-certificates/crl/{id}",
+        "coverage": "covered",
+        "notes": "Update X.509 CRL entries"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/signing/x509-certificates/{id}",
+        "coverage": "covered",
+        "notes": "Delete an X.509 certificate"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/api/latest/system-signing/configuration",
+        "coverage": "covered",
+        "notes": "Get system signing configuration"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/api/latest/system-signing/configuration",
+        "coverage": "covered",
+        "notes": "Update system signing configuration"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/users",
+        "coverage": "covered",
+        "notes": "Update user details"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/api/latest/users/credentials",
+        "coverage": "covered",
+        "notes": "Set password"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/users/{userSlug}/avatar.png",
+        "coverage": "covered",
+        "notes": "Update user avatar"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/api/latest/users/{userSlug}/avatar.png",
+        "coverage": "covered",
+        "notes": "Delete user avatar"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/api/latest/users/{userSlug}/settings",
+        "coverage": "covered",
+        "notes": "Get user settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "POST",
+        "path_template": "/rest/api/latest/users/{userSlug}/settings",
+        "coverage": "covered",
+        "notes": "Update user settings"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "DELETE",
+        "path_template": "/rest/audit/latest/notification-settings/retention-config-review",
+        "coverage": "covered",
+        "notes": "Dismiss retention config notification"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/authconfig/latest/idps",
+        "coverage": "covered",
+        "notes": "Get all configured IdPs"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/authconfig/latest/idps",
+        "coverage": "covered",
+        "notes": "Create IdP configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/authconfig/latest/idps/{id}",
+        "coverage": "covered",
+        "notes": "Get IdP configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/authconfig/latest/idps/{id}",
+        "coverage": "covered",
+        "notes": "Delete IdP configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PATCH",
+        "path_template": "/rest/authconfig/latest/idps/{id}",
+        "coverage": "covered",
+        "notes": "Update IdP configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/authconfig/latest/jit-users",
+        "coverage": "covered",
+        "notes": "Get all JIT provisioned users"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/authconfig/latest/login-options",
+        "coverage": "covered",
+        "notes": "Get available login options"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/authconfig/latest/sso",
+        "coverage": "covered",
+        "notes": "Get SSO configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PATCH",
+        "path_template": "/rest/authconfig/latest/sso",
+        "coverage": "covered",
+        "notes": "Update SSO configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/basicauth/latest/config",
+        "coverage": "covered",
+        "notes": "Get basic auth configuration"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/basicauth/latest/config",
+        "coverage": "covered",
+        "notes": "Update basic auth configuration"
+      },
+      {
+        "resource_family": "security",
+        "method": "GET",
+        "path_template": "/rest/gpg/latest/keys",
+        "coverage": "covered",
+        "notes": "Get all GPG keys"
+      },
+      {
+        "resource_family": "security",
+        "method": "POST",
+        "path_template": "/rest/gpg/latest/keys",
+        "coverage": "covered",
+        "notes": "Create a GPG key"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/gpg/latest/keys",
+        "coverage": "covered",
+        "notes": "Delete all GPG keys for user"
+      },
+      {
+        "resource_family": "security",
+        "method": "DELETE",
+        "path_template": "/rest/gpg/latest/keys/{fingerprintOrId}",
+        "coverage": "covered",
+        "notes": "Delete a GPG key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh",
+        "coverage": "covered",
+        "notes": "Get repository SSH keys"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh",
+        "coverage": "covered",
+        "notes": "Add repository SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh/{keyId}",
+        "coverage": "covered",
+        "notes": "Get repository SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh/{keyId}",
+        "coverage": "covered",
+        "notes": "Revoke repository SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh/{keyId}/permission/{permission}",
+        "coverage": "covered",
+        "notes": "Update repository SSH key permission"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/ssh",
+        "coverage": "covered",
+        "notes": "Get SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/ssh",
+        "coverage": "covered",
+        "notes": "Add project SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/ssh/{keyId}",
+        "coverage": "covered",
+        "notes": "Get project SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/ssh/{keyId}",
+        "coverage": "covered",
+        "notes": "Revoke project SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "PUT",
+        "path_template": "/rest/keys/latest/projects/{projectKey}/ssh/{keyId}/permission/{permission}",
+        "coverage": "covered",
+        "notes": "Update project SSH key permission"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/keys/latest/ssh/{keyId}",
+        "coverage": "covered",
+        "notes": "Revoke project SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/ssh/{keyId}/projects",
+        "coverage": "covered",
+        "notes": "Get project SSH keys"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/keys/latest/ssh/{keyId}/repos",
+        "coverage": "covered",
+        "notes": "Get repository SSH key"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/account/settings/preferred-mirror",
+        "coverage": "covered",
+        "notes": "Get preferred mirror"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/account/settings/preferred-mirror",
+        "coverage": "covered",
+        "notes": "Set preferred mirror"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "DELETE",
+        "path_template": "/rest/mirroring/latest/account/settings/preferred-mirror",
+        "coverage": "covered",
+        "notes": "Remove preferred mirror"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/analyticsSettings",
+        "coverage": "covered",
+        "notes": "Get analytics settings from upstream"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/authenticate",
+        "coverage": "covered",
+        "notes": "Authenticate on behalf of a user"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/farmNodes",
+        "coverage": "covered",
+        "notes": "Get farm nodes"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/mirrorRepos/{externalRepositoryId}",
+        "coverage": "covered",
+        "notes": "Get clone URLs"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/mirrorServers",
+        "coverage": "covered",
+        "notes": "Get all mirrors"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/mirrorServers/{mirrorId}",
+        "coverage": "covered",
+        "notes": "Get mirror by ID"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "PUT",
+        "path_template": "/rest/mirroring/latest/mirrorServers/{mirrorId}",
+        "coverage": "covered",
+        "notes": "Upgrade mirror server"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "DELETE",
+        "path_template": "/rest/mirroring/latest/mirrorServers/{mirrorId}",
+        "coverage": "covered",
+        "notes": "Delete mirror by ID"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/mirrorServers/{mirrorId}/events",
+        "coverage": "covered",
+        "notes": "Publish RepositoryMirrorEvent"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/progress",
+        "coverage": "covered",
+        "notes": "Get synchronization progress state"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/projects/{projectId}",
+        "coverage": "covered",
+        "notes": "Get project"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/projects/{projectId}/repos",
+        "coverage": "covered",
+        "notes": "Get hashes for repositories in project"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/repos",
+        "coverage": "covered",
+        "notes": "Get content hashes for repositories"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/repos/{repoId}",
+        "coverage": "covered",
+        "notes": "Get content hash for a repository"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/repos/{repoId}/mirrors",
+        "coverage": "covered",
+        "notes": "Get mirrors for repository"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/requests",
+        "coverage": "covered",
+        "notes": "Get mirroring requests"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/requests",
+        "coverage": "covered",
+        "notes": "Create a mirroring request"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/requests/{mirroringRequestId}",
+        "coverage": "covered",
+        "notes": "Get a mirroring request"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "DELETE",
+        "path_template": "/rest/mirroring/latest/requests/{mirroringRequestId}",
+        "coverage": "covered",
+        "notes": "Delete a mirroring request"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/requests/{mirroringRequestId}/accept",
+        "coverage": "covered",
+        "notes": "Accept a mirroring request"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/requests/{mirroringRequestId}/reject",
+        "coverage": "covered",
+        "notes": "Reject a mirroring request"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/out-of-sync-repos/content",
+        "coverage": "covered",
+        "notes": "Get out-of-sync repositories"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/projects/{projectKey}/repos/{repositorySlug}/repo-lock-owner",
+        "coverage": "covered",
+        "notes": "Get the repository lock owner for the syncing process"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/projects/{projectKey}/repos/{repositorySlug}/repoSyncStatus",
+        "coverage": "covered",
+        "notes": "Gets information about the mirrored repository"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/refChangesQueue",
+        "coverage": "covered",
+        "notes": "Get items in ref changes queue"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/refChangesQueue/count",
+        "coverage": "covered",
+        "notes": "Get total number of items in ref changes queue"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/repo-lock-owners",
+        "coverage": "covered",
+        "notes": "Get all the repository lock owners for the syncing process"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/supportInfo/repoSyncStatus",
+        "coverage": "covered",
+        "notes": "Get sync status of repositories"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/syncSettings",
+        "coverage": "covered",
+        "notes": "Get upstream settings"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "PUT",
+        "path_template": "/rest/mirroring/latest/syncSettings",
+        "coverage": "covered",
+        "notes": "Update upstream settings"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/syncSettings/mode",
+        "coverage": "covered",
+        "notes": "Get mirror mode"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "PUT",
+        "path_template": "/rest/mirroring/latest/syncSettings/mode",
+        "coverage": "covered",
+        "notes": "Update mirror mode"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/syncSettings/projects",
+        "coverage": "covered",
+        "notes": "Get mirrored project IDs"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/syncSettings/projects",
+        "coverage": "covered",
+        "notes": "Add multiple projects to be mirrored"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/syncSettings/projects/{projectId}",
+        "coverage": "covered",
+        "notes": "Add project to be mirrored"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "DELETE",
+        "path_template": "/rest/mirroring/latest/syncSettings/projects/{projectId}",
+        "coverage": "covered",
+        "notes": "Stop mirroring project"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "GET",
+        "path_template": "/rest/mirroring/latest/upstreamServer",
+        "coverage": "covered",
+        "notes": "Get upstream server"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/zdu/end",
+        "coverage": "covered",
+        "notes": "End ZDU upgrade on mirror farm"
+      },
+      {
+        "resource_family": "mirroring",
+        "method": "POST",
+        "path_template": "/rest/mirroring/latest/zdu/start",
+        "coverage": "covered",
+        "notes": "Start ZDU upgrade on mirror farm"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/policies/latest/admin/repos/archive",
+        "coverage": "covered",
+        "notes": "Get repository archive policy"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/policies/latest/admin/repos/archive",
+        "coverage": "covered",
+        "notes": "Update repository archive policy"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "GET",
+        "path_template": "/rest/policies/latest/admin/repos/delete",
+        "coverage": "covered",
+        "notes": "Get repository delete policy"
+      },
+      {
+        "resource_family": "admin/system",
+        "method": "PUT",
+        "path_template": "/rest/policies/latest/admin/repos/delete",
+        "coverage": "covered",
+        "notes": "Update the repository delete policy"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/ssh/latest/keys",
+        "coverage": "covered",
+        "notes": "Get SSH keys for user"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/ssh/latest/keys",
+        "coverage": "covered",
+        "notes": "Add SSH key for user"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/ssh/latest/keys",
+        "coverage": "covered",
+        "notes": "Delete all user SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/ssh/latest/keys/{keyId}",
+        "coverage": "covered",
+        "notes": "Get SSH key for user by keyId"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/ssh/latest/keys/{keyId}",
+        "coverage": "covered",
+        "notes": "Remove SSH key"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/ssh/latest/settings",
+        "coverage": "covered",
+        "notes": "Get SSH settings"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/authenticate",
+        "coverage": "covered",
+        "notes": "Authenticate with 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/tsv/latest/authenticate/captcha",
+        "coverage": "covered",
+        "notes": "Get CAPTCHA challenge"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/authenticate/recovery-code",
+        "coverage": "covered",
+        "notes": "Authenticate using recovery code"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/authenticate/totp-code",
+        "coverage": "covered",
+        "notes": "Authenticate using TOTP code"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/tsv/latest/elevate-permissions",
+        "coverage": "covered",
+        "notes": "Get elevated session status"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/elevate-permissions/password",
+        "coverage": "covered",
+        "notes": "Create elevated session with password"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/elevate-permissions/recovery-code",
+        "coverage": "covered",
+        "notes": "Create elevated session with recovery code"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/elevate-permissions/totp",
+        "coverage": "covered",
+        "notes": "Create elevated session with TOTP"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/tsv/latest/sso-management-status",
+        "coverage": "covered",
+        "notes": "Get SSO management status"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "GET",
+        "path_template": "/rest/tsv/latest/status",
+        "coverage": "covered",
+        "notes": "Get two-step verification status"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/complete-enforced-enrollment",
+        "coverage": "covered",
+        "notes": "Complete enforced enrollment in 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/complete-enrollment-update",
+        "coverage": "covered",
+        "notes": "Complete authentication app update for 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/complete-voluntary-enrollment",
+        "coverage": "covered",
+        "notes": "Complete voluntary enrollment in 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/recovery-code/rotate",
+        "coverage": "covered",
+        "notes": "Rotate recovery code"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/start-enforced-enrollment",
+        "coverage": "covered",
+        "notes": "Start enforced enrollment in 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/start-enrollment-update",
+        "coverage": "covered",
+        "notes": "Start authentication app update for 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "POST",
+        "path_template": "/rest/tsv/latest/totp/start-voluntary-enrollment",
+        "coverage": "covered",
+        "notes": "Start voluntary enrollment in 2SV"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/tsv/latest/totp/unenroll",
+        "coverage": "covered",
+        "notes": "Uneroll current user from two-step verification"
+      },
+      {
+        "resource_family": "authentication",
+        "method": "DELETE",
+        "path_template": "/rest/tsv/latest/totp/unenroll/user/{userName}",
+        "coverage": "covered",
+        "notes": "Unenroll specific user from two-step verification"
+      }
+    ]
+  }
+}

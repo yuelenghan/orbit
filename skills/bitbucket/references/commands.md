@@ -1,0 +1,630 @@
+# Bitbucket CLI command reference
+
+Use the packaged launcher through `${BITBUCKET_SKILL_DIR}` so commands work from the current shell directory:
+
+- macOS/Linux: `${BITBUCKET_SKILL_DIR}/bin/bitbucket <command> [options]`
+- Windows: `${BITBUCKET_SKILL_DIR}\bin\bitbucket.cmd <command> [options]`
+
+`${BITBUCKET_SKILL_DIR}` is a documentation placeholder. Resolve it to a real launcher path before executing commands when the host has not already substituted it.
+
+## Core diagnostics
+
+- `version` — print runtime and build version information.
+- `doctor` — run local environment and configuration diagnostics.
+
+## Help discovery
+
+- `bitbucket <group> --help` — show help for a command group.
+- `bitbucket <group> <action> --help` — show help for a specific action.
+- `bitbucket <group> -h` and `bitbucket <group> <action> -h` — short forms of the same help output.
+
+## Configuration
+
+- `config set --base-url <URL> --token <TOKEN>` — store Bitbucket base URL and token locally.
+- `config get` — read stored config metadata.
+- `config clear` — remove stored config.
+
+## Repository operations
+
+- `repo list --project <KEY>` — list accessible repositories in a project.
+- `repo get --project <KEY> --repo <slug>` — read one repository.
+- `repo create --project <KEY> --name <name> [--scm <scmId>] [--forkable <true|false>] [--public <true|false>]` — create one repository in a project.
+- `repo update --project <KEY> --repo <slug> [--name <name>] [--description <text>]` — update one repository metadata.
+- `repo delete --project <KEY> --repo <slug>` — delete one repository.
+- `repo fork --project <KEY> --repo <slug> --target-project <KEY> [--name <name>]` — fork one repository into another project.
+- `repo setting-get --project <KEY> --repo <slug> --key <property-key>` — read one repository setting.
+- `repo setting-create --project <KEY> --repo <slug> --key <property-key> --value '<json>'` — create one repository setting.
+- `repo setting-update --project <KEY> --repo <slug> --key <property-key> --value '<json>'` — update one repository setting.
+- `repo setting-delete --project <KEY> --repo <slug> --key <property-key>` — delete one repository setting.
+- `repo browse --project <KEY> --repo <slug> [--path <path>] [--at <ref>]` — browse repository tree or file metadata.
+- `repo raw --project <KEY> --repo <slug> --path <path> [--at <ref>]` — read raw file content.
+- `repo content --project <KEY> --repo <slug> --path <path> [--at <ref>]` — read full file content from the browse endpoint.
+- `repo file-upsert --project <KEY> --repo <slug> --branch <ref> --path <path> --content <text> --message <text>` — create or update a UTF-8 text file on an existing branch and return the new commit.
+- `repo files --project <KEY> --repo <slug> [--at <ref>]` — list files in a repository directory.
+- `repo archive --project <KEY> --repo <slug> [--path <path>] [--filename <name>] [--at <ref>] [--prefix <prefix>] [--format <format>]` — read repository archive request metadata and streamed content.
+- `repo pr-settings --project <KEY> --repo <slug>` — read repository pull request restriction settings.
+- `repo pr-settings-update --project <KEY> --repo <slug> [--required-approvers <N>] [--required-all-tasks-complete <true|false>] [--required-successful-builds <N>]` — update repository pull request restriction settings.
+- `repo default-reviewer-conditions --project <KEY> --repo <slug>` — list repository default reviewer conditions.
+- `repo default-reviewer-conditions-create --project <KEY> --repo <slug> --value '<json>'` — create one repository default reviewer condition.
+- `repo default-reviewer-conditions-update --project <KEY> --repo <slug> --condition-id <ID> --value '<json>'` — update one repository default reviewer condition by ID.
+- `repo default-reviewer-conditions-delete --project <KEY> --repo <slug> --condition-id <ID>` — delete one repository default reviewer condition by ID.
+- `repo project-default-reviewer-conditions --project <KEY>` — list project default reviewer conditions.
+- `repo project-default-reviewer-conditions-create --project <KEY> --value '<json>'` — create one project default reviewer condition.
+- `repo project-default-reviewer-conditions-update --project <KEY> --condition-id <ID> --value '<json>'` — update one project default reviewer condition by ID.
+- `repo project-default-reviewer-conditions-delete --project <KEY> --condition-id <ID>` — delete one project default reviewer condition by ID.
+- `repo branch-restrictions --project <KEY> [--repo <slug>]` — list project or repository branch restrictions.
+- `repo branch-restrictions-create --project <KEY> --repo <slug> --value '<json>'` — create one repository branch restriction.
+- `repo branch-restriction-get --project <KEY> --repo <slug> --restriction-id <ID>` — read one branch restriction by ID.
+- `repo branch-restriction-delete --project <KEY> --repo <slug> --restriction-id <ID>` — delete one branch restriction by ID.
+- `repo default-tasks --project <KEY> [--repo <slug>]` — list project or repository default tasks.
+- `repo default-tasks-create --project <KEY> [--repo <slug>] --value '<json>'` — create one project or repository default task.
+- `repo default-tasks-update --project <KEY> [--repo <slug>] --task-id <ID> --value '<json>'` — update one project or repository default task.
+- `repo default-tasks-delete --project <KEY> [--repo <slug>] --task-id <ID>` — delete one project or repository default task.
+- `repo default-tasks-clear --project <KEY> [--repo <slug>]` — clear all project or repository default tasks.
+- `repo required-reviewers --project <KEY> --repo <slug> [--source-ref <ref>] [--target-ref <ref>] [--source-repo-id <id>] [--target-repo-id <id>]` — compute required reviewers for pull request creation.
+- `repo diff --project <KEY> --repo <slug> [--since <ref>] [--until <ref>] [--path <path>]` — read repository diff.
+- `repo diff-path --project <KEY> --repo <slug> --path <path> [--since <ref>] [--until <ref>]` — read diff for a specific path.
+- `repo auto-decline-get --project <KEY> --repo <slug>` — read auto-decline settings.
+- `repo auto-decline-set --project <KEY> --repo <slug> --enabled <true|false> [--inactivity-weeks <N>]` — create or update auto-decline settings.
+- `repo auto-decline-delete --project <KEY> --repo <slug>` — delete auto-decline settings.
+- `repo auto-merge-get --project <KEY> --repo <slug>` — read auto-merge settings.
+- `repo auto-merge-set --project <KEY> --repo <slug> --enabled <true|false>` — create or update auto-merge settings.
+- `repo auto-merge-delete --project <KEY> --repo <slug>` — delete auto-merge settings.
+- `repo watch --project <KEY> --repo <slug>` — watch a repository.
+- `repo unwatch --project <KEY> --repo <slug>` — stop watching a repository.
+- `repo label-list --project <KEY> --repo <slug>` — list repository labels.
+- `repo label-add --project <KEY> --repo <slug> --name <name>` — add a label to a repository.
+- `repo label-remove --project <KEY> --repo <slug> --label-name <name>` — remove a label from a repository.
+- `repo last-modified --project <KEY> --repo <slug> [--at <ref>]` — read last modified info.
+- `repo last-modified-path --project <KEY> --repo <slug> --path <path> [--at <ref>]` — read last modified info for a specific path.
+- `repo attachment-get --project <KEY> --repo <slug> --attachment-id <ID>` — read an attachment.
+- `repo attachment-delete --project <KEY> --repo <slug> --attachment-id <ID>` — delete an attachment.
+- `repo attachment-metadata-get --project <KEY> --repo <slug> --attachment-id <ID>` — read attachment metadata.
+- `repo attachment-metadata-set --project <KEY> --repo <slug> --attachment-id <ID> --data '<json>'` — save attachment metadata.
+- `repo attachment-metadata-delete --project <KEY> --repo <slug> --attachment-id <ID>` — delete attachment metadata.
+- `repo reviewer-group-list --project <KEY> --repo <slug>` — list reviewer groups for a repository.
+- `repo reviewer-group-create --project <KEY> --repo <slug> --name <name> [--description <text>] [--avatar-url <url>]` — create a reviewer group for a repository.
+- `repo reviewer-group-get --project <KEY> --repo <slug> --group-id <ID>` — read a reviewer group by ID.
+- `repo reviewer-group-update --project <KEY> --repo <slug> --group-id <ID> [--name <name>] [--description <text>] [--avatar-url <url>]` — update a reviewer group by ID.
+- `repo reviewer-group-delete --project <KEY> --repo <slug> --group-id <ID>` — delete a reviewer group by ID.
+- `repo reviewer-group-users --project <KEY> --repo <slug> --group-id <ID>` — list users in a reviewer group.
+- `repo search [--name <name>] [--project <KEY>] [--permission <PERMISSION>] [--visibility <public|private>]` — search for repositories across all projects.
+- `repo readme --project <KEY> --repo <slug> [--at <ref>]` — read repository README content.
+- `repo contributing --project <KEY> --repo <slug> [--at <ref>]` — read repository contributing guidelines.
+- `repo license --project <KEY> --repo <slug> [--at <ref>]` — read repository license.
+- `repo forks --project <KEY> --repo <slug>` — list repository forks.
+- `repo project-branch-restriction-get --project <KEY> --restriction-id <ID>` — read a project ref restriction by ID.
+- `repo project-branch-restriction-delete --project <KEY> --restriction-id <ID>` — delete a project ref restriction by ID.
+- `repo sync-status --project <KEY> --repo <slug>` — read fork synchronization status.
+- `repo sync-disable --project <KEY> --repo <slug>` — disable fork synchronization.
+- `repo sync --project <KEY> --repo <slug> [--action <MERGE|DISCARD>]` — manual fork synchronization.
+- `repo changes --project <KEY> --repo <slug> [--since <ref>] [--until <ref>]` — read changes in a repository.
+- `repo patch --project <KEY> --repo <slug> [--since <ref>] [--until <ref>]` — read patch content.
+- `repo recent-repos` — read recently accessed repositories.
+- `repo branch-info --project <KEY> --repo <slug> --commit <COMMIT>` — read branch info by commit.
+- `repo default-branch-get --project <KEY> --repo <slug>` — read repository default branch.
+- `repo default-branch-set --project <KEY> --repo <slug> --id <ref>` — set repository default branch.
+- `repo files-path --project <KEY> --repo <slug> --path <path> [--at <ref>]` — list files in a repository subdirectory.
+- `repo hook-scripts --project <KEY> --repo <slug>` — list configured hook scripts for repository.
+- `repo hook-script-set --project <KEY> --repo <slug> --script-id <ID> --data '<json>'` — create or update a hook script assignment.
+- `repo hook-script-remove --project <KEY> --repo <slug> --script-id <ID>` — remove a hook script from repository.
+- `repo recreate --project <KEY> --repo <slug>` — retry failed repository creation.
+- `repo ref-change-activities --project <KEY> --repo <slug> [--ref <ref>]` — read ref change activity log.
+- `repo ref-change-activities-branches --project <KEY> --repo <slug>` — list branches with ref change activities.
+- `repo related --project <KEY> --repo <slug>` — read related repositories.
+
+## Branch and tag operations
+
+- `branch list --project <KEY> --repo <slug>` — list repository branches.
+- `branch create --project <KEY> --repo <slug> --name <branch> --start-point <ref>` — create a branch from a source ref.
+- `branch delete --project <KEY> --repo <slug> --name <branch> [--dry-run <true|false>] [--end-point <ref>]` — delete a branch through branch-utils.
+- `branch default-get --project <KEY> --repo <slug>` — read the repository default branch.
+- `branch default-set --project <KEY> --repo <slug> --id <ref>` — update the repository default branch.
+- `tag list --project <KEY> --repo <slug>` — list repository tags.
+- `tag get --project <KEY> --repo <slug> --name <tag>` — read one tag by name.
+- `tag create --project <KEY> --repo <slug> --name <tag> --start-point <ref> [--message <text>]` — create one tag from a start point.
+- `tag delete --project <KEY> --repo <slug> --name <tag>` — delete one tag by name.
+
+## Project operations
+
+- `project list` — list visible projects.
+- `project get --project <KEY>` — read one project.
+- `project create --key <KEY> --name <name> [--description <text>]` — create a project.
+- `project update --project <KEY> [--name <name>] [--description <text>]` — update a project.
+- `project delete --project <KEY>` — delete a project.
+- `project reviewer-group-list --project <KEY>` — list reviewer groups for a project.
+- `project reviewer-group-create --project <KEY> --name <name> [--description <text>] [--avatar-url <url>]` — create a reviewer group for a project.
+- `project reviewer-group-get --project <KEY> --group-id <ID>` — read a project reviewer group by ID.
+- `project reviewer-group-update --project <KEY> --group-id <ID> [--name <name>] [--description <text>] [--avatar-url <url>]` — update a project reviewer group by ID.
+- `project reviewer-group-delete --project <KEY> --group-id <ID>` — delete a project reviewer group by ID.
+- `project merge-strategy-get --project <KEY> --scm-id <scmId>` — read project merge strategy.
+- `project merge-strategy-set --project <KEY> --scm-id <scmId> --data '<json>'` — update project merge strategy.
+- `project auto-decline-get --project <KEY>` — read project auto-decline settings.
+- `project auto-decline-set --project <KEY> --enabled <true|false> [--inactivity-weeks <N>]` — update project auto-decline settings.
+- `project auto-decline-delete --project <KEY>` — delete project auto-decline settings.
+- `project auto-merge-get --project <KEY>` — read project auto-merge settings.
+- `project auto-merge-set --project <KEY> --enabled <true|false>` — update project auto-merge settings.
+- `project auto-merge-delete --project <KEY>` — delete project auto-merge settings.
+- `project avatar --project <KEY>` — read project avatar.
+- `project avatar-update --project <KEY> --data '<json>'` — update project avatar.
+- `project hook-avatar --hook-key <KEY>` — read hook avatar.
+- `project hook-scripts --project <KEY>` — list project hook scripts.
+- `project hook-script-set --project <KEY> --script-id <ID> --data '<json>'` — create or update a project hook script.
+- `project hook-script-remove --project <KEY> --script-id <ID>` — remove a project hook script.
+- `project settings-restriction-all --project <KEY>` — list all project settings restrictions.
+- `project settings-restriction-get --project <KEY> [--feature <feature>]` — read project settings restriction.
+- `project settings-restriction-set --project <KEY> --data '<json>'` — enforce project settings restriction.
+- `project settings-restriction-delete --project <KEY> --data '<json>'` — stop enforcing project settings restriction.
+
+## Commit and compare operations
+
+- `commit list --project <KEY> --repo <slug>` — list repository commits.
+- `commit get --project <KEY> --repo <slug> --id <COMMIT>` — read one commit.
+- `commit changes --project <KEY> --repo <slug> --id <COMMIT>` — list commit changed files.
+- `commit comments --project <KEY> --repo <slug> --id <COMMIT>` — list commit comments.
+- `commit comment-create --project <KEY> --repo <slug> --id <COMMIT> --text <TEXT>` — create one commit comment.
+- `commit comment-get --project <KEY> --repo <slug> --id <COMMIT> --comment-id <ID>` — read one commit comment.
+- `commit comment-update --project <KEY> --repo <slug> --id <COMMIT> --comment-id <ID> --text <TEXT> --version <N>` — update one commit comment.
+- `commit comment-delete --project <KEY> --repo <slug> --id <COMMIT> --comment-id <ID> --version <N>` — delete one commit comment.
+- `commit pull-requests --project <KEY> --repo <slug> --id <COMMIT>` — list pull requests containing a commit.
+- `commit build-status --project <KEY> --repo <slug> --id <COMMIT>` — read build status summary for a commit.
+- `commit build-status-create --project <KEY> --repo <slug> --id <COMMIT> --key <KEY> --state <STATE> --url <URL> [--name <TEXT>] [--description <TEXT>]` — create one build status for a commit.
+- `commit diff-path --project <KEY> --repo <slug> --id <COMMIT> --path <path>` — read diff for a specific path at a commit.
+- `commit diff-stats-summary --project <KEY> --repo <slug> --id <COMMIT> --path <path>` — read diff stats summary for a path at a commit.
+- `commit merge-base --project <KEY> --repo <slug> --id <COMMIT> --other-id <COMMIT>` — read common ancestor of two commits.
+- `commit watch --project <KEY> --repo <slug> --id <COMMIT>` — watch a commit.
+- `commit unwatch --project <KEY> --repo <slug> --id <COMMIT>` — stop watching a commit.
+- `commit comment-react --project <KEY> --repo <slug> --id <COMMIT> --comment-id <ID> --emoticon <EMOTICON>` — react to a commit comment.
+- `commit comment-unreact --project <KEY> --repo <slug> --id <COMMIT> --comment-id <ID> --emoticon <EMOTICON>` — remove a reaction from a commit comment.
+- `compare changes --project <KEY> --repo <slug> --from <ref> --to <ref>` — list file changes between two refs.
+- `compare commits --project <KEY> --repo <slug> --from <ref> --to <ref>` — list commits between two refs.
+- `compare diff --project <KEY> --repo <slug> --from <ref> --to <ref> --path <path>` — read compare diff for one path.
+- `compare diff-stats-summary --project <KEY> --repo <slug> --from <ref> --to <ref> [--path <path>]` — read compare diff statistics summary.
+
+## System operations
+
+- `system application-properties` — read Bitbucket application properties.
+- `system license` — read Bitbucket license information.
+- `system license-update --license <text>` — update Bitbucket license information.
+- `system default-branch-get` — read global default branch settings.
+- `system default-branch-set --id <ref>` — set global default branch settings.
+- `system default-branch-clear` — clear global default branch settings.
+- `system banner-get` — read announcement banner settings.
+- `system banner-set --message <text> --active <true|false>` — set announcement banner settings.
+- `system banner-clear` — clear announcement banner settings.
+- `system cluster` — read cluster information.
+- `system mesh-nodes` — read mesh nodes.
+- `system mesh-node-register --name <text> --rpc-url <url> [--rpc-id <id>] [--state <AVAILABLE|DELETING|DISABLED|DRAINING|OFFLINE>] [--offline <true|false>] [--availability-zone <text>]` — register a mesh node.
+- `system mesh-node-get --id <id>` — read one mesh node.
+- `system mesh-node-update --id <id> --name <text> --rpc-url <url> [--rpc-id <id>] [--state <AVAILABLE|DELETING|DISABLED|DRAINING|OFFLINE>] [--offline <true|false>] [--availability-zone <text>]` — update one mesh node.
+- `system mesh-node-delete --id <id> [--force <true|false>]` — delete one mesh node.
+- `system markup-preview --text <TEXT> [--url-mode <MODE>] [--hardwrap <true|false>]` — preview markdown rendering.
+- `system merge-strategies-get --scm-id <ID>` — read global merge strategies.
+- `system merge-strategies-set --scm-id <ID> --data '<json>'` — update global merge strategies.
+- `system ssh-admin-get` — read SSH admin settings.
+- `system ssh-admin-set --data '<json>'` — update SSH admin settings.
+- `system ssh-key-types` — list supported SSH key types.
+- `system mesh-pem` — read mesh control plane PEM certificate.
+- `system mesh-connectivity` — read mesh connectivity diagnostics.
+- `system mesh-support-zips` — list mesh support zips.
+- `system mesh-support-zip --node-id <ID>` — read mesh support zip for a node.
+- `system build-capabilities` — read build capabilities.
+- `system deployment-capabilities` — read deployment capabilities.
+
+## User, group, permission, webhook, and hook operations
+
+- `user list [--filter <text>]` — list users.
+- `user get --user <slug>` — read one user.
+- `user admin-list [--filter <text>]` — list admin-visible users.
+- `user admin-create --user <slug> --display-name <text> --email <email> [--password <text>] [--notify <true|false>] [--add-to-default-group <true|false>]` — create one admin user.
+- `user admin-update --user <slug> [--display-name <text>] [--email <email>]` — update one admin user.
+- `user admin-delete --user <slug>` — delete one admin user.
+- `user admin-add-group --user <slug> --group <name>` — add one admin user to a group.
+- `user admin-remove-group --user <slug> --group <name>` — remove one admin user from a group.
+- `user admin-add-groups --name <slug> --groups <g1,g2,...>` — add a user to multiple groups.
+- `user admin-clear-captcha --name <slug>` — clear CAPTCHA for a user.
+- `user admin-set-credentials --name <slug> --password <text> --password-confirm <text>` — set password for a user.
+- `user admin-erasure-get --name <slug>` — check user removal status.
+- `user admin-erasure-create --name <slug>` — erase user information.
+- `user admin-more-members --context <slug>` — get groups for a user.
+- `user admin-more-non-members --context <slug>` — find groups a user is NOT in.
+- `user admin-rename --name <slug> --new-name <slug>` — rename a user.
+- `user admin-directories` — list user directories.
+- `user update --data '<json>'` — update current user profile.
+- `user set-credentials --data '<json>'` — set current user credentials.
+- `user avatar-update --user <slug>` — update user avatar.
+- `user avatar-delete --user <slug>` — delete user avatar.
+- `user settings-get --user <slug>` — read user settings.
+- `user settings-update --user <slug> --data '<json>'` — update user settings.
+- `user admin-add-group-deprecated --name <slug> --group <name>` — add user to group (deprecated).
+- `group list [--filter <text>]` — list groups.
+- `group members --group <name> [--filter <text>]` — list members in a group.
+- `group admin-list [--filter <text>]` — list admin-visible groups.
+- `group admin-create --group <name>` — create one admin group.
+- `group admin-delete --group <name>` — delete one admin group.
+- `group admin-add-user --group <name> --user <slug>` — add one user to an admin group.
+- `group admin-remove-user --group <name> --user <slug>` — remove one user from an admin group.
+- `group admin-add-users --group <name> --users <u1,u2,...>` — add multiple users to a group.
+- `group more-non-members --context <name> [--filter <text>]` — get users NOT in a group.
+- `group admin-add-user-deprecated --group <name> --user <slug>` — add a user to a group (deprecated).
+- `group admin-remove-user-deprecated --group <name> --user <slug>` — remove a user from a group (deprecated).
+- `perm global-user-list` — list users with explicit global permissions.
+- `perm global-user-grant --user <slug> --permission <PERM>` — grant one global user permission.
+- `perm global-user-revoke --user <slug> --permission <PERM>` — revoke one global user permission.
+- `perm global-group-list` — list groups with explicit global permissions.
+- `perm global-group-grant --group <name> --permission <PERM>` — grant one global group permission.
+- `perm global-group-revoke --group <name>` — revoke one global group permission.
+- `perm global-group-none [--filter <text>]` — list groups with no global permission.
+- `perm global-user-none [--filter <text>]` — list users with no global permission.
+- `perm project-user-list --project <KEY>` — list users with explicit project-level permissions.
+- `perm project-user-grant --project <KEY> --user <slug> --permission <PERM>` — grant one project-level user permission.
+- `perm project-user-revoke --project <KEY> --user <slug> --permission <PERM>` — revoke one project-level user permission.
+- `perm project-group-list --project <KEY>` — list groups with explicit project-level permissions.
+- `perm project-group-grant --project <KEY> --group <name> --permission <PERM>` — grant one project-level group permission.
+- `perm project-group-revoke --project <KEY> --group <name>` — revoke one project-level group permission.
+- `perm repo-user-list --project <KEY> --repo <slug>` — list users with explicit repository-level permissions.
+- `perm repo-user-grant --project <KEY> --repo <slug> --user <slug> --permission <PERM>` — grant one repository-level user permission.
+- `perm repo-user-revoke --project <KEY> --repo <slug> --user <slug> --permission <PERM>` — revoke one repository-level user permission.
+- `perm repo-group-list --project <KEY> --repo <slug>` — list groups with explicit repository-level permissions.
+- `perm repo-group-grant --project <KEY> --repo <slug> --group <name> --permission <PERM>` — grant one repository-level group permission.
+- `perm repo-group-revoke --project <KEY> --repo <slug> --group <name>` — revoke one repository-level group permission.
+- `perm repo-user-none --project <KEY> --repo <slug> [--filter <text>]` — list users without repository permission.
+- `perm repo-group-none --project <KEY> --repo <slug> [--filter <text>]` — list groups without repository permission.
+- `perm repo-delete-all --project <KEY> --repo <slug>` — revoke ALL repository permissions.
+- `perm repo-search --project <KEY> --repo <slug> [--filter <text>] [--permission <PERM>]` — search repository permissions.
+- `perm project-user-none --project <KEY> [--filter <text>]` — list users without project permission.
+- `perm project-group-none --project <KEY> [--filter <text>]` — list groups without project permission.
+- `perm project-search --project <KEY> [--filter <text>] [--permission <PERM>]` — search project permissions.
+- `perm project-delete-all --project <KEY>` — revoke ALL project permissions.
+- `perm project-permission-check --project <KEY> --permission <PERM>` — check default project permission.
+- `perm project-permission-grant --project <KEY> --permission <PERM>` — grant default project permission to all.
+- `webhook list --project <KEY> [--repo <slug>]` — list project or repository webhooks.
+- `webhook get --project <KEY> --id <ID> [--repo <slug>]` — read one project or repository webhook.
+- `webhook create --project <KEY> --name <name> --url <URL> --events <event1,event2> [--active <true|false>] [--repo <slug>]` — create one project or repository webhook.
+- `webhook update --project <KEY> --id <ID> --name <name> --url <URL> --events <event1,event2> [--active <true|false>] [--repo <slug>]` — update one project or repository webhook.
+- `webhook delete --project <KEY> --id <ID> [--repo <slug>]` — delete one project or repository webhook.
+- `webhook test --project <KEY> --url <URL> [--secret <secret>]` — test a project webhook.
+- `webhook latest-event --project <KEY> --webhook-id <ID>` — read last webhook invocation details.
+- `webhook statistics --project <KEY> --webhook-id <ID>` — read webhook statistics.
+- `webhook summary --project <KEY> --webhook-id <ID>` — read webhook statistics summary.
+- `webhook repo-list --project <KEY> --repo <slug>` — list repository webhooks.
+- `webhook repo-create --project <KEY> --repo <slug> --name <name> --url <URL> --events <event1,event2> [--secret <secret>] [--active <true|false>]` — create a repository webhook.
+- `webhook repo-get --project <KEY> --repo <slug> --webhook-id <ID>` — read one repository webhook.
+- `webhook repo-update --project <KEY> --repo <slug> --webhook-id <ID> --name <name> --url <URL> --events <event1,event2> [--secret <secret>] [--active <true|false>]` — update a repository webhook.
+- `webhook repo-delete --project <KEY> --repo <slug> --webhook-id <ID>` — delete a repository webhook.
+- `webhook repo-search --project <KEY> --repo <slug> [--event <event>]` — search repository webhooks.
+- `webhook repo-test --project <KEY> --repo <slug> --url <URL> [--secret <secret>]` — test a repository webhook.
+- `webhook repo-latest-event --project <KEY> --repo <slug> --webhook-id <ID>` — read last repository webhook invocation details.
+- `webhook repo-statistics --project <KEY> --repo <slug> --webhook-id <ID>` — read repository webhook statistics.
+- `webhook repo-summary --project <KEY> --repo <slug> --webhook-id <ID>` — read repository webhook statistics summary.
+- `hook list --project <KEY> --repo <slug>` — list repository hooks.
+- `hook get --project <KEY> --repo <slug> --key <HOOK_KEY>` — read one repository hook.
+- `hook enable --project <KEY> --repo <slug> --key <HOOK_KEY>` — enable one repository hook.
+- `hook disable --project <KEY> --repo <slug> --key <HOOK_KEY>` — disable one repository hook.
+- `hook script-create --name <name> --type <PRE|POST> --content <text> [--description <text>]` — create one hook script.
+- `hook project-list --project <KEY>` — list project hooks.
+- `hook project-enable --project <KEY> --key <HOOK_KEY>` — enable a project hook.
+- `hook project-disable --project <KEY> --key <HOOK_KEY>` — disable a project hook.
+- `hook script-get --script-id <ID>` — read a hook script.
+- `hook script-update --script-id <ID> --name <name> --content <text> [--description <text>] [--type <PRE|POST>]` — update a hook script.
+- `hook script-delete --script-id <ID>` — delete a hook script.
+- `hook script-content --script-id <ID>` — read hook script content.
+- `hook repo-get --project <KEY> --repo <slug> --key <HOOK_KEY>` — read repo hook details.
+- `hook repo-delete --project <KEY> --repo <slug> --key <HOOK_KEY>` — delete a repo hook.
+- `hook repo-settings-get --project <KEY> --repo <slug> --key <HOOK_KEY>` — read repo hook settings.
+- `hook repo-settings-update --project <KEY> --repo <slug> --key <HOOK_KEY> --data '<json>'` — update repo hook settings.
+- `hook project-get --project <KEY> --key <HOOK_KEY>` — read project hook details.
+- `hook project-settings-get --project <KEY> --key <HOOK_KEY>` — read project hook settings.
+- `hook project-settings-update --project <KEY> --key <HOOK_KEY> --data '<json>'` — update project hook settings.
+
+## Pull request operations
+
+- `pr list --project <KEY> [--repo <slug>] [--state <OPEN|MERGED|DECLINED|ALL>] [--target <ref>] [--source <ref>] [--draft <true|false>] [--query <text>] [--order <NEWEST|OLDEST>] [--after <YYYY-MM-DD>] [--before <YYYY-MM-DD>]` — list pull requests. Omit `--repo` to aggregate across all repositories in the project.
+- `pr get --project <KEY> --repo <slug> --id <PR_ID>` — read pull request details.
+- `pr comments --project <KEY> --repo <slug> --id <PR_ID> --path <FILE>` — read pull request comments.
+- `pr activities --project <KEY> --repo <slug> --id <PR_ID>` — read pull request activity history.
+- `pr commits --project <KEY> --repo <slug> --id <PR_ID>` — read pull request commits.
+- `pr diff --project <KEY> --repo <slug> --id <PR_ID>` — read the pull request diff.
+- `pr patch --project <KEY> --repo <slug> --id <PR_ID>` — read the pull request patch stream.
+- `pr file-diff --project <KEY> --repo <slug> --id <PR_ID> --path <FILE>` — read diff context for one changed file and returns the file patch plus inline anchor metadata.
+- `pr create --project <KEY> --repo <slug> --title <TEXT> --from <REF> --to <REF> [--description <TEXT>] [--reviewers <u1,u2,...>]` — create a pull request and optionally attach explicit reviewers.
+- `pr update --project <KEY> --repo <slug> --id <ID> [--title <TEXT>] [--description <TEXT>] [--to <REF>]` — update pull request metadata.
+- `pr changes --project <KEY> --repo <slug> --id <ID>` — list changed files.
+- `pr review-comment --project <KEY> --repo <slug> --id <PR_ID> --path <FILE> --line <LINE> --side new --line-type ADDED --from-hash <HASH> --to-hash <HASH> --diff-type <EFFECTIVE|RANGE|COMMIT> --text <TEXT>` — submit an inline review finding anchored to a changed line.
+- `pr approve --project <KEY> --repo <slug> --id <PR_ID>` — approve a pull request when a submitted review is clean.
+- `pr unapprove --project <KEY> --repo <slug> --id <PR_ID>` — remove a previously recorded approval.
+- `pr comment --project <KEY> --repo <slug> --id <PR_ID> --text <TEXT>` — add a PR-level comment.
+- `pr comment --project <KEY> --repo <slug> --id <PR_ID> --path <FILE> --text <TEXT>` — add a file-level comment for a whole-file finding.
+- `pr update-comment --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --text <TEXT>` — update an existing comment.
+- `pr reply-comment --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --text <TEXT>` — reply to an existing comment.
+- `pr delete-comment --project <KEY> --repo <slug> --id <ID> --comment-id <ID>` — delete an existing comment.
+- `pr resolve-thread --project <KEY> --repo <slug> --id <ID> --comment-id <ID>` — resolve a comment thread.
+- `pr unresolve-thread --project <KEY> --repo <slug> --id <ID> --comment-id <ID>` — reopen a comment thread.
+- `pr merge-check --project <KEY> --repo <slug> --id <ID>` — read mergeability status.
+- `pr build-status --project <KEY> --repo <slug> --id <ID>` — read build status summary for the PR source commit.
+- `pr merge --project <KEY> --repo <slug> --id <ID> --version <N>` — merge an eligible pull request.
+- `pr decline --project <KEY> --repo <slug> --id <ID> --version <N>` — decline a pull request.
+- `pr reopen --project <KEY> --repo <slug> --id <ID> --version <N>` — reopen a declined pull request.
+- `pr delete --project <KEY> --repo <slug> --id <ID> --version <N>` — delete a pull request.
+- `pr reviewer-list --project <KEY> --repo <slug> --id <ID>` — list reviewers.
+- `pr reviewer-add --project <KEY> --repo <slug> --id <ID> --user <NAME>` — add a reviewer.
+- `pr reviewer-add-put --project <KEY> --repo <slug> --id <ID> --user <NAME>` — add a reviewer using PUT participant semantics.
+- `pr reviewer-remove --project <KEY> --repo <slug> --id <ID> --user <NAME>` — remove a reviewer.
+- `pr participant-read --project <KEY> --repo <slug> --id <ID>` — mark participant status as read.
+- `pr auto-merge-get --project <KEY> --repo <slug> --id <ID>` — read auto-merge status for a pull request.
+- `pr auto-merge-enable --project <KEY> --repo <slug> --id <ID>` — enable auto-merge for a pull request.
+- `pr auto-merge-disable --project <KEY> --repo <slug> --id <ID>` — disable auto-merge for a pull request.
+- `pr blocker-comments --project <KEY> --repo <slug> --id <ID>` — list blocker comments on a pull request.
+- `pr blocker-comment-create --project <KEY> --repo <slug> --id <ID> --text <TEXT>` — create a blocker comment on a pull request.
+- `pr blocker-comment-get --project <KEY> --repo <slug> --id <ID> --comment-id <ID>` — read a blocker comment.
+- `pr blocker-comment-update --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --text <TEXT> --version <N>` — update a blocker comment.
+- `pr blocker-comment-delete --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --version <N>` — delete a blocker comment.
+- `pr rebase-check --project <KEY> --repo <slug> --id <ID>` — check if a pull request can be rebased.
+- `pr rebase --project <KEY> --repo <slug> --id <ID> --version <N>` — rebase a pull request.
+- `pr diff-path --project <KEY> --repo <slug> --id <ID> --path <FILE>` — read diff for a specific path.
+- `pr diff-stats-summary --project <KEY> --repo <slug> --id <ID> --path <FILE>` — read diff stats summary for a path.
+- `pr merge-base --project <KEY> --repo <slug> --id <ID>` — read the merge base commit.
+- `pr watch --project <KEY> --repo <slug> --id <ID>` — watch a pull request.
+- `pr unwatch --project <KEY> --repo <slug> --id <ID>` — unwatch a pull request.
+- `pr participant-add --project <KEY> --repo <slug> --id <ID> --user <NAME> --role <ROLE>` — add a participant to a pull request.
+- `pr apply-suggestion --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --commit-message <TEXT>` — apply a code suggestion.
+- `pr commit-message-suggestion --project <KEY> --repo <slug> --id <ID>` — read merge commit message suggestion.
+- `pr dashboard-suggestions` — list dashboard pull request suggestions.
+- `pr dashboard-list [--state <OPEN|MERGED|DECLINED|ALL>] [--role <AUTHOR|REVIEWER|PARTICIPANT>] [--participant-status <APPROVED|UNAPPROVED|NEEDS_WORK>]` — list dashboard pull requests.
+- `pr review-get --project <KEY> --repo <slug> --id <ID>` — read draft review for a pull request.
+- `pr review-submit --project <KEY> --repo <slug> --id <ID>` — submit a pull request review.
+- `pr review-discard --project <KEY> --repo <slug> --id <ID>` — discard a draft review.
+- `pr inbox [--role <REVIEWER|AUTHOR>]` — list pull requests in user inbox.
+- `pr inbox-count` — read count of pull requests in inbox.
+- `pr participant-search --project <KEY> --repo <slug> [--filter <text>]` — search PR participants.
+- `pr comment-react --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --emoticon <EMOTICON>` — react to a PR comment.
+- `pr comment-unreact --project <KEY> --repo <slug> --id <ID> --comment-id <ID> --emoticon <EMOTICON>` — remove a reaction from a PR comment.
+- `pr participant-unassign-deprecated --project <KEY> --repo <slug> --id <ID> --user <NAME>` — unassign a participant (deprecated).
+
+## Build status and code insights operations
+
+- `build status-list --project <KEY> --repo <slug> --commit <COMMIT>` — list build statuses for a commit.
+- `build status-create --project <KEY> --repo <slug> --commit <COMMIT> --key <KEY> --state <STATE> --url <URL> [--name <TEXT>] [--description <TEXT>]` — create or update a build status for a commit.
+- `build status-delete --project <KEY> --repo <slug> --commit <COMMIT> --key <KEY>` — delete a build status for a commit.
+- `build stats --commit-ids <ID1,ID2,...>` — read build status stats for multiple commits.
+- `build stats-get --commit <COMMIT>` — read build status stats for a single commit.
+- `build insight-report-list --project <KEY> --repo <slug> --commit <COMMIT>` — list code insight reports for a commit.
+- `build insight-report-get --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY>` — read a code insight report.
+- `build insight-report-create --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY> --title <TITLE> [--details <TEXT>] [--result <RESULT>] [--reporter <TEXT>] [--link <URL>] [--logo-url <URL>] [--data <JSON>]` — create or update a code insight report.
+- `build insight-report-delete --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY>` — delete a code insight report.
+- `build insight-annotation-list --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY>` — list annotations for a code insight report.
+- `build insight-annotation-create --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY> --annotations <JSON>` — bulk create annotations for a code insight report.
+- `build insight-annotation-delete --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY>` — delete all annotations for a code insight report.
+- `build insight-annotation-set --project <KEY> --repo <slug> --commit <COMMIT> --report-key <KEY> --external-id <ID> --annotation <JSON>` — create or update a single annotation.
+- `build required-list --project <KEY> --repo <slug>` — list required build conditions for a repository.
+- `build required-create --project <KEY> --repo <slug> --ref-matcher <JSON> --required-count <N> [--build-parent-keys <KEY1,KEY2,...>]` — create a required build condition.
+- `build required-update --project <KEY> --repo <slug> --condition-id <ID> --ref-matcher <JSON> --required-count <N> [--build-parent-keys <KEY1,KEY2,...>]` — update a required build condition.
+- `build required-delete --project <KEY> --repo <slug> --condition-id <ID>` — delete a required build condition.
+- `build jenkins-trigger --project <KEY> --repo <slug> --branch <ref> [--confirm-production <true|false>]` — trigger a Jenkins build for a branch through the allowlisted plugin endpoint; protected production branches require explicit confirmation.
+- `build trigger --repo <slug> --branch <name> [--project <KEY>] [--confirm-production <true|false>]` — simplified Jenkins build trigger; auto-resolves project key from repo slug when `--project` is omitted; accepts short branch names (e.g. `dev` instead of `refs/heads/dev`).
+- `build deployment-get --project <KEY> --repo <slug> --commit <COMMIT>` — read deployments for a commit.
+- `build deployment-create --project <KEY> --repo <slug> --commit <COMMIT> --key <KEY> --environment <ENV> --url <URL> [--state <STATE>] [--description <TEXT>]` — create or update a deployment for a commit.
+- `build deployment-delete --project <KEY> --repo <slug> --commit <COMMIT> --key <KEY>` — delete a deployment for a commit.
+- `build commit-annotations --project <KEY> --repo <slug> --commit <COMMIT>` — list all code insight annotations for a commit.
+
+## Access token and authentication operations
+
+- `auth project-token-list --project <KEY>` — list project HTTP access tokens.
+- `auth project-token-create --project <KEY> --name <name> --permissions <PERM1,PERM2> [--expiry-days <days>]` — create a project HTTP access token.
+- `auth project-token-get --project <KEY> --token-id <ID>` — get a project HTTP access token by ID.
+- `auth project-token-update --project <KEY> --token-id <ID> [--name <name>] [--permissions <PERM1,PERM2>] [--expiry-days <days>]` — update a project HTTP access token.
+- `auth project-token-delete --project <KEY> --token-id <ID>` — delete a project HTTP access token.
+- `auth repo-token-list --project <KEY> --repo <slug>` — list repository HTTP access tokens.
+- `auth repo-token-create --project <KEY> --repo <slug> --name <name> --permissions <PERM1,PERM2> [--expiry-days <days>]` — create a repository HTTP access token.
+- `auth repo-token-get --project <KEY> --repo <slug> --token-id <ID>` — get a repository HTTP access token by ID.
+- `auth repo-token-update --project <KEY> --repo <slug> --token-id <ID> [--name <name>] [--permissions <PERM1,PERM2>] [--expiry-days <days>]` — update a repository HTTP access token.
+- `auth repo-token-delete --project <KEY> --repo <slug> --token-id <ID>` — delete a repository HTTP access token.
+- `auth user-token-list --user <slug>` — list personal HTTP access tokens.
+- `auth user-token-create --user <slug> --name <name> --permissions <PERM1,PERM2> [--expiry-days <days>]` — create a personal HTTP access token.
+- `auth user-token-get --user <slug> --token-id <ID>` — get a personal HTTP access token by ID.
+- `auth user-token-update --user <slug> --token-id <ID> [--name <name>] [--permissions <PERM1,PERM2>] [--expiry-days <days>]` — update a personal HTTP access token.
+- `auth user-token-delete --user <slug> --token-id <ID>` — delete a personal HTTP access token.
+- `auth repo-ssh-list --project <KEY> --repo <slug>` — list repository SSH keys.
+- `auth repo-ssh-add --project <KEY> --repo <slug> --key-text <text> [--label <label>]` — add an SSH key to a repository.
+- `auth repo-ssh-get --project <KEY> --repo <slug> --key-id <ID>` — get a repository SSH key by ID.
+- `auth repo-ssh-delete --project <KEY> --repo <slug> --key-id <ID>` — delete a repository SSH key.
+- `auth repo-ssh-permission --project <KEY> --repo <slug> --key-id <ID> --permission <PERM>` — set permission for a repository SSH key.
+- `auth project-ssh-list --project <KEY>` — list project SSH keys.
+- `auth project-ssh-add --project <KEY> --key-text <text> [--label <label>]` — add an SSH key to a project.
+- `auth project-ssh-get --project <KEY> --key-id <ID>` — get a project SSH key by ID.
+- `auth project-ssh-delete --project <KEY> --key-id <ID>` — delete a project SSH key.
+- `auth project-ssh-permission --project <KEY> --key-id <ID> --permission <PERM>` — set permission for a project SSH key.
+- `auth ssh-revoke --key-id <ID>` — revoke an SSH key globally.
+- `auth ssh-projects --key-id <ID>` — list projects associated with an SSH key.
+- `auth ssh-repos --key-id <ID>` — list repositories associated with an SSH key.
+- `auth user-ssh-list` — list personal SSH keys.
+- `auth user-ssh-add --key-text <text> [--label <label>]` — add a personal SSH key.
+- `auth user-ssh-delete-all` — delete all personal SSH keys.
+- `auth user-ssh-get --key-id <ID>` — get a personal SSH key by ID.
+- `auth user-ssh-delete --key-id <ID>` — delete a personal SSH key.
+- `auth ssh-settings` — get SSH settings.
+- `auth idp-list` — list identity providers.
+- `auth idp-create --data <JSON>` — create an identity provider.
+- `auth idp-get --id <ID>` — get an identity provider by ID.
+- `auth idp-delete --id <ID>` — delete an identity provider.
+- `auth idp-update --id <ID> --data <JSON>` — update an identity provider.
+- `auth jit-users` — get JIT-provisioned users.
+- `auth login-options` — get login options.
+- `auth sso-get` — get SSO configuration.
+- `auth sso-update --data <JSON>` — update SSO configuration.
+- `auth basicauth-get` — get basic auth configuration.
+- `auth basicauth-update --data <JSON>` — update basic auth configuration.
+- `auth tsv-authenticate --data <JSON>` — authenticate with 2SV.
+- `auth tsv-captcha` — get 2SV captcha.
+- `auth tsv-recovery-code --data <JSON>` — authenticate with 2SV recovery code.
+- `auth tsv-totp-code --data <JSON>` — authenticate with TOTP code.
+- `auth tsv-elevate-status` — get elevated-permissions status.
+- `auth tsv-elevate-password --data <JSON>` — elevate permissions with password.
+- `auth tsv-elevate-recovery --data <JSON>` — elevate permissions with recovery code.
+- `auth tsv-elevate-totp --data <JSON>` — elevate permissions with TOTP.
+- `auth tsv-sso-status` — get 2SV SSO management status.
+- `auth tsv-status` — get 2SV enrollment status.
+- `auth tsv-complete-enforced --data <JSON>` — complete enforced TOTP enrollment.
+- `auth tsv-complete-update --data <JSON>` — complete TOTP enrollment update.
+- `auth tsv-complete-voluntary --data <JSON>` — complete voluntary TOTP enrollment.
+- `auth tsv-rotate-recovery --data <JSON>` — rotate TOTP recovery codes.
+- `auth tsv-start-enforced --data <JSON>` — start enforced TOTP enrollment.
+- `auth tsv-start-update --data <JSON>` — start TOTP enrollment update.
+- `auth tsv-start-voluntary --data <JSON>` — start voluntary TOTP enrollment.
+- `auth tsv-unenroll` — unenroll from 2SV.
+- `auth tsv-unenroll-user --user <name>` — unenroll a user from 2SV.
+
+## Jira integration operations
+
+- `jira create-issue --comment-id <id> --issue-key <key>` — create Jira issue from a commit comment.
+- `jira issue-commits --issue-key <key> [--max-changes <n>]` — get commits for a Jira issue key.
+- `jira entity-link --project <KEY>` — get entity link for a project.
+- `jira pr-issues --project <KEY> --repo <slug> --id <pullRequestId>` — get Jira issues for a pull request.
+
+## Mirroring operations
+
+- `mirror farm-nodes` — list mirror farm nodes.
+- `mirror clone-urls --repo-id <ID>` — get clone URLs for a mirrored repo.
+- `mirror progress` — get mirroring progress.
+- `mirror out-of-sync` — list out-of-sync repos.
+- `mirror repo-lock-owner --project <KEY> --repo <SLUG>` — get repo lock owner.
+- `mirror repo-sync-status --project <KEY> --repo <SLUG>` — get repo sync status.
+- `mirror ref-queue` — get ref changes queue.
+- `mirror ref-queue-count` — get ref changes queue count.
+- `mirror lock-owners` — list repo lock owners.
+- `mirror all-sync-status` — get all repo sync status.
+- `mirror sync-settings-get` — get sync settings.
+- `mirror sync-settings-set --data '<json>'` — set sync settings.
+- `mirror mode-get` — get sync mode.
+- `mirror mode-set --data '<json>'` — set sync mode.
+- `mirror mirrored-projects` — list mirrored projects.
+- `mirror mirror-projects-add --data '<json>'` — add projects to mirror.
+- `mirror mirror-project-add --project-id <ID>` — add a project to mirror.
+- `mirror mirror-project-remove --project-id <ID>` — remove a project from mirror.
+- `mirror upstream-server` — get upstream server info.
+- `mirror zdu-end` — end zero-downtime upgrade.
+- `mirror zdu-start` — start zero-downtime upgrade.
+- `mirror preferred-mirror-get` — get preferred mirror.
+- `mirror preferred-mirror-set --data '<json>'` — set preferred mirror.
+- `mirror preferred-mirror-delete` — delete preferred mirror.
+- `mirror analytics-settings` — get analytics settings.
+- `mirror upstream-authenticate --data '<json>'` — authenticate with upstream.
+- `mirror servers-list` — list mirror servers.
+- `mirror server-get --mirror-id <ID>` — get a mirror server.
+- `mirror server-upgrade --mirror-id <ID> --data '<json>'` — upgrade a mirror server.
+- `mirror server-delete --mirror-id <ID>` — delete a mirror server.
+- `mirror server-event --mirror-id <ID> --data '<json>'` — send event to mirror server.
+- `mirror upstream-project --project-id <ID>` — get upstream project.
+- `mirror upstream-project-repos --project-id <ID>` — list upstream project repos.
+- `mirror upstream-repos` — list upstream repos.
+- `mirror upstream-repo --repo-id <ID>` — get upstream repo.
+- `mirror upstream-repo-mirrors --repo-id <ID>` — list mirrors for upstream repo.
+- `mirror requests-list` — list mirror requests.
+- `mirror request-create --data '<json>'` — create a mirror request.
+- `mirror request-get --request-id <ID>` — get a mirror request.
+- `mirror request-delete --request-id <ID>` — delete a mirror request.
+- `mirror request-accept --request-id <ID>` — accept a mirror request.
+- `mirror request-reject --request-id <ID>` — reject a mirror request.
+
+## Security operations
+
+- `security repo-rule-list --project <KEY> --repo <slug>` — list secret scanning rules for a repository.
+- `security repo-rule-create --project <KEY> --repo <slug> --data <JSON>` — create a secret scanning rule for a repository.
+- `security repo-rule-get --project <KEY> --repo <slug> --rule-id <ID>` — get a secret scanning rule for a repository.
+- `security repo-rule-update --project <KEY> --repo <slug> --rule-id <ID> --data <JSON>` — update a secret scanning rule for a repository.
+- `security repo-rule-delete --project <KEY> --repo <slug> --rule-id <ID>` — delete a secret scanning rule for a repository.
+- `security repo-allowlist-list --project <KEY> --repo <slug>` — list secret scanning allowlist entries for a repository.
+- `security repo-allowlist-create --project <KEY> --repo <slug> --data <JSON>` — create a secret scanning allowlist entry for a repository.
+- `security repo-allowlist-get --project <KEY> --repo <slug> --allowlist-id <ID>` — get a secret scanning allowlist entry for a repository.
+- `security repo-allowlist-update --project <KEY> --repo <slug> --allowlist-id <ID> --data <JSON>` — update a secret scanning allowlist entry for a repository.
+- `security repo-allowlist-delete --project <KEY> --repo <slug> --allowlist-id <ID>` — delete a secret scanning allowlist entry for a repository.
+- `security repo-exempt-get --project <KEY> --repo <slug>` — get secret scanning exemption status for a repository.
+- `security repo-exempt-set --project <KEY> --repo <slug>` — set secret scanning exemption for a repository.
+- `security repo-exempt-delete --project <KEY> --repo <slug>` — delete secret scanning exemption for a repository.
+- `security project-rule-list --project <KEY>` — list secret scanning rules for a project.
+- `security project-rule-create --project <KEY> --data <JSON>` — create a secret scanning rule for a project.
+- `security project-rule-get --project <KEY> --rule-id <ID>` — get a secret scanning rule for a project.
+- `security project-rule-update --project <KEY> --rule-id <ID> --data <JSON>` — update a secret scanning rule for a project.
+- `security project-rule-delete --project <KEY> --rule-id <ID>` — delete a secret scanning rule for a project.
+- `security project-allowlist-list --project <KEY>` — list secret scanning allowlist entries for a project.
+- `security project-allowlist-create --project <KEY> --data <JSON>` — create a secret scanning allowlist entry for a project.
+- `security project-allowlist-get --project <KEY> --allowlist-id <ID>` — get a secret scanning allowlist entry for a project.
+- `security project-allowlist-update --project <KEY> --allowlist-id <ID> --data <JSON>` — update a secret scanning allowlist entry for a project.
+- `security project-allowlist-delete --project <KEY> --allowlist-id <ID>` — delete a secret scanning allowlist entry for a project.
+- `security project-exempt-list --project <KEY>` — list secret scanning exemptions for a project.
+- `security project-exempt-set --project <KEY> --data <JSON>` — set secret scanning exemptions for a project.
+- `security global-rule-list` — list global secret scanning rules.
+- `security global-rule-create --data <JSON>` — create a global secret scanning rule.
+- `security global-rule-get --rule-id <ID>` — get a global secret scanning rule.
+- `security global-rule-update --rule-id <ID> --data <JSON>` — update a global secret scanning rule.
+- `security global-rule-delete --rule-id <ID>` — delete a global secret scanning rule.
+- `security global-exempt-list` — list global secret scanning exemptions.
+- `security global-exempt-set --data <JSON>` — set global secret scanning exemptions.
+- `security x509-list` — list X.509 certificates.
+- `security x509-create --data <JSON>` — create an X.509 certificate.
+- `security x509-crl-update --id <ID> --data <JSON>` — update a CRL for an X.509 certificate.
+- `security x509-delete --id <ID>` — delete an X.509 certificate.
+- `security signing-config-get` — get system signing configuration.
+- `security signing-config-set --data <JSON>` — set system signing configuration.
+- `security gpg-list` — list GPG keys.
+- `security gpg-create --data <JSON>` — create a GPG key.
+- `security gpg-delete-all` — delete all GPG keys.
+- `security gpg-delete --fingerprint <FINGERPRINT>` — delete a GPG key.
+
+## Administration operations
+
+- `admin mail-get` — get mail server config.
+- `admin mail-set --data '<json>'` — set mail server config.
+- `admin mail-delete` — delete mail server config.
+- `admin mail-sender-get` — get mail sender address.
+- `admin mail-sender-set --data '<json>'` — set mail sender address.
+- `admin mail-sender-delete` — delete mail sender address.
+- `admin rate-limit-history` — get rate limit history.
+- `admin rate-limit-get` — get rate limit settings.
+- `admin rate-limit-set --data '<json>'` — set rate limit settings.
+- `admin rate-limit-users-list` — list rate-limited users.
+- `admin rate-limit-users-set --data '<json>'` — set rate limits for users.
+- `admin rate-limit-user-get --user <slug>` — get rate limit for a user.
+- `admin rate-limit-user-set --user <slug> --data '<json>'` — set rate limit for a user.
+- `admin rate-limit-user-delete --user <slug>` — delete rate limit for a user.
+- `admin label-list` — list labels.
+- `admin label-get --label <name>` — get a label.
+- `admin label-repos --label <name>` — list repos for a label.
+- `admin log-get --logger <name>` — get logger level.
+- `admin log-set --logger <name> --level <level>` — set logger level.
+- `admin root-log-get` — get root logger level.
+- `admin root-log-set --level <level>` — set root logger level.
+- `admin export-start --data '<json>'` — start migration export.
+- `admin export-preview --data '<json>'` — preview migration export.
+- `admin export-get --job-id <ID>` — get migration export status.
+- `admin export-cancel --job-id <ID>` — cancel migration export.
+- `admin export-messages --job-id <ID>` — get migration export messages.
+- `admin import-start --data '<json>'` — start migration import.
+- `admin import-get --job-id <ID>` — get migration import status.
+- `admin import-cancel --job-id <ID>` — cancel migration import.
+- `admin import-messages --job-id <ID>` — get migration import messages.
+- `admin mesh-start --data '<json>'` — start mesh migration.
+- `admin mesh-preview --data '<json>'` — preview mesh migration.
+- `admin mesh-repos` — list mesh migration repos.
+- `admin mesh-summaries` — list mesh migration summaries.
+- `admin mesh-summary` — get mesh migration summary.
+- `admin mesh-get --job-id <ID>` — get mesh migration status.
+- `admin mesh-cancel --job-id <ID>` — cancel mesh migration.
+- `admin mesh-messages --job-id <ID>` — get mesh migration messages.
+- `admin mesh-job-summary --job-id <ID>` — get mesh migration job summary.
+- `admin archive-policy-get` — get repo archive policy.
+- `admin archive-policy-set --data '<json>'` — set repo archive policy.
+- `admin delete-policy-get` — get repo delete policy.
+- `admin delete-policy-set --data '<json>'` — set repo delete policy.
+- `admin dismiss-retention` — dismiss retention config review.
+
+## Project-wide pull request queries
+
+- `pr list --project <KEY>` (without `--repo`) automatically aggregates PRs across all repositories in the project.
+- Use `--after YYYY-MM-DD` and `--before YYYY-MM-DD` to filter by date. For MERGED/DECLINED PRs, filtering uses `closedDate`; for OPEN PRs, filtering uses `updatedDate`.
+- Example: `pr list --project SAMPLE --state MERGED --after 2026-04-22` lists all PRs merged since April 22.
+
+## Notes
+
+- Prefer machine-readable output modes when available.
+- Treat write commands (`branch create`, `pr create`, `pr review-comment`, `pr approve`, `pr unapprove`, `pr comment`, `pr merge`) as state-changing operations and surface failures explicitly.

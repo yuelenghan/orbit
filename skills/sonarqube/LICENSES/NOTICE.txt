@@ -1,0 +1,1 @@
+This distributable skill packages the local sonarqube CLI and runtime bootstrap metadata.

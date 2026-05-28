@@ -1,0 +1,8 @@
+[
+  "fortify query issues",
+  "fortify query projects",
+  "fortify config get",
+  "fortify config set",
+  "fortify ssc --",
+  "fortify fcli --"
+]

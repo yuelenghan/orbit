@@ -1,0 +1,213 @@
+{
+  "version": "1.0.5",
+  "commitSha": "unknown",
+  "files": {
+    "LICENSES/NOTICE.txt": {
+      "sha256": "e1ca6dbfed2646d61ca8a6c3c6c89ce27e6e55bea947b1e03b7ed2c3c22a2087"
+    },
+    "README.txt": {
+      "sha256": "3a2d9aebb12bd328578861fc7e6f9beadfb652f4107eb8045239891da9aa5194"
+    },
+    "SKILL.md": {
+      "sha256": "838642d984f20a6c220158b64a3c5471accb93247b60b33b8dd327f9b94baae3"
+    },
+    "app/dist/src/cli.js": {
+      "sha256": "97e5a9dfa77d83586d88cdced6f44547d5b4859db54c502759638bacab479560"
+    },
+    "app/dist/src/commands/alm-integration.js": {
+      "sha256": "a49691588a9817187c808cce51b91caf99ffc6382a990755ecd81158a1f1232f"
+    },
+    "app/dist/src/commands/alm-setting.js": {
+      "sha256": "21dfb0e2356b314bb17ad28c3d6ce58be313d41dc8a7e7bca2eabb3321d98467"
+    },
+    "app/dist/src/commands/analysis.js": {
+      "sha256": "4aa563f3ab5571d0bbe2d4d0fd366c625d06a6334ec86dd240ad87fc879f6a27"
+    },
+    "app/dist/src/commands/config.js": {
+      "sha256": "d252eb41e571d3cacc8937e22d6375e666248d9ca820f3f56ddfa2eb1665c2b9"
+    },
+    "app/dist/src/commands/group.js": {
+      "sha256": "7d30249568375ee99eee1574acb41f280a75e9ca946ddfb2b95050aef984fc34"
+    },
+    "app/dist/src/commands/hotspot.js": {
+      "sha256": "7990b3b4c682bec3c660b260c225e3e30228692c088921ee67e083f17c1a274c"
+    },
+    "app/dist/src/commands/issue.js": {
+      "sha256": "689d80b71b4123d495d2e31669b8fd6ed1979f26f7b572502f5d5c500bef706e"
+    },
+    "app/dist/src/commands/metric.js": {
+      "sha256": "79bbbd02820e0a6fe647618ef035b1161a70af544c3a23e22eeb25bc64c63c29"
+    },
+    "app/dist/src/commands/new-code.js": {
+      "sha256": "49e1841e1e7b81e228a912350469a33624c4850884cdbe8ebf2eabe291f18777"
+    },
+    "app/dist/src/commands/permission.js": {
+      "sha256": "d3ced18807a15b38b3c5d57ab553609c258d6b20fde1ab26008c382a65f9daa7"
+    },
+    "app/dist/src/commands/project-branch.js": {
+      "sha256": "cbb24989021d9f526c012dc483e8f9feb2d9351a706704516c1137b5f3a35aa0"
+    },
+    "app/dist/src/commands/project-link.js": {
+      "sha256": "8d7bff10b9de9793fcd877f20e956f58f5033db9b6b4985de0c3acdbaac52430"
+    },
+    "app/dist/src/commands/project-pull-request.js": {
+      "sha256": "9fb38a66e5691dbb18bd458afca5985dfe86d40a7471b7a240db6e5519a09637"
+    },
+    "app/dist/src/commands/project-tag.js": {
+      "sha256": "747c868adda842a0d3400d2a1e236bd413162566234a04d48da890aa671c3471"
+    },
+    "app/dist/src/commands/project.js": {
+      "sha256": "54ebd1325694a4db80c4a2a73aa92c03149824b9480f83fd3113992fd42f1227"
+    },
+    "app/dist/src/commands/quality-gate.js": {
+      "sha256": "c9a4fc4eb37a7b4307f7270dee87aa953175f16a31bf8704cc451c07eef9f6bd"
+    },
+    "app/dist/src/commands/quality-profile.js": {
+      "sha256": "d5a37eaeaffaaab825aabbd2be57a90a578def203d999b073222fa20ab8c6062"
+    },
+    "app/dist/src/commands/rule.js": {
+      "sha256": "747504174f822b14f4c522e004c9ab9ca5872d1f922db59f2fd284887acda175"
+    },
+    "app/dist/src/commands/runtime.js": {
+      "sha256": "636cf82d66b8a862d5b1295d37ad851a9c137880fa1e2f289148d1df4fcf74fb"
+    },
+    "app/dist/src/commands/setting.js": {
+      "sha256": "2d7337130fff479df1ca35d076cd8795a828ecf37d08ac5cb7481a5a476c2fde"
+    },
+    "app/dist/src/commands/system.js": {
+      "sha256": "6f68ca3426f320ab8dc1140d9a0d51be7841bb747276f6cbc0034524684a0180"
+    },
+    "app/dist/src/commands/user.js": {
+      "sha256": "c0ca23766e5949a94f468bce41c0caea2cc2316fe9364f063c79091678df8ba7"
+    },
+    "app/dist/src/commands/webhook.js": {
+      "sha256": "611b8aff807fbce12fbcb96a9fd3590b8264c33274cbcddbfc938677a12779bd"
+    },
+    "app/dist/src/config/env.js": {
+      "sha256": "879b6051e17a4b3bddf4894c186aac0affe29da02da3d9fa45a0d36c5b35ea8b"
+    },
+    "app/dist/src/config/store.js": {
+      "sha256": "cb9bdbc6b3b0b3c5be739cb62e00e8db02ba918d365662b72327a85794f2f285"
+    },
+    "app/dist/src/lib/cli-helpers.js": {
+      "sha256": "79d0f24f7eec665072f657a0b36ceea66fa5f3d9d4a74ae07550fb776766a309"
+    },
+    "app/dist/src/lib/command-parser.js": {
+      "sha256": "ab57ea3970378da7fd517f6847b76a6597d230fe7ad801aa9185add2a34ef1e5"
+    },
+    "app/dist/src/lib/errors.js": {
+      "sha256": "798356fa9949aa1674633f07801feb520463ea61b0800d9777c5f4f22bb8a363"
+    },
+    "app/dist/src/lib/object.js": {
+      "sha256": "f4c60e5b1528b1d198713afdd2fce572a911b148433ddf730223aba9ed7cc0ef"
+    },
+    "app/dist/src/lib/output.js": {
+      "sha256": "14ad0c0b96a4e18743f962027c10aac2e18ebc312792e1237cc4d2796b1ff523"
+    },
+    "app/dist/src/lib/package-version.js": {
+      "sha256": "6edd579ecbe4d1e55bc6e009dd1467585c57fff9e322c100a27a988ed1bc0cd3"
+    },
+    "app/dist/src/lib/pagination.js": {
+      "sha256": "a469104f91671549c7c7d16118675a0af791310ac25cf4f7c550fdc146c2ef00"
+    },
+    "app/dist/src/runtime/metadata.js": {
+      "sha256": "5d32d1786a46dbcf1c8d6957cb29fd37bc8a0166d70f20c1a7d330b575c1b1fb"
+    },
+    "app/dist/src/services/alm-integration-service.js": {
+      "sha256": "4b8450c5bdb8873495146f7dd741a31029c9536033220bba7920e5d11f95ec0e"
+    },
+    "app/dist/src/services/alm-setting-service.js": {
+      "sha256": "4404a6b463e8ef8d93bb0144f18f2cb11a115993fbb33e08b78007e525399b6e"
+    },
+    "app/dist/src/services/analysis-service.js": {
+      "sha256": "6dec2b998140f80961ffec74e2896f6d29753385787a7150777ee38cb788bb6b"
+    },
+    "app/dist/src/services/group-service.js": {
+      "sha256": "3f4067cadadb11d511cb954be91d2d988cad3306ad5b68c345d83be74d1d79d2"
+    },
+    "app/dist/src/services/hotspot-service.js": {
+      "sha256": "f9b757bb8c5b705ed9e0005056547b19b0877d697adbc071ae67c169d24395a3"
+    },
+    "app/dist/src/services/issue-service.js": {
+      "sha256": "97d06de9b9ac23139bb94346275799a3161ff55b5e0db975599703d5fef3687a"
+    },
+    "app/dist/src/services/metric-service.js": {
+      "sha256": "07762b52104ced40c1f4bf62bb7f43f7188750b0c8a25b95070b2a1899734e8e"
+    },
+    "app/dist/src/services/new-code-service.js": {
+      "sha256": "a1277008eab15e08c11ffea7688079acd83aa606244ea9cec1b2204465d4996e"
+    },
+    "app/dist/src/services/permission-service.js": {
+      "sha256": "5935ab4054cb15a340409651b9eb75d63417349aeda9f5b07ed22bef4c7ba300"
+    },
+    "app/dist/src/services/project-branch-service.js": {
+      "sha256": "1d99dd00322e97255b05877c0e2fad88196978b2a9bdc095bd2d4d396a39fb9b"
+    },
+    "app/dist/src/services/project-link-service.js": {
+      "sha256": "09f21cf51d5ee42c1f605b7c68a3d1a23dbe654fa8d0c097e3beb1a471f750d6"
+    },
+    "app/dist/src/services/project-pull-request-service.js": {
+      "sha256": "8d931c27b7776344fbe8db25383ebe98524514af1a0c4e5a23f49211066d314e"
+    },
+    "app/dist/src/services/project-service.js": {
+      "sha256": "804f13f1e119170b6aea3d64dc8d725a38b0c3db3c21d60b34376bc8551d04a9"
+    },
+    "app/dist/src/services/project-tag-service.js": {
+      "sha256": "26830c740913a361984f0eb4db0d512ba1bc3cd036ff8297415e7f27c90c64ea"
+    },
+    "app/dist/src/services/quality-gate-service.js": {
+      "sha256": "66f7671c649c277f42cf6707a689fbc38ebbef7cf74164f671f999e8e56e58b2"
+    },
+    "app/dist/src/services/quality-profile-service.js": {
+      "sha256": "048bbc638d8101b61b1c9348272d4c7f4b39d6e3eda79f927eabf3f11a886a5f"
+    },
+    "app/dist/src/services/rule-service.js": {
+      "sha256": "0ad42cfe52f7f1880fa4ecd0940b255dab517687074a9996dc21c884994e37c4"
+    },
+    "app/dist/src/services/setting-service.js": {
+      "sha256": "4690ebdfb39dbacdb104b3949a2234192be4556485bb83064f53b5bdadd65493"
+    },
+    "app/dist/src/services/system-service.js": {
+      "sha256": "6f8e0308b22c9cf233eb083578ceac38dd979df17351eb1c6783b12031d6bb53"
+    },
+    "app/dist/src/services/user-service.js": {
+      "sha256": "0405f461066680785e93951e2a144f20009a4398186bd002d69f8cb4e5bf00a2"
+    },
+    "app/dist/src/services/webhook-service.js": {
+      "sha256": "fccd9aeb443983a86571945efa9c7a1a152e393cebffe8b9cd9329f9cf61b351"
+    },
+    "app/dist/src/sonarqube/client.js": {
+      "sha256": "41aebdbd87cfdab34c9d8b0b8d19e25d0d73bf46c9d4bb3deeb3232a72eb80ea"
+    },
+    "app/dist/src/sonarqube/http.js": {
+      "sha256": "32da217510954683afbaeca2fa646c5279dba06759296c7126f28a8514215f2c"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "1c881857d11cb9c8e7ddb6185c5bef35881a6278209fc17b51e3576609e2e204"
+    },
+    "assets/version.json": {
+      "sha256": "920def41965d8f047f0ea5f08937d43f8d52203ce8046fffe3c4549ccae48af3"
+    },
+    "bin/sonarqube": {
+      "sha256": "4384b351004f4b2ad539df93b1a1dab6e802f3d22430ce534650eebce0d00323"
+    },
+    "bin/sonarqube.cmd": {
+      "sha256": "3d9ac3de19aaa2049ab3033b301a961f267d7b4cd472e735c7ba1312d7adbb2d"
+    },
+    "examples/common-workflows.md": {
+      "sha256": "bd10ae94a9a24832bbc1621fce2942a432d0232f989c03b8ee85d99dd382fdb4"
+    },
+    "package.json": {
+      "sha256": "319251edc3a48a26a31f2c0109b0a96d54c873d142cebeb45992492f5ef55afd"
+    },
+    "references/api-coverage-baseline.json": {
+      "sha256": "cbd502a57d5f2bce9c32956b4bfbf4d6c94fed15c2e964ca2da32d5afa0f862a"
+    },
+    "references/commands.md": {
+      "sha256": "42d5b1087037427f2d42230af0658d3f5516f629832e583087874ff82c9abb7d"
+    },
+    "references/usage.md": {
+      "sha256": "3dd6a589372a62349fc24b8551a546a3f782d160f7adaee5bd9a31fd4a0a05bf"
+    }
+  }
+}

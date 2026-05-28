@@ -1,0 +1,286 @@
+{
+  "name": "jira",
+  "generatedAt": "2026-05-21T06:24:40.578Z",
+  "files": [
+    {
+      "path": "app/dist/.DS_Store",
+      "sha256": "7f61f2b3f458b82c101d3a395d5e3e95112473a566e7ec666b966bc7af33697b",
+      "size": 6148
+    },
+    {
+      "path": "app/dist/cli.d.ts",
+      "sha256": "088b0ea00cf37f5518091ecf0f4cf8784bedcb8ec5ba471ec84c8e96b646b4e7",
+      "size": 212
+    },
+    {
+      "path": "app/dist/cli.js",
+      "sha256": "d56bc6ca51562c39208dbad4eaa8f2689d54d5b592e41fb87e0ef083b9078b1d",
+      "size": 8637
+    },
+    {
+      "path": "app/dist/commands/admin.d.ts",
+      "sha256": "ff0c66608a309eabde505db2bd57dbc75896232a33ba5cb752c3ae85923f6be5",
+      "size": 1836
+    },
+    {
+      "path": "app/dist/commands/admin.js",
+      "sha256": "cb2b3bf205cf67624baee185b847451c0bf269ba5381d587fb9e8857e0be691e",
+      "size": 43735
+    },
+    {
+      "path": "app/dist/commands/agile.d.ts",
+      "sha256": "d3dd0572d7034393671a9a34bf2741f9b9ce2ad05d922d06018528629011b3cf",
+      "size": 3668
+    },
+    {
+      "path": "app/dist/commands/agile.js",
+      "sha256": "038986699a202726de5d31ea65c2bfc61ad92c629a37fff2b4748db16ee3f2a7",
+      "size": 41389
+    },
+    {
+      "path": "app/dist/commands/config.d.ts",
+      "sha256": "a66c3ada2378e56ac5f652fea664d7c00430deea808305936f9a7265ee04c39d",
+      "size": 457
+    },
+    {
+      "path": "app/dist/commands/config.js",
+      "sha256": "625195b940fad7bbdffd7cd79011548c03f359dd535b651e451a6de7ac35d059",
+      "size": 4152
+    },
+    {
+      "path": "app/dist/commands/issue.d.ts",
+      "sha256": "035cd5d14428c25930dfd08b6ef0d3b7b6bfda7a9ebb1861ae52c1169cc96f26",
+      "size": 616
+    },
+    {
+      "path": "app/dist/commands/issue.js",
+      "sha256": "e3ecb1c25bf10b5c76a1eedaa5a34e426510c46dddf546c90df75b403c149cd7",
+      "size": 51984
+    },
+    {
+      "path": "app/dist/commands/meta.d.ts",
+      "sha256": "db3cdd7daba1a6d5ad5913e3353551b21686cad302c1d8ee827342c4e3c133bd",
+      "size": 7709
+    },
+    {
+      "path": "app/dist/commands/meta.js",
+      "sha256": "7014fde6a77e2f4cc671691cbbcba74bdd23dd74bc8b44f20c31321d7a0e2513",
+      "size": 182252
+    },
+    {
+      "path": "app/dist/commands/platform.d.ts",
+      "sha256": "65bd2b491182ad20f3b85cdb560f98cf56dd45c949b4566c699dd64ddc6d2caa",
+      "size": 3240
+    },
+    {
+      "path": "app/dist/commands/platform.js",
+      "sha256": "2b25c956fc3366ce4a68f2130ea8df4baa4241fc5f24a2af863cb8433abffa3e",
+      "size": 89553
+    },
+    {
+      "path": "app/dist/commands/runtime.d.ts",
+      "sha256": "45d0e3e02f8caf9cfa4ab01bdd56b2743dcc1ddd5c70550e9fbe30e77b20d662",
+      "size": 1406
+    },
+    {
+      "path": "app/dist/commands/runtime.js",
+      "sha256": "e6a2b392d033195fc2ee3c003581c89b098497650144444e55d5c0075acb5149",
+      "size": 3642
+    },
+    {
+      "path": "app/dist/config/env.d.ts",
+      "sha256": "564fd1b78dd05cf9f49b48aae041c2ebd42dd437c9280227fb122ccf9183bf5d",
+      "size": 149
+    },
+    {
+      "path": "app/dist/config/env.js",
+      "sha256": "55ee25d47451e5ca6db318e9d53fce6b57eac65fffecd3b29eb0f984e0d97627",
+      "size": 787
+    },
+    {
+      "path": "app/dist/config/store.d.ts",
+      "sha256": "8cf14ba9228598a670860d18cc59b11553ea63333027c700b60354aa5cb6f438",
+      "size": 713
+    },
+    {
+      "path": "app/dist/config/store.js",
+      "sha256": "04caa8e60df490a0f27935cea26ca972cdba28849075514e5b0c9d0f14a5fd7c",
+      "size": 3001
+    },
+    {
+      "path": "app/dist/jira/client.d.ts",
+      "sha256": "5d9ae45ceb30f834497941f41a2843915c3ed49d12be930e4455c2e4ca3bbf65",
+      "size": 7166
+    },
+    {
+      "path": "app/dist/jira/client.js",
+      "sha256": "5a0d6a246314e8acb1951d8faf70773600d76b900d1dc882a110dcd9dc603272",
+      "size": 11772
+    },
+    {
+      "path": "app/dist/jira/http.d.ts",
+      "sha256": "4b5c2f982c11a5c25d57531ca8713daba2fd6afd1dbac352ae329b00f46fbd17",
+      "size": 1032
+    },
+    {
+      "path": "app/dist/jira/http.js",
+      "sha256": "7ba8295dfcbee197f4f16d7d7963fbe85904ac3db538567e581092285c5be6af",
+      "size": 5100
+    },
+    {
+      "path": "app/dist/lib/errors.d.ts",
+      "sha256": "3c8c3033b60f3e70c2d18e5262605bbc0c69fc2b6250fa4a525d299cd63d15c7",
+      "size": 206
+    },
+    {
+      "path": "app/dist/lib/errors.js",
+      "sha256": "4d0d0c65d1ee79ebf5a9601a5e53eb72b8a9d3b517bfb691b2e8ee992bc57a5e",
+      "size": 225
+    },
+    {
+      "path": "app/dist/lib/files.d.ts",
+      "sha256": "8ae7aaccf425fa9d5b69342aac6f63dd1976777b8fdcad8786911347a4701a62",
+      "size": 76
+    },
+    {
+      "path": "app/dist/lib/files.js",
+      "sha256": "59f326bf76f1c605a7d02f1ff5fccea1ee57c2cd505c61057bd49c053a7ea0cb",
+      "size": 645
+    },
+    {
+      "path": "app/dist/lib/output.d.ts",
+      "sha256": "4e1a8b59930ac43cfa47d988cb2300a4318f4b0e18a5f9c8c5d664cfbdfc8852",
+      "size": 677
+    },
+    {
+      "path": "app/dist/lib/output.js",
+      "sha256": "c20b7e718ba2d4bae01dbb6d25e404d069ebc28614081100a72acf5683ab20e4",
+      "size": 766
+    },
+    {
+      "path": "app/dist/lib/package-version.d.ts",
+      "sha256": "4ff23c0fc9f8c8e9d630385905e6ad895d564a4ced614e7a13bbf41e56373f71",
+      "size": 90
+    },
+    {
+      "path": "app/dist/lib/package-version.js",
+      "sha256": "05bb57156a2c9064b11164a1a150f60c9dee6a89c2bae607f0fe909593c38d00",
+      "size": 739
+    },
+    {
+      "path": "app/dist/runtime/metadata.d.ts",
+      "sha256": "2b7e32084c80ebfe94f10845311f35080612e389a05e798f407681f083fce927",
+      "size": 3542
+    },
+    {
+      "path": "app/dist/runtime/metadata.js",
+      "sha256": "fde4a7836f1a636788acecf59dea530b8f62b1a3e0c8d304379dd4a68c8fb861",
+      "size": 2787
+    },
+    {
+      "path": "app/dist/services/admin-service.d.ts",
+      "sha256": "431e8108e2e6c4091affb83e053f72a3ebc365259015a71fd64ca0343c33c1bf",
+      "size": 3794
+    },
+    {
+      "path": "app/dist/services/admin-service.js",
+      "sha256": "b1e5c20682badcfe6fbb1dd5e39483b20f2410d70d4850f950182fe30cb0143c",
+      "size": 7133
+    },
+    {
+      "path": "app/dist/services/agile-service.d.ts",
+      "sha256": "416625df9ff57d7892e3e33f69d05c8c687ff7c29b46d7cce40d88d8c99c5ffd",
+      "size": 4300
+    },
+    {
+      "path": "app/dist/services/agile-service.js",
+      "sha256": "86909a0900ccd69ec8eb4558eabada575ba2819bc4e49f2de3cb0c06757c357b",
+      "size": 8552
+    },
+    {
+      "path": "app/dist/services/issue-service.d.ts",
+      "sha256": "8dd5e959d4b170487e55242c9d9c05860ea53988140dc994c96092717f0e2838",
+      "size": 5920
+    },
+    {
+      "path": "app/dist/services/issue-service.js",
+      "sha256": "a22606610c8e9d0655cab1d00f3bfb76ea02e2c8f063715a1d85725debda58eb",
+      "size": 20139
+    },
+    {
+      "path": "app/dist/services/meta-service.d.ts",
+      "sha256": "4483da6e0174172bf6289ca2f9bf4cc8d31aae395b5bd3dce1e76d55488cbc7f",
+      "size": 18125
+    },
+    {
+      "path": "app/dist/services/meta-service.js",
+      "sha256": "856b24f5367f3e145158a27f3dcd4188561b8a279e80ed4d979f18aaf9b4249a",
+      "size": 22029
+    },
+    {
+      "path": "app/dist/services/platform-service.d.ts",
+      "sha256": "6950e682ad9156275553888ea131c65adcc41dffbd6b29a40811c95619c9dc02",
+      "size": 7615
+    },
+    {
+      "path": "app/dist/services/platform-service.js",
+      "sha256": "caee03d3d363e315aee6409d2dab49de6589b3234fbf82ae4c404dc710ccfab8",
+      "size": 10436
+    },
+    {
+      "path": "assets/runtime-bootstrap.env",
+      "sha256": "712a3a2cb59009b82d18b5099ed92727601cc08d0618511624eb4fe909dfbd45",
+      "size": 600
+    },
+    {
+      "path": "assets/version.json",
+      "sha256": "2e7a08bd3ac6e0586e2e2b0e6e4306e476d8c26f987a8a75ea642fd2b51cd825",
+      "size": 180
+    },
+    {
+      "path": "bin/jira",
+      "sha256": "69bb5be9f542c07237ca0fe2dea7547f2b2c4ddd4afef7ef3129091e6a16bd4c",
+      "size": 4145
+    },
+    {
+      "path": "bin/jira.cmd",
+      "sha256": "655c221d4f41b68a59aa489b06b80eeceacdbe281508885b297061c54831a277",
+      "size": 4502
+    },
+    {
+      "path": "examples/common-workflows.md",
+      "sha256": "854aeb0ec1ddf548653a2c48892d056b692fc52e0187b284a762cbf032d49f90",
+      "size": 1083
+    },
+    {
+      "path": "LICENSES/NOTICE.txt",
+      "sha256": "1af898f4c652f9cf777e2e158c77cbeee1e0094b2755245f6105237714ec4871",
+      "size": 175
+    },
+    {
+      "path": "package.json",
+      "sha256": "a68458d790dfb45d77b118bd1e66ff84385d28a4925743e3dfa4e7b3e83bea62",
+      "size": 173
+    },
+    {
+      "path": "README.txt",
+      "sha256": "5cb8483beaea5844406bb6e6b5e4511d05fba464e2f86c8cde6910dcbc1f22ef",
+      "size": 1526
+    },
+    {
+      "path": "references/commands.md",
+      "sha256": "a960c3cd5e332fdad01011b3694b82bcea13e41a97357a2fa6bbe1578c6968ec",
+      "size": 205
+    },
+    {
+      "path": "references/usage.md",
+      "sha256": "0d52819e35b5d82f399bbc4a17c4498806f1b1bc92d2fe0e0dded2292c9b5a28",
+      "size": 1549
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "f0a37b4e9b4ba77135535ee8003cb418641b2368b806b8aa3933b566063ed118",
+      "size": 2335
+    }
+  ]
+}

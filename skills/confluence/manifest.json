@@ -1,0 +1,355 @@
+{
+  "version": "1.1.50",
+  "commitSha": "unknown",
+  "generatedAt": "2026-05-21T05:53:33.207Z",
+  "files": {
+    "app/dist/cli-help.d.ts": {
+      "sha256": "7cc20d649f64a0862d5d8e4325ac1d6f30ff66eefe88c1a1c044862dfcfe7daf"
+    },
+    "app/dist/cli-help.js": {
+      "sha256": "f0c201fd2036998aa83298cfeaddd365c01c95a46d5e4ef9b11c4c23714ee23f"
+    },
+    "app/dist/cli.d.ts": {
+      "sha256": "088b0ea00cf37f5518091ecf0f4cf8784bedcb8ec5ba471ec84c8e96b646b4e7"
+    },
+    "app/dist/cli.js": {
+      "sha256": "70b799177484d5236b59e01e548718ef17494f6c71325e55c45a9974678e49d4"
+    },
+    "app/dist/commands/admin.d.ts": {
+      "sha256": "cb6c46bdcb1edd8818bbcaf3dbced2f5aaad1041b679dca1d19dcee6a40402b1"
+    },
+    "app/dist/commands/admin.js": {
+      "sha256": "b30c3c65f0370a6655e8727000790e2398b72650a8b43b2d609f0994d2d8a7a7"
+    },
+    "app/dist/commands/attachment.d.ts": {
+      "sha256": "c29fe40c79ebd23095506e8ce17b824872a30fe3525dbb70644d7c144cf0a0f2"
+    },
+    "app/dist/commands/attachment.js": {
+      "sha256": "6d238476d23984cf96892532e007a72b2241c6e0e83867a54cb2061720e6b09b"
+    },
+    "app/dist/commands/blogpost.d.ts": {
+      "sha256": "f83b29bd9b5c03c63d9bb865bb3c4e4f522fcb7d52d8c95bdfdfd85dd35754ee"
+    },
+    "app/dist/commands/blogpost.js": {
+      "sha256": "20c14e416171f40a79c077f38c37a3ad86bb50213b4a65b81bab5d5e9d7ca9e5"
+    },
+    "app/dist/commands/comment.d.ts": {
+      "sha256": "63f266b60d8a5da45c3a3a9b43c7a5b274ac1f6c1311084dac576b580383ded9"
+    },
+    "app/dist/commands/comment.js": {
+      "sha256": "7c4189fa5732c05425312a06f1bac3adf7f8851367498ccc87c558e598da322a"
+    },
+    "app/dist/commands/config.d.ts": {
+      "sha256": "c0304a665eba320714676c827b31f30cba6b795f2de8ab1a8d753055e3a7efb5"
+    },
+    "app/dist/commands/config.js": {
+      "sha256": "ead6f5fc89ef2ea7723903e0bd15729951f6ab1013b90f1e1543c4b61260ffa1"
+    },
+    "app/dist/commands/content.d.ts": {
+      "sha256": "c7bc5609bda4e4558a16085fa83209f38e3a5b3f613d6c6f074c54d9f3a17aff"
+    },
+    "app/dist/commands/content.js": {
+      "sha256": "ff73414e6cdd6ad2fc8556162c72fdbb8a3c4696a303ed309168aab83b62f2f8"
+    },
+    "app/dist/commands/group.d.ts": {
+      "sha256": "2df02856258314dd418e5a2698d44661e454db1a3e4844a8660454e7dc7715b9"
+    },
+    "app/dist/commands/group.js": {
+      "sha256": "d8f10480d13c1eee63cf7cd28c132b2bb733d1c6b55af5c88f0129c45e7c0207"
+    },
+    "app/dist/commands/page.d.ts": {
+      "sha256": "9bf241a2578c373bfb426caca159c7f5300f6763d1dce934111fb66315193dd8"
+    },
+    "app/dist/commands/page.js": {
+      "sha256": "3054d9e889c0056aaca661adeeda8c8e0e082f6e69452ad66dcff160c67bbce0"
+    },
+    "app/dist/commands/permission.d.ts": {
+      "sha256": "23c937ea9fe01af2dbe9e4ea106144a150bc34556d29269cd6f581a78efc89c3"
+    },
+    "app/dist/commands/permission.js": {
+      "sha256": "6268a1c9a9eb848c8c5f06b8bdbc75ca6950672aa0722f6f524a78a9bc37590c"
+    },
+    "app/dist/commands/runtime.d.ts": {
+      "sha256": "d05d8f2983dfc6f551885b48de9fb137bc4ec12e56a2c95a5fcff11be69381fd"
+    },
+    "app/dist/commands/runtime.js": {
+      "sha256": "467c689e097f929a3dc259b788ec182eb57268b235cce49991243e3463c59c62"
+    },
+    "app/dist/commands/search.d.ts": {
+      "sha256": "58f034ae990155a04ee039121ed640f2258a362e1dbeed043d3a7ee4d42c17e6"
+    },
+    "app/dist/commands/search.js": {
+      "sha256": "2c196f809457040e4ce0b69766a20254280ae8daeb079d99cfe6786dcb99bc34"
+    },
+    "app/dist/commands/space.d.ts": {
+      "sha256": "73be1c0ca4399be23e79130ec34a47e3e6fe1ca8a5dd4bade31dabf61671c2bb"
+    },
+    "app/dist/commands/space.js": {
+      "sha256": "ec430f913b8d144f2a1989eddd00466ee5b1835d23f1327a8b1ec78badb42e48"
+    },
+    "app/dist/commands/system.d.ts": {
+      "sha256": "b91990d8487680fcb22f5f1c585759145f7c736013885d2c948c71159a04103b"
+    },
+    "app/dist/commands/system.js": {
+      "sha256": "e0f741af03a2c9444901fc4554355d3c39d71821a47414a45ac678bfc65bc9b7"
+    },
+    "app/dist/commands/user.d.ts": {
+      "sha256": "484dd0d964c20d1ff1f1da72992963fd85f8b425d2836376790193397772b2f3"
+    },
+    "app/dist/commands/user.js": {
+      "sha256": "dbd75ba0223f5b9e4abc8c8eeb8e98f3e478bf3999e283a7ccb3c6ddf602215a"
+    },
+    "app/dist/commands/webhook.d.ts": {
+      "sha256": "aa3794ceed4ac94a4f6eaba684a6f44636786cc6adc5b1fb17ce8733c2c64f1d"
+    },
+    "app/dist/commands/webhook.js": {
+      "sha256": "0ffbe0dd45303be9e31a30523a3d55127ee00efd764c9f15c92bcad760b2d089"
+    },
+    "app/dist/config/env.d.ts": {
+      "sha256": "564fd1b78dd05cf9f49b48aae041c2ebd42dd437c9280227fb122ccf9183bf5d"
+    },
+    "app/dist/config/env.js": {
+      "sha256": "cd6a2b85bfba0187c5efa2b34a4e1a7dc32e8837090feb141da91112770355cf"
+    },
+    "app/dist/config/store.d.ts": {
+      "sha256": "38be7179afa31db262ae6db74ea84b659d38245dfc16c7c1fd3c48da200b65b5"
+    },
+    "app/dist/config/store.js": {
+      "sha256": "c6e0f21f1d0cb2fe1e0d3c7823e4d36c743f34dded42a87254f2b5b29ae8acaa"
+    },
+    "app/dist/confluence/client.d.ts": {
+      "sha256": "373a54b35bba42583c08385f010e6b89f617de5c5702c8aff726b4d0fe055c40"
+    },
+    "app/dist/confluence/client.js": {
+      "sha256": "f3b0d45ff684470c6612ffa914d685f1969089f1822b75fdbc62e530ab6489f1"
+    },
+    "app/dist/confluence/http.d.ts": {
+      "sha256": "195c618cea5f2fe1c9d9991b8584aa8058dcb0a38db451ed4d63724351966635"
+    },
+    "app/dist/confluence/http.js": {
+      "sha256": "aeda8a1762edffb8821e4460020b678279b45cbbe3b4717f007b999e77d043ea"
+    },
+    "app/dist/lib/argv.d.ts": {
+      "sha256": "2be00764c748da7fa7818354b8d5b5770292fed06ad54a7d6a95a9cb04e13c6b"
+    },
+    "app/dist/lib/argv.js": {
+      "sha256": "39ec117e037ce066d86245ce3a12a163a9ace5febc0582ad2e7a2339a3772817"
+    },
+    "app/dist/lib/errors.d.ts": {
+      "sha256": "530a7d7945d61d8e04d238937ce759df168b8bca2e011b23f89c61c0ea57fd0b"
+    },
+    "app/dist/lib/errors.js": {
+      "sha256": "798356fa9949aa1674633f07801feb520463ea61b0800d9777c5f4f22bb8a363"
+    },
+    "app/dist/lib/output.d.ts": {
+      "sha256": "b5c8f9f4a4cd3ec13ba58a327359b59031fa2f017871e228bce5cf5959c6966e"
+    },
+    "app/dist/lib/output.js": {
+      "sha256": "4f4cfd172cc591d9f319ef59ef56b04269cbab9b8319dbca90200b86d494794c"
+    },
+    "app/dist/lib/package-version.d.ts": {
+      "sha256": "6f18908471e34c75d8676d2613cfa87497a47ec103f1ca69f4043aad80b79e28"
+    },
+    "app/dist/lib/package-version.js": {
+      "sha256": "8950192d0ef1078a327aee92027bcaccf20bb298beae308c79cfe8792cb229a9"
+    },
+    "app/dist/lib/pagination.d.ts": {
+      "sha256": "6a31ec664c2877b7cd0f7efe3b166e2aab3759b1813e5748e0a13650c0237a1c"
+    },
+    "app/dist/lib/pagination.js": {
+      "sha256": "b84fc29cdf1bac603cf44443c49bba642ef065d5d3654382a508ade8dec27a23"
+    },
+    "app/dist/runtime/metadata.d.ts": {
+      "sha256": "2b7e32084c80ebfe94f10845311f35080612e389a05e798f407681f083fce927"
+    },
+    "app/dist/runtime/metadata.js": {
+      "sha256": "4c4d0d5293300d946129f39fa0f20711b09414db8d25f7f8c736a32f55669312"
+    },
+    "app/dist/services/admin-service.d.ts": {
+      "sha256": "c0da3229deb500c8b59ec66dcea69440cf64634da68bc921a21fc611ca0660d7"
+    },
+    "app/dist/services/admin-service.js": {
+      "sha256": "a6b02a4446b9b28679d08f296db78a5ae35b9576437f28b1370f525966dc1659"
+    },
+    "app/dist/services/attachment-service.d.ts": {
+      "sha256": "59911605261bde1fb82081aadf77d64cd3b5734def35d5dc6dd65b5694203ab7"
+    },
+    "app/dist/services/attachment-service.js": {
+      "sha256": "77fbec012d533ea66b4078f3d16e65358d20678ebf6564ea78f845b4a137f480"
+    },
+    "app/dist/services/blogpost-service.d.ts": {
+      "sha256": "e337dc0bffe59a9fdb8c3a42a0d894800f186c81e83e74a807d8e71497ba2282"
+    },
+    "app/dist/services/blogpost-service.js": {
+      "sha256": "30ec6679f72e64c9edb80f3b0fee926b9000b3be546a658c08aca00f0954ee21"
+    },
+    "app/dist/services/comment-service.d.ts": {
+      "sha256": "6dad80bbc120cb1c246762a76a27e6d7be7d1d77db9e4dead5b331075be13670"
+    },
+    "app/dist/services/comment-service.js": {
+      "sha256": "ee756e73df54f5dda9fe881d1b03f4fc06b9355181a337cf35ee6cd0ecc1020d"
+    },
+    "app/dist/services/content-service.d.ts": {
+      "sha256": "ccfde05e7e90941ea6e84f34dcd9a3e5363db3d90cde4537be61570173e0af8c"
+    },
+    "app/dist/services/content-service.js": {
+      "sha256": "54f0e397f338b9310e19dde9a6bdbd29a5f53b45591e75cedcb4cf3443e74047"
+    },
+    "app/dist/services/group-service.d.ts": {
+      "sha256": "634600dee82ea563c88fbe38efb644136b018129fdfb3c997dd75850c7c3b427"
+    },
+    "app/dist/services/group-service.js": {
+      "sha256": "591bd47fd965442dc836ffe72a222764e28fc85b7f419ba8e13db0d0f72f8b5e"
+    },
+    "app/dist/services/identity-user-shape.d.ts": {
+      "sha256": "5810488bff618a486ae24ac9f1ac307e28852865140210c2c3db0e1af9157e20"
+    },
+    "app/dist/services/identity-user-shape.js": {
+      "sha256": "e464a0369369054d2477607d245324642bb2ac0fb4fa71f80cd24ea9db411e0c"
+    },
+    "app/dist/services/page-label-service.d.ts": {
+      "sha256": "dd1e026741c71b7fd2e310e04b91c0ac7224405742ee876e1b69341d24978e2c"
+    },
+    "app/dist/services/page-label-service.js": {
+      "sha256": "ac67afc87780ce8b6ae50f24a84f659b431c603e76d0bceb0fd4b65837877419"
+    },
+    "app/dist/services/page-property-service.d.ts": {
+      "sha256": "7890c4f67c209d3f64d56287033deb4573d89191ccd2dd0dbf56b8b1e15a39f5"
+    },
+    "app/dist/services/page-property-service.js": {
+      "sha256": "9f8d5665d1294891e9a9b953f3675701a5573e6c86866b9d7f7be4d85d4e7879"
+    },
+    "app/dist/services/page-restriction-service.d.ts": {
+      "sha256": "fce8dd90b950d32fc3d5e458979d354b67cf16e5e45f5fffa3b86b11884f6ee3"
+    },
+    "app/dist/services/page-restriction-service.js": {
+      "sha256": "c9100ef2807a2770f858e163460040630a87a92a1e99a7ce2b69484c6ffd18ad"
+    },
+    "app/dist/services/page-service.d.ts": {
+      "sha256": "de564231bc4991348901bb3d16cde24b8e8659e599986e16ab31131380114180"
+    },
+    "app/dist/services/page-service.js": {
+      "sha256": "f9411be89830ff471a12cae6ee51010fe7d1202409218f8fde28e9e74647955d"
+    },
+    "app/dist/services/permission-service.d.ts": {
+      "sha256": "00ed123e8a138050710ad77be519bb9bb966ad382862569274b86ef38e25dd87"
+    },
+    "app/dist/services/permission-service.js": {
+      "sha256": "720b81e177e3d3d9cea48db5ff1669f06849f6641e769d64eee7255df02f32d6"
+    },
+    "app/dist/services/search-service.d.ts": {
+      "sha256": "8930c55d135609569985deb7b54c8c9bd75d45e49780299ce53687d6c5d16a8b"
+    },
+    "app/dist/services/search-service.js": {
+      "sha256": "6048c897af736824d93b64048913d857299bb230f00786f58ab9ac908fa9af87"
+    },
+    "app/dist/services/space-category-service.d.ts": {
+      "sha256": "991cb68a03168e1c5813bed0b57a6de1f6d7ab4e36b5266db7cbec4c99134f87"
+    },
+    "app/dist/services/space-category-service.js": {
+      "sha256": "f96bf232e496478d5b5712e5dbde9a3a2b6fc83eaea1c2fac288c100b4abe4ce"
+    },
+    "app/dist/services/space-label-service.d.ts": {
+      "sha256": "4cbee90a447a73b831b19a58557853d74dd9079f5e692c8d84156ec865e28d7c"
+    },
+    "app/dist/services/space-label-service.js": {
+      "sha256": "9b38749ee28c80e4566d4f3eacc57847e66a79e1423f4cc928f4370721635b4d"
+    },
+    "app/dist/services/space-lifecycle-service.d.ts": {
+      "sha256": "1a1c75824c5b7c7f4379c695d5882c5f46221655ed9d8a271d87c50f30799ebc"
+    },
+    "app/dist/services/space-lifecycle-service.js": {
+      "sha256": "36949f46d2289c72ef4486a1290adeee0ec0e9c644ce07e7ba93a56deace01cb"
+    },
+    "app/dist/services/space-permission-service.d.ts": {
+      "sha256": "92e95c3307f427af9d0b26e189acfc8a8659625601fe63001db52c69d07026f1"
+    },
+    "app/dist/services/space-permission-service.js": {
+      "sha256": "30ef908912cfc3cc6be6e945fe403d55c28d7ea6984d94b9c40d40ba3ae09942"
+    },
+    "app/dist/services/space-property-service.d.ts": {
+      "sha256": "c84e759f00f13b39913f4698448bc67fc55db2c61e61b3a876fa97b4ccfdbba5"
+    },
+    "app/dist/services/space-property-service.js": {
+      "sha256": "b85b59bfa4a4aec273e146d9df304a708562c19f435b792ee27c531f4cd3ed8c"
+    },
+    "app/dist/services/space-service.d.ts": {
+      "sha256": "bc1cbc819b8d7d5980107619bcfeca3359dcfc7ce4dfd6057e47119cef98c082"
+    },
+    "app/dist/services/space-service.js": {
+      "sha256": "b539cc136972ece41a25f8aa9ed950f5ad617ab42c1e436946829d7b78ac2e3b"
+    },
+    "app/dist/services/space-theme-service.d.ts": {
+      "sha256": "4894ad4ba6d2c85ef6b9df3601b9e9b5c971c7b2a62879b27fade692b14a915a"
+    },
+    "app/dist/services/space-theme-service.js": {
+      "sha256": "5558c2b43578609edc41db0db5eaf4608cf29abff167b44d4519746d7fc12fc3"
+    },
+    "app/dist/services/space-watch-service.d.ts": {
+      "sha256": "e1b12cb26a2347d4c94fc5ba4135d70d2209daa71ec6c6699a889a12b682851e"
+    },
+    "app/dist/services/space-watch-service.js": {
+      "sha256": "076602427f1ff06114da58597500850753e431eca58b1e8bee3eb1a6de42246a"
+    },
+    "app/dist/services/system-service.d.ts": {
+      "sha256": "00e8c393307273ef0aeb2a02d9ed9b0babd7962e3320301653a39c98664cdf6a"
+    },
+    "app/dist/services/system-service.js": {
+      "sha256": "625b060b707ff39cf07c324f799c41775ae07484af26085e84fe35a257c314fa"
+    },
+    "app/dist/services/user-service.d.ts": {
+      "sha256": "65609bcfc9ebf41fbb54d1c876e86186d48136e0d5b49d9344a9f76047532725"
+    },
+    "app/dist/services/user-service.js": {
+      "sha256": "e9b34d0993915d3d7373647099937de6f6905aa2e5c789406c549e90d29aab81"
+    },
+    "app/dist/services/webhook-service.d.ts": {
+      "sha256": "7bd2c5af90af7ffca3110606f97ea0c51f931e6236a6b86d6ebd8359ab014ea9"
+    },
+    "app/dist/services/webhook-service.js": {
+      "sha256": "53a31b779531bfb294ffeaf4b0a2038938de98f6e64c53488f932f7af37fe3a0"
+    },
+    "app/dist/tsconfig.vitest.tsbuildinfo": {
+      "sha256": "8fbd87d539f26f84aa5fd787bcfcc318c6466408b3b81e2bb334f7e0cc541459"
+    },
+    "app/dist/vitest.config.d.ts": {
+      "sha256": "4b96dd19fd2949d28ce80e913412b0026dc421e5bf6c31d87c7b5eb11b5753b4"
+    },
+    "app/dist/vitest.config.js": {
+      "sha256": "45f8689392de309c64f40017932164a57ed48b343d9ae3cc7d48cbcba6776b9c"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "864fe82bc0bf6a2091cd1667bb509f2950e606cd091aa5cd7d26fb1c16aa7144"
+    },
+    "assets/version.json": {
+      "sha256": "44582c2b6829e09999783ba93407c0c5a304489e5eb9dc5673fbfa3e03360709"
+    },
+    "bin/confluence": {
+      "sha256": "a95e3235512131ff05f5e99f7b37d3e83670dbff37a6429f383c7d06922b5754"
+    },
+    "bin/confluence.cmd": {
+      "sha256": "ec757b41665ad70e0bdc17bba6174986b5b3ab96fb52c2d01a2828718b92b8ab"
+    },
+    "examples/common-workflows.md": {
+      "sha256": "be60a85a3cd72db281341c5925a5572774876480229e6c3dbf3939b8acbe5f6d"
+    },
+    "LICENSES/NOTICE.txt": {
+      "sha256": "88134b9f47e40e723f68fd5ffe59aace9ecc9a1e88bd80e1309ec6edc8df756f"
+    },
+    "package.json": {
+      "sha256": "804b6cec8f3e33f39a611b25b4606496e75abcc783b8c8a3251fe12449ce52ae"
+    },
+    "README.txt": {
+      "sha256": "aebbd29498100734106f465c20d7de43408cbf0f4ed00fbd701b1495dc5ba519"
+    },
+    "references/commands.md": {
+      "sha256": "308802878718555eaf9143c67d666243e361009f6efd32e7c6d2f21bbee07a01"
+    },
+    "references/usage.md": {
+      "sha256": "31179204761c1c955e2498ea645b73e4336949178c1468e1cd0e579a00ea3fc6"
+    },
+    "SKILL.md": {
+      "sha256": "1447e8c0699fcb1a5bbe867d18447b36661b8b3ec18c366c089cc4c5934723b5"
+    }
+  }
+}

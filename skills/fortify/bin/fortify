@@ -1,0 +1,416 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="${BASH_SOURCE[0]}"
+SCRIPT_DIR="${SCRIPT_PATH%/*}"
+if [ "$SCRIPT_DIR" = "$SCRIPT_PATH" ]; then
+  SCRIPT_DIR="."
+fi
+SCRIPT_DIR="$(cd "$SCRIPT_DIR" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+SYSTEM_NAME="${FORTIFY_RUNTIME_OS:-$(/usr/bin/uname -s 2>/dev/null || echo unknown)}"
+MACHINE_NAME="${FORTIFY_RUNTIME_ARCH:-$(/usr/bin/uname -m 2>/dev/null || echo unknown)}"
+TARGET=""
+TARGET_SEGMENT=""
+ARCHIVE_EXT=""
+JAVA_BIN=""
+JAVA_RUNTIME=""
+JAVA_RUNTIME_MODE=""
+FCLI_JAR=""
+FCLI_JAR_MODE=""
+BUNDLED_RUNTIME=""
+CURL_BIN=""
+TAR_BIN=""
+SHASUM_BIN=""
+
+case "$SYSTEM_NAME:$MACHINE_NAME" in
+  Darwin:arm64|Darwin:aarch64)
+    TARGET="darwin-arm64"
+    TARGET_SEGMENT="darwin-arm64"
+    ARCHIVE_EXT="tar.xz"
+    JAVA_BIN="$ROOT_DIR/runtimes/darwin-arm64/jre/bin/java"
+    BUNDLED_RUNTIME="$ROOT_DIR/runtimes/darwin-arm64/node"
+    ;;
+  *)
+    echo "unsupported platform: $SYSTEM_NAME/$MACHINE_NAME. Published fortify.zip currently supports only the darwin-arm64 runtime target." >&2
+    exit 1
+    ;;
+esac
+
+ENTRY="$ROOT_DIR/app/dist/cli.js"
+CONFIG="$ROOT_DIR/assets/runtime-bootstrap.env"
+CACHE_ROOT="${FORTIFY_RUNTIME_CACHE_DIR:-${XDG_CACHE_HOME:-${HOME:-$ROOT_DIR}/.cache}/fortify-skill}"
+LEGACY_FCLI_JAR="$ROOT_DIR/app/lib/fcli.jar"
+RUNTIME=""
+RUNTIME_MODE=""
+
+extract_java_major() {
+  local version_output="$1"
+  local first_line="$version_output"
+  local version_text=""
+  local major=""
+
+  if [[ "$first_line" == *$'\n'* ]]; then
+    first_line="${first_line%%$'\n'*}"
+  fi
+
+  case "$first_line" in
+    *\"*)
+      version_text="${first_line#*\"}"
+      version_text="${version_text%%\"*}"
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+
+  case "$version_text" in
+    1.*)
+      major="${version_text#1.}"
+      major="${major%%.*}"
+      ;;
+    *)
+      major="${version_text%%.*}"
+      ;;
+  esac
+
+  case "$major" in
+    ''|*[!0-9]*)
+      return 1
+      ;;
+  esac
+
+  printf '%s\n' "$major"
+}
+
+sanitize_cache_segment() {
+  printf '%s' "$1" | /usr/bin/tr -c 'A-Za-z0-9._-' '_'
+}
+
+require_bootstrap_tools() {
+  if [ ! -x "$CURL_BIN" ]; then
+    echo "missing curl executable: $CURL_BIN" >&2
+    exit 1
+  fi
+  if [ ! -x "$TAR_BIN" ]; then
+    echo "missing tar executable: $TAR_BIN" >&2
+    exit 1
+  fi
+  if [ ! -x "$SHASUM_BIN" ]; then
+    echo "missing shasum executable: $SHASUM_BIN" >&2
+    exit 1
+  fi
+}
+
+download_with_retry() {
+  local url="$1"
+  local output_path="$2"
+  local attempts="${FORTIFY_DOWNLOAD_ATTEMPTS:-4}"
+  local delay_seconds="${FORTIFY_DOWNLOAD_RETRY_DELAY_SECONDS:-2}"
+  local attempt=1
+
+  while true; do
+    if "$CURL_BIN" -fsSL "$url" -o "$output_path"; then
+      return 0
+    fi
+
+    /bin/rm -f "$output_path"
+
+    if [ "$attempt" -ge "$attempts" ]; then
+      return 1
+    fi
+
+    attempt=$((attempt + 1))
+    /bin/sleep "$delay_seconds"
+  done
+}
+
+find_java_runtime_in_dir() {
+  local search_dir="$1"
+
+  if [ ! -d "$search_dir" ]; then
+    return 1
+  fi
+
+  /usr/bin/find "$search_dir" -type f -path '*/bin/java' 2>/dev/null | /usr/bin/head -n 1
+}
+
+command_requires_fcli_jar() {
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --allow-write|--allow-dangerous)
+        shift
+        ;;
+      --config)
+        if [ "$#" -lt 2 ]; then
+          return 0
+        fi
+        shift 2
+        ;;
+      help|-h|--help|version|--version|config)
+        return 1
+        ;;
+      *)
+        return 0
+        ;;
+    esac
+  done
+
+  return 1
+}
+
+if [ ! -f "$ENTRY" ]; then
+  echo "missing app payload: $ENTRY" >&2
+  exit 1
+fi
+
+if [ -f "$CONFIG" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$CONFIG"
+  set +a
+fi
+
+SYSTEM_RUNTIME_MIN_MAJOR="${FORTIFY_RUNTIME_MIN_MAJOR:-18}"
+SYSTEM_JAVA_MIN_MAJOR="${FORTIFY_JAVA_MIN_MAJOR:-21}"
+SYSTEM_RUNTIME=""
+SYSTEM_JAVA=""
+CURL_BIN="${FORTIFY_RUNTIME_CURL_BIN:-/usr/bin/curl}"
+TAR_BIN="${FORTIFY_RUNTIME_TAR_BIN:-/usr/bin/tar}"
+SHASUM_BIN="${FORTIFY_RUNTIME_SHASUM_BIN:-/usr/bin/shasum}"
+
+if command -v node >/dev/null 2>&1; then
+  SYSTEM_RUNTIME="$(command -v node)"
+  SYSTEM_VERSION="$("$SYSTEM_RUNTIME" --version 2>/dev/null || true)"
+  SYSTEM_MAJOR=""
+
+  case "$SYSTEM_VERSION" in
+    v[0-9]*)
+      SYSTEM_MAJOR="${SYSTEM_VERSION#v}"
+      SYSTEM_MAJOR="${SYSTEM_MAJOR%%.*}"
+      ;;
+  esac
+
+  if [ -n "$SYSTEM_MAJOR" ] && [ "$SYSTEM_MAJOR" -ge "$SYSTEM_RUNTIME_MIN_MAJOR" ] 2>/dev/null; then
+    RUNTIME="$SYSTEM_RUNTIME"
+    RUNTIME_MODE="system"
+  fi
+fi
+
+if command -v java >/dev/null 2>&1; then
+  SYSTEM_JAVA="$(command -v java)"
+  SYSTEM_JAVA_VERSION="$("$SYSTEM_JAVA" -version 2>&1 || true)"
+  SYSTEM_JAVA_MAJOR="$(extract_java_major "$SYSTEM_JAVA_VERSION" || true)"
+
+  if [ -n "$SYSTEM_JAVA_MAJOR" ] && [ "$SYSTEM_JAVA_MAJOR" -ge "$SYSTEM_JAVA_MIN_MAJOR" ] 2>/dev/null; then
+    JAVA_RUNTIME="$SYSTEM_JAVA"
+    JAVA_RUNTIME_MODE="system"
+  fi
+fi
+
+if [ -z "$JAVA_RUNTIME" ]; then
+  if [ -f "$JAVA_BIN" ]; then
+    if [ ! -x "$JAVA_BIN" ]; then
+      /bin/chmod 755 "$JAVA_BIN" 2>/dev/null || true
+    fi
+
+    if [ -x "$JAVA_BIN" ]; then
+      JAVA_RUNTIME="$JAVA_BIN"
+      JAVA_RUNTIME_MODE="packaged"
+    else
+      echo "packaged JRE executable is not executable: $JAVA_BIN" >&2
+      exit 1
+    fi
+  fi
+fi
+
+if [ -z "$JAVA_RUNTIME" ]; then
+  if [ ! -f "$CONFIG" ]; then
+    echo "missing runtime bootstrap config: $CONFIG" >&2
+    exit 1
+  fi
+
+  require_bootstrap_tools
+
+  case "$TARGET" in
+    darwin-arm64)
+      JAVA_DOWNLOAD_URL="${FORTIFY_JAVA_RUNTIME_URL:-${FORTIFY_JAVA_RUNTIME_URL_DARWIN_ARM64:-}}"
+      JAVA_EXPECTED_SHA="${FORTIFY_JAVA_RUNTIME_SHA256_DARWIN_ARM64:-}"
+      ;;
+    *)
+      JAVA_DOWNLOAD_URL=""
+      JAVA_EXPECTED_SHA=""
+      ;;
+  esac
+
+  if [ -z "$JAVA_DOWNLOAD_URL" ]; then
+    echo "missing java runtime download url for $TARGET" >&2
+    exit 1
+  fi
+
+  if [ -z "$JAVA_EXPECTED_SHA" ]; then
+    echo "missing java runtime checksum for $TARGET" >&2
+    exit 1
+  fi
+
+  JAVA_CACHE_KEY="$(sanitize_cache_segment "${FORTIFY_JAVA_RUNTIME_VERSION:-java-runtime}")"
+  JAVA_TARGET_CACHE_DIR="$CACHE_ROOT/java/$TARGET/$JAVA_CACHE_KEY"
+  JAVA_EXTRACT_DIR="$JAVA_TARGET_CACHE_DIR/extracted"
+  JAVA_ARCHIVE_PATH="$JAVA_TARGET_CACHE_DIR/runtime.tar.gz"
+  JAVA_RUNTIME="$(find_java_runtime_in_dir "$JAVA_EXTRACT_DIR" || true)"
+
+  if [ -z "$JAVA_RUNTIME" ]; then
+    /bin/mkdir -p "$JAVA_TARGET_CACHE_DIR"
+
+    TEMP_JAVA_ARCHIVE="${JAVA_ARCHIVE_PATH}.download"
+
+    "$CURL_BIN" -fsSL "$JAVA_DOWNLOAD_URL" -o "$TEMP_JAVA_ARCHIVE"
+    ACTUAL_JAVA_SHA="$("$SHASUM_BIN" -a 256 "$TEMP_JAVA_ARCHIVE" 2>/dev/null || true)"
+    ACTUAL_JAVA_SHA="${ACTUAL_JAVA_SHA%% *}"
+
+    if [ "$ACTUAL_JAVA_SHA" != "$JAVA_EXPECTED_SHA" ]; then
+      echo "java runtime checksum mismatch for $TARGET: expected $JAVA_EXPECTED_SHA got $ACTUAL_JAVA_SHA" >&2
+      exit 1
+    fi
+
+    /bin/mv "$TEMP_JAVA_ARCHIVE" "$JAVA_ARCHIVE_PATH"
+    /bin/rm -rf "$JAVA_EXTRACT_DIR"
+    /bin/mkdir -p "$JAVA_EXTRACT_DIR"
+    "$TAR_BIN" -xzf "$JAVA_ARCHIVE_PATH" -C "$JAVA_EXTRACT_DIR"
+
+    JAVA_RUNTIME="$(find_java_runtime_in_dir "$JAVA_EXTRACT_DIR" || true)"
+    if [ -z "$JAVA_RUNTIME" ]; then
+      echo "missing extracted java runtime executable in $JAVA_EXTRACT_DIR" >&2
+      exit 1
+    fi
+  fi
+
+  if [ ! -x "$JAVA_RUNTIME" ]; then
+    /bin/chmod 755 "$JAVA_RUNTIME" 2>/dev/null || true
+  fi
+
+  if [ ! -x "$JAVA_RUNTIME" ]; then
+    echo "extracted java runtime executable is not executable: $JAVA_RUNTIME" >&2
+    exit 1
+  fi
+
+  JAVA_RUNTIME_MODE="bootstrap"
+fi
+
+if command_requires_fcli_jar "$@"; then
+  if [ -f "$LEGACY_FCLI_JAR" ]; then
+    FCLI_JAR="$LEGACY_FCLI_JAR"
+    FCLI_JAR_MODE="packaged"
+  else
+    if [ ! -f "$CONFIG" ]; then
+      echo "missing runtime bootstrap config: $CONFIG" >&2
+      exit 1
+    fi
+
+    require_bootstrap_tools
+
+    FCLI_DOWNLOAD_URL="${FORTIFY_FCLI_URL:-${FORTIFY_FCLI_DEFAULT_URL:-}}"
+    FCLI_EXPECTED_SHA="${FORTIFY_FCLI_SHA256:-}"
+
+    if [ -z "$FCLI_DOWNLOAD_URL" ]; then
+      echo "missing fcli jar download url" >&2
+      exit 1
+    fi
+
+    if [ -z "$FCLI_EXPECTED_SHA" ]; then
+      echo "missing fcli jar checksum" >&2
+      exit 1
+    fi
+
+    FCLI_CACHE_KEY="$(sanitize_cache_segment "${FORTIFY_FCLI_VERSION:-fcli}")"
+    FCLI_TARGET_CACHE_DIR="$CACHE_ROOT/fcli/$FCLI_CACHE_KEY"
+    FCLI_JAR="$FCLI_TARGET_CACHE_DIR/fcli.jar"
+
+    if [ ! -f "$FCLI_JAR" ]; then
+      /bin/mkdir -p "$FCLI_TARGET_CACHE_DIR"
+
+      TEMP_FCLI_JAR="${FCLI_JAR}.download"
+
+      download_with_retry "$FCLI_DOWNLOAD_URL" "$TEMP_FCLI_JAR"
+      ACTUAL_FCLI_SHA="$("$SHASUM_BIN" -a 256 "$TEMP_FCLI_JAR" 2>/dev/null || true)"
+      ACTUAL_FCLI_SHA="${ACTUAL_FCLI_SHA%% *}"
+
+      if [ "$ACTUAL_FCLI_SHA" != "$FCLI_EXPECTED_SHA" ]; then
+        echo "fcli jar checksum mismatch: expected $FCLI_EXPECTED_SHA got $ACTUAL_FCLI_SHA" >&2
+        exit 1
+      fi
+
+      /bin/mv "$TEMP_FCLI_JAR" "$FCLI_JAR"
+    fi
+
+    FCLI_JAR_MODE="bootstrap"
+  fi
+fi
+
+if [ -z "$RUNTIME" ] && [ -f "$BUNDLED_RUNTIME" ]; then
+  if [ ! -x "$BUNDLED_RUNTIME" ]; then
+    /bin/chmod 755 "$BUNDLED_RUNTIME" 2>/dev/null || true
+  fi
+
+  if [ -x "$BUNDLED_RUNTIME" ]; then
+    RUNTIME="$BUNDLED_RUNTIME"
+    RUNTIME_MODE="bundled"
+  fi
+fi
+
+if [ -z "$RUNTIME" ]; then
+  if [ ! -f "$CONFIG" ]; then
+    echo "missing runtime bootstrap config: $CONFIG" >&2
+    exit 1
+  fi
+
+  TARGET_CACHE_DIR="$CACHE_ROOT/$TARGET"
+  ARCHIVE_BASENAME="node-${FORTIFY_RUNTIME_VERSION}-${TARGET_SEGMENT}"
+  ARCHIVE_NAME="${ARCHIVE_BASENAME}.${ARCHIVE_EXT}"
+  ARCHIVE_PATH="$TARGET_CACHE_DIR/$ARCHIVE_NAME"
+  RUNTIME="$TARGET_CACHE_DIR/$ARCHIVE_BASENAME/bin/node"
+  RUNTIME_MODE="bootstrap"
+  MIRROR_URL="${FORTIFY_RUNTIME_BASE_URL:-${FORTIFY_RUNTIME_DEFAULT_BASE_URL}}"
+
+  if [ ! -x "$RUNTIME" ]; then
+    require_bootstrap_tools
+
+    /bin/mkdir -p "$TARGET_CACHE_DIR"
+
+    TEMP_ARCHIVE="${ARCHIVE_PATH}.download"
+    DOWNLOAD_URL="${MIRROR_URL}/${FORTIFY_RUNTIME_VERSION}/${ARCHIVE_NAME}"
+    EXPECTED_SHA="$FORTIFY_RUNTIME_SHA256_DARWIN_ARM64"
+
+    "$CURL_BIN" -fsSL "$DOWNLOAD_URL" -o "$TEMP_ARCHIVE"
+    ACTUAL_SHA="$("$SHASUM_BIN" -a 256 "$TEMP_ARCHIVE" 2>/dev/null || true)"
+    ACTUAL_SHA="${ACTUAL_SHA%% *}"
+
+    if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+      echo "runtime checksum mismatch for $TARGET: expected $EXPECTED_SHA got $ACTUAL_SHA" >&2
+      exit 1
+    fi
+
+    /bin/mv "$TEMP_ARCHIVE" "$ARCHIVE_PATH"
+    /bin/rm -rf "$TARGET_CACHE_DIR/$ARCHIVE_BASENAME"
+    "$TAR_BIN" -xJf "$ARCHIVE_PATH" -C "$TARGET_CACHE_DIR"
+
+    if [ ! -x "$RUNTIME" ]; then
+      echo "missing extracted runtime executable: $RUNTIME" >&2
+      exit 1
+    fi
+  fi
+fi
+
+export FORTIFY_SKILL_ROOT="$ROOT_DIR"
+export FORTIFY_SKILL_RUNTIME="$RUNTIME"
+export FORTIFY_SKILL_ENTRYPOINT="$ENTRY"
+export FORTIFY_SKILL_JAVA_RUNTIME="$JAVA_RUNTIME"
+export FORTIFY_JAVA_RUNTIME_MODE="$JAVA_RUNTIME_MODE"
+export FORTIFY_SKILL_FCLI_JAR="$FCLI_JAR"
+export FORTIFY_FCLI_MODE="$FCLI_JAR_MODE"
+export FORTIFY_RUNTIME_MODE="$RUNTIME_MODE"
+export FORTIFY_RUNTIME_CACHE_DIR="$CACHE_ROOT"
+export FORTIFY_RUNTIME_MIRROR_URL="${FORTIFY_RUNTIME_BASE_URL:-${FORTIFY_RUNTIME_DEFAULT_BASE_URL:-}}"
+
+exec "$RUNTIME" "$ENTRY" "$@"

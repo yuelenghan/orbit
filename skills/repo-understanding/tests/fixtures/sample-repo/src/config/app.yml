@@ -1,0 +1,3 @@
+auth:
+  issuer: sample-auth
+  tokenTtlSeconds: 3600

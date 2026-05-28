@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+TARGET=""
+TARGET_SEGMENT=""
+ARCHIVE_EXT=""
+
+case "$OS" in
+  Darwin)
+    if [ "$ARCH" = "arm64" ]; then
+      TARGET="darwin-arm64"
+      TARGET_SEGMENT="darwin-arm64"
+      ARCHIVE_EXT="tar.xz"
+    fi
+    ;;
+  Linux)
+    case "$ARCH" in
+      arm64|aarch64)
+        TARGET="linux-arm64"
+        TARGET_SEGMENT="linux-arm64"
+        ARCHIVE_EXT="tar.xz"
+        ;;
+      x86_64|amd64)
+        TARGET="linux-x64"
+        TARGET_SEGMENT="linux-x64"
+        ARCHIVE_EXT="tar.xz"
+        ;;
+    esac
+    ;;
+esac
+
+if [ -z "$TARGET" ]; then
+  echo "unsupported platform: ${OS}-${ARCH}" >&2
+  exit 1
+fi
+
+ENTRY="$ROOT_DIR/app/dist/cli.js"
+CONFIG="$ROOT_DIR/assets/runtime-bootstrap.env"
+BUNDLED_RUNTIME="$ROOT_DIR/runtimes/$TARGET/node"
+RUNTIME=""
+RUNTIME_MODE=""
+
+if [ ! -f "$ENTRY" ]; then
+  echo "missing app payload: $ENTRY" >&2
+  exit 1
+fi
+
+if [ -f "$CONFIG" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$CONFIG"
+  set +a
+fi
+
+SYSTEM_RUNTIME_MIN_MAJOR="${BITBUCKET_RUNTIME_MIN_MAJOR:-20}"
+SYSTEM_RUNTIME=""
+
+if command -v node >/dev/null 2>&1; then
+  SYSTEM_RUNTIME="$(command -v node)"
+  SYSTEM_VERSION="$("$SYSTEM_RUNTIME" --version 2>/dev/null || true)"
+  SYSTEM_MAJOR=""
+
+  case "$SYSTEM_VERSION" in
+    v[0-9]*)
+      SYSTEM_MAJOR="${SYSTEM_VERSION#v}"
+      SYSTEM_MAJOR="${SYSTEM_MAJOR%%.*}"
+      ;;
+  esac
+
+  if [ -n "$SYSTEM_MAJOR" ] && [ "$SYSTEM_MAJOR" -ge "$SYSTEM_RUNTIME_MIN_MAJOR" ] 2>/dev/null; then
+    RUNTIME="$SYSTEM_RUNTIME"
+    RUNTIME_MODE="system"
+  fi
+fi
+
+if [ -z "$RUNTIME" ] && [ -x "$BUNDLED_RUNTIME" ]; then
+  RUNTIME="$BUNDLED_RUNTIME"
+  RUNTIME_MODE="bundled"
+fi
+
+if [ -z "$RUNTIME" ]; then
+  if [ ! -f "$CONFIG" ]; then
+    echo "missing runtime executable: $BUNDLED_RUNTIME" >&2
+    exit 1
+  fi
+
+  CACHE_ROOT="${BITBUCKET_RUNTIME_CACHE_DIR:-${XDG_CACHE_HOME:-${HOME:-$ROOT_DIR}/.cache}/bitbucket-cli}"
+  TARGET_CACHE_DIR="$CACHE_ROOT/$TARGET"
+  ARCHIVE_BASENAME="node-${BITBUCKET_RUNTIME_VERSION}-${TARGET_SEGMENT}"
+  ARCHIVE_NAME="${ARCHIVE_BASENAME}.${ARCHIVE_EXT}"
+  ARCHIVE_PATH="$TARGET_CACHE_DIR/$ARCHIVE_NAME"
+  RUNTIME="$TARGET_CACHE_DIR/$ARCHIVE_BASENAME/bin/node"
+  RUNTIME_MODE="bootstrap"
+  MIRROR_URL="${BITBUCKET_RUNTIME_BASE_URL:-${BITBUCKET_RUNTIME_DEFAULT_BASE_URL}}"
+
+  if [ ! -x "$RUNTIME" ]; then
+    mkdir -p "$TARGET_CACHE_DIR"
+
+    TEMP_ARCHIVE="${ARCHIVE_PATH}.download"
+    DOWNLOAD_URL="${MIRROR_URL}/${BITBUCKET_RUNTIME_VERSION}/${ARCHIVE_NAME}"
+    EXPECTED_SHA=""
+
+    case "$TARGET" in
+      darwin-arm64)
+        EXPECTED_SHA="$BITBUCKET_RUNTIME_SHA256_DARWIN_ARM64"
+        ;;
+      linux-arm64)
+        EXPECTED_SHA="$BITBUCKET_RUNTIME_SHA256_LINUX_ARM64"
+        ;;
+      linux-x64)
+        EXPECTED_SHA="$BITBUCKET_RUNTIME_SHA256_LINUX_X64"
+        ;;
+      *)
+        echo "unsupported platform: ${OS}-${ARCH}" >&2
+        exit 1
+        ;;
+    esac
+
+    curl -fsSL "$DOWNLOAD_URL" -o "$TEMP_ARCHIVE"
+
+    if command -v shasum >/dev/null 2>&1; then
+      ACTUAL_SHA="$(shasum -a 256 "$TEMP_ARCHIVE" | awk '{print $1}')"
+    elif command -v sha256sum >/dev/null 2>&1; then
+      ACTUAL_SHA="$(sha256sum "$TEMP_ARCHIVE" | awk '{print $1}')"
+    else
+      echo "missing sha256 tool: install shasum or sha256sum" >&2
+      exit 1
+    fi
+
+    if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+      echo "runtime checksum mismatch for $TARGET: expected $EXPECTED_SHA got $ACTUAL_SHA" >&2
+      exit 1
+    fi
+
+    mv "$TEMP_ARCHIVE" "$ARCHIVE_PATH"
+    rm -rf "$TARGET_CACHE_DIR/$ARCHIVE_BASENAME"
+    tar -xJf "$ARCHIVE_PATH" -C "$TARGET_CACHE_DIR"
+
+    if [ ! -x "$RUNTIME" ]; then
+      echo "missing extracted runtime executable: $RUNTIME" >&2
+      exit 1
+    fi
+  fi
+fi
+
+CACHE_ROOT="${BITBUCKET_RUNTIME_CACHE_DIR:-${XDG_CACHE_HOME:-${HOME:-$ROOT_DIR}/.cache}/bitbucket-cli}"
+export BITBUCKET_SKILL_RUNTIME="$RUNTIME"
+export BITBUCKET_SKILL_ENTRYPOINT="$ENTRY"
+export BITBUCKET_RUNTIME_MODE="$RUNTIME_MODE"
+export BITBUCKET_RUNTIME_CACHE_DIR="$CACHE_ROOT"
+export BITBUCKET_RUNTIME_MIRROR_URL="${BITBUCKET_RUNTIME_BASE_URL:-${BITBUCKET_RUNTIME_DEFAULT_BASE_URL:-}}"
+
+exec "$RUNTIME" "$ENTRY" "$@"

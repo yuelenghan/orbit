@@ -1,0 +1,2 @@
+Fortify packaged skill distributable notice.
+Source documentation and packaging scripts live in the fortify-skill repository.

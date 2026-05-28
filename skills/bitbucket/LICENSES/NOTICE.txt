@@ -1,0 +1,6 @@
+This distributable package includes third-party components.
+
+- Node.js runtime
+- npm package dependencies included by packaged executables
+
+Refer to repository lockfiles and upstream licenses for full terms.

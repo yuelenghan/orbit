@@ -1,0 +1,4 @@
+import type { BitbucketClient } from '../bitbucket/client.js';
+export declare const SUPPORTED_PERM_ACTIONS: readonly ["global-user-list", "global-user-grant", "global-user-revoke", "global-group-list", "global-group-grant", "global-group-revoke", "global-group-none", "global-user-none", "project-user-list", "project-user-grant", "project-user-revoke", "project-group-list", "project-group-grant", "project-group-revoke", "repo-user-list", "repo-user-grant", "repo-user-revoke", "repo-group-list", "repo-group-grant", "repo-group-revoke", "repo-user-none", "repo-group-none", "repo-delete-all", "repo-search", "project-user-none", "project-group-none", "project-search", "project-delete-all", "project-permission-check", "project-permission-grant"];
+export declare function getPermissionHelp(action?: string): string;
+export declare function runPermissionCommand(argv: string[], client: BitbucketClient): Promise<unknown>;

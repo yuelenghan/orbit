@@ -1,11 +1,11 @@
 ---
 name: jira
-description: Use when the user needs Jira Data Center issue, sprint, search, transition, configuration, or other local jira CLI operations.
+description: "Use when the user needs Jira Data Center issue, sprint, search, transition, or configuration operations. Make sure to use this skill whenever the user mentions Jira, Issue, Story, Bug, Sprint, 需求, 缺陷, 迭代, or any Jira operation. Trigger phrases: '查看 Story', 'PROJ-123', '更新状态', '搜索 Issue', 'Sprint 42', 'JQL', '创建 Issue', 'transition', 'assign', 'comment on Jira'."
 argument-hint: [request]
 allowed-tools: Bash
 metadata:
   author: Orbit contributors
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Jira Skill
@@ -43,13 +43,23 @@ Domain:
 - `tracker`
 
 Provides:
+- `tracker.config.get`
+- `tracker.config.set`
 - `tracker.issue.get`
 - `tracker.issue.search`
 - `tracker.issue.create`
+- `tracker.issue.update`
+- `tracker.issue.assign`
 - `tracker.sprint.get`
+- `tracker.sprint.issues`
+- provider-specific workflow helpers
 
 Config check:
 - `jira config get`
+
+## Config check
+
+Run `jira config get` when configuration state is unknown or before the first provider-scoped task in a new session.
 
 ## Supporting files
 

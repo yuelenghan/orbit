@@ -23,6 +23,8 @@ export function createJenkinsClient(config) {
             path,
             body: options?.body,
             formData: options?.formData,
+            rawBody: options?.rawBody,
+            contentType: options?.contentType,
             redirect: options?.redirect,
             acceptableStatuses: options?.acceptableStatuses,
         }),

@@ -10,7 +10,7 @@ Run commands only through the packaged launcher via `${JENKINS_SKILL_DIR}`:
 `${JENKINS_SKILL_DIR}` is a documentation placeholder, not a guaranteed shell environment variable.
 If the host has not resolved that placeholder, do not execute `${JENKINS_SKILL_DIR}/bin/jenkins` or `${JENKINS_SKILL_DIR}\bin\jenkins.cmd` literally.
 Resolve the launcher to a real path once before the first CLI call and reuse it as `BIN`.
-Check the current workspace install first, such as `.claude/skills/jenkins/bin/jenkins` or `.Codex/skills/jenkins/bin/jenkins`, then fall back to the host-provided installed skill directory when available.
+Use the active installed plugin skill directory for this pack first, or any other host-provided installed skill directory when available. Only fall back to standalone workspace installs such as `.claude/skills/jenkins/bin/jenkins` or `.Codex/skills/jenkins/bin/jenkins` when the plugin-installed path is not available.
 Do not bypass launchers with `node dist/cli.js`.
 
 ## Environment and platform scope
@@ -36,6 +36,8 @@ Do not bypass launchers with `node dist/cli.js`.
 - When write operations fail, return clear reasons and preserve actionable context for retry.
 - Jenkins queue follow-up should use `queue get` until an `executable` field appears, then switch to `build get` or `build console`.
 - `job build-with-params` accepts JSON object input only in v1. File parameters and other specialized Jenkins parameter types are out of scope for this version.
+- `job create`, `job create-folder`, `job create-multi-branch`, `job copy`, `job reconfig`, and `job delete` are write operations. Confirm the target path with the user before running them. For the create and copy actions, also prefer running `BIN job list --folder <parent>` first to verify the parent exists and the new name is not already taken.
+- When `--config-xml-file` is supplied, the file content is uploaded verbatim as `application/xml`; choose this path when the user already has a vetted config.xml export. Use the built-in defaults only for quick scaffolding.
 
 ## Configuration flow
 
@@ -48,6 +50,7 @@ Do not bypass launchers with `node dist/cli.js`.
 6. When the initial config state is unknown, do not run `config get` in parallel with `job list`, `job get`, `job build`, `build get`, `queue list`, or `system info`.
 7. After config is verified, run the shortest business command that answers the user request.
 8. Before write operations, confirm the target job or queue item with the user.
+9. If a business command returns 401/403/404/connection-refused/timeout after config is verified, you MUST apply the matching one-step recovery from the error remediation table in `SKILL.md` — do not improvise an alternative sequence.
 
 Example for job inventory on a fresh install:
 

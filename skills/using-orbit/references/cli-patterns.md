@@ -2,11 +2,200 @@
 
 ## CLI Runtime
 
-All CLI commands below show bare names (e.g., `jira`, `bitbucket`, `confluence`, `fortify`, `jenkins`, `sonarqube`). At runtime, replace each bare name with the path discovered during preflight — see `safety-rules.md` → CLI Discovery.
+All CLI commands below show bare names (e.g., `jira`, `bitbucket`, `github`, `gitlab`, `github-issue`, `github-workflow`, `confluence`, `obsidian`, `fortify`, `jenkins`, `sonarqube`). At runtime, replace each bare name with the path discovered during preflight — see `safety-rules.md` → CLI Discovery.
 
 Pentest requests are routed through local helper skills rather than shared CLI provider discovery, so no shared CLI path substitution is needed for those flows.
 
 When composing shell snippets around CLI output, avoid `status` as a shell variable name. In zsh, `$status` is a read-only special parameter, so assignments such as `status=$(...)` fail with `read-only variable: status`. Prefer names such as `exit_code`, `gate_status`, or another purpose-specific variable instead.
+
+## GitHub Skill
+
+**Known limitation:** These commands are only valid when the packaged sibling `github` skill is installed and the GitHub launcher has been resolved during preflight. Use `github config get` to verify existing state and `github config set --base-url <URL> --token <TOKEN>` to store credentials before any GitHub repo or PR workflow.
+
+**Normalized input rule:** shared scenario contracts must use the normalized repo input names from `common-input-contract.md` when a GitHub workflow passes repo identity through a scenario. Do not reintroduce provider-specific names as primary scenario fields.
+
+**Scope note:** This section describes the packaged `github` sibling skill, not a host-level CLI guaranteed by the environment.
+
+Common commands:
+```
+github config get
+github config set --base-url <URL> --token <TOKEN>
+github repo list --namespace <OWNER_OR_ORG>
+github repo get --namespace <OWNER_OR_ORG> --repo <REPO>
+github repo search --query <TEXT>
+github repo content --namespace <OWNER_OR_ORG> --repo <REPO> --path <PATH> --at <REF>
+github repo default-branch-get --namespace <OWNER_OR_ORG> --repo <REPO>
+github branch list --namespace <OWNER_OR_ORG> --repo <REPO>
+github branch create --namespace <OWNER_OR_ORG> --repo <REPO> --name <NAME> --start-point <SHA_OR_REF>
+github pr list --namespace <OWNER_OR_ORG> --repo <REPO> [--state <open|closed|all>] [--head <REF>] [--base <REF>]
+github pr get --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER>
+github pr changes --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER>
+github pr diff --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER>
+github pr activities --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER>
+github pr create --namespace <OWNER_OR_ORG> --repo <REPO> --title <TEXT> --head <REF> --base <REF> [--description <TEXT>]
+github pr update --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER> [--title <TEXT>] [--description <TEXT>] [--base <REF>]
+github pr comment --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER> --text <TEXT>
+github pr review-comment --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER> --commit-id <SHA> --path <FILE> --line <N> --side RIGHT --text <TEXT>
+github pr approve --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER> [--body <TEXT>]
+github pr requested-reviewers --namespace <OWNER_OR_ORG> --repo <REPO> --number <PR_NUMBER>
+github commit list --namespace <OWNER_OR_ORG> --repo <REPO>
+github commit get --namespace <OWNER_OR_ORG> --repo <REPO> --sha <COMMIT_SHA>
+github commit changes --namespace <OWNER_OR_ORG> --repo <REPO> --sha <COMMIT_SHA>
+github commit pull-requests --namespace <OWNER_OR_ORG> --repo <REPO> --sha <COMMIT_SHA>
+```
+
+Use the GitHub command surface exactly as implemented by `skills/github/references/commands.md`. Do not invent extra GitHub-only parameters such as `--name`, `--ref`, `--source`, `--after`, or `MERGED` state aliases unless the packaged `github` skill adds them later.
+
+If a workflow needs filtering that the current GitHub command surface does not expose directly, read the closest supported dataset and filter it in the workflow logic instead of inventing new CLI flags.
+
+If a workflow needs linked work items and the selected GitHub provider has no native issue-link command, fall back to the shared provider linking strategy instead of calling a non-existent `github issue links` command.
+
+For inline review comments, use the GitHub provider's implemented `pr review-comment --commit-id --path --line --side RIGHT --text` shape. Do not reuse Bitbucket-only anchor fields such as `--line-type`, `--from-hash`, `--to-hash`, or `--diff-type`.
+
+GitHub `pr activities` may return a conservative activity view built from issue timeline and review endpoints; treat it as the provider-native activity surface for v1.
+
+GitHub `pr list` currently supports `open|closed|all`. If a workflow needs merged-only behavior, read `closed` PRs and filter `merged_at` from the returned payload rather than inventing a `MERGED` state flag.
+
+GitHub `repo list` supports organization namespaces directly and falls back to user namespaces when the org route is not available.
+
+GitHub `repo content` decodes UTF-8 file contents from GitHub's base64 content payload.
+
+GitHub `branch create` resolves a non-SHA start point to a commit SHA before creating `refs/heads/<name>`.
+
+GitHub `commit pull-requests` maps to the provider-native association endpoint for commit-to-PR lookup, not to a generic issue-link route.
+
+Keep these GitHub examples aligned with the packaged skill implementation before updating shared scenario docs.
+
+If you change the GitHub command surface later, update both `skills/github/references/commands.md` and this shared `cli-patterns.md` section together.
+
+GitHub review and repo commands are capability implementations, not scenario-specific contracts.
+
+Use normalized scenario inputs first, then map them to this command surface after provider resolution.
+
+GitHub commands should continue returning JSON envelopes shaped like `{\"ok\":true,\"data\":...}` for successful reads.
+
+GitHub `version` and `doctor` should remain runnable without network access.
+
+GitHub `config clear` is local-only and safe before API access.
+
+Do not bypass the packaged `github` skill with raw `curl` or host-global CLIs in shared workflow docs.
+
+When in doubt, prefer the packaged GitHub command surface over guessed GitHub CLI syntax.
+
+Treat GitHub reviewer discovery as an optional enhancement, not a baseline repo contract requirement.
+
+Use `--repo` consistently for repository name parameters in GitHub examples.
+
+Use `--number` consistently for pull request identifiers and `--sha` for commit identifiers in GitHub examples.
+
+Use `--at` consistently for repository content ref selection in GitHub examples.
+
+Use `--namespace` consistently for owner or organization identifiers in GitHub examples.
+
+Do not mix Bitbucket casing conventions like `OPEN` or `MERGED` into GitHub examples.
+
+GitHub examples in shared docs should remain executable against the packaged `skills/github` implementation.
+
+If GitHub lacks a Bitbucket-specific enhancement, document the degraded path rather than inventing a parity command.
+
+GitHub documentation in shared references should always defer to `skills/github/**` as the source of truth.
+
+GitHub command examples should prefer the smallest implemented action set that answers the workflow need.
+
+GitHub route selection still follows the same Required / Optional / One of provider-resolution rules as other repo providers.
+
+Keep GitHub examples provider-agnostic at the scenario level and provider-specific only at the command-example level.
+
+GitHub commands here are examples for shared workflow docs, not a promise of host-global availability.
+
+GitHub provider behavior should remain consistent across GitHub.com and GHES when configured via `--base-url` and `--token`.
+
+GitHub scenario support depends on the packaged sibling skill being installed, configured, and selected for the `repo` capability.
+## GitLab Skill
+
+Use the packaged `gitlab` launcher through sibling-skill discovery when GitLab is the selected `repo` provider.
+
+Common commands:
+```
+gitlab config get
+gitlab config set --base-url <URL> --token <TOKEN>
+gitlab repo list --namespace <GROUP_OR_USER>
+gitlab repo get --namespace <GROUP_OR_USER> --repo <REPO>
+gitlab repo search --query <TEXT>
+gitlab repo content --namespace <GROUP_OR_USER> --repo <REPO> --path <PATH> [--at <REF>]
+gitlab repo default-branch-get --namespace <GROUP_OR_USER> --repo <REPO>
+gitlab branch list --namespace <GROUP_OR_USER> --repo <REPO>
+gitlab branch create --namespace <GROUP_OR_USER> --repo <REPO> --name <NAME> --start-point <SHA_OR_REF>
+gitlab pr list --namespace <GROUP_OR_USER> --repo <REPO> [--state <opened|closed|merged|all>]
+gitlab pr get --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID>
+gitlab pr changes --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID>
+gitlab pr diff --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID>
+gitlab pr activities --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID>
+gitlab pr create --namespace <GROUP_OR_USER> --repo <REPO> --title <TEXT> --head <REF> --base <REF> [--description <TEXT>]
+gitlab pr update --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID> [--title <TEXT>] [--description <TEXT>] [--base <REF>]
+gitlab pr comment --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID> --text <TEXT>
+gitlab pr review-comment --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID> --path <FILE> --line <N> --text <TEXT>
+gitlab pr approve --namespace <GROUP_OR_USER> --repo <REPO> --number <MR_IID>
+gitlab commit list --namespace <GROUP_OR_USER> --repo <REPO>
+gitlab commit get --namespace <GROUP_OR_USER> --repo <REPO> --sha <COMMIT_SHA>
+gitlab commit changes --namespace <GROUP_OR_USER> --repo <REPO> --sha <COMMIT_SHA>
+gitlab commit pull-requests --namespace <GROUP_OR_USER> --repo <REPO> --sha <COMMIT_SHA>
+```
+
+Treat GitLab merge requests as the provider-native implementation of the shared `repo.pr.*` contract.
+
+## GitHub Issue Skill
+
+Use the packaged `github-issue` launcher through sibling-skill discovery when GitHub Issues is the selected `tracker` provider.
+
+Common commands:
+```
+github-issue config get
+github-issue config set --base-url <URL> --token <TOKEN>
+github-issue issue get --namespace <OWNER_OR_ORG> --repo <REPO> --number <ISSUE_NUMBER>
+github-issue issue search --namespace <OWNER_OR_ORG> --repo <REPO> --query <TEXT>
+github-issue issue create --namespace <OWNER_OR_ORG> --repo <REPO> --title <TEXT> [--description <TEXT>] [--labels <CSV>] [--project <TRACKER_PROJECT>]
+github-issue issue update --namespace <OWNER_OR_ORG> --repo <REPO> --number <ISSUE_NUMBER> [--title <TEXT>] [--description <TEXT>] [--state <open|closed>]
+github-issue issue assign --namespace <OWNER_OR_ORG> --repo <REPO> --number <ISSUE_NUMBER> --user <LOGIN>
+github-issue sprint get --namespace <OWNER_OR_ORG> --repo <REPO> --id <MILESTONE_ID>
+github-issue sprint issues --namespace <OWNER_OR_ORG> --repo <REPO> --id <MILESTONE_ID>
+```
+
+Treat GitHub milestones as the provider-native backing for the shared `tracker.sprint.*` contract.
+
+## GitHub Workflow Skill
+
+Use the packaged `github-workflow` launcher through sibling-skill discovery when GitHub Actions is the selected `ci` provider.
+
+Common commands:
+```
+github-workflow config get
+github-workflow config set --base-url <URL> --token <TOKEN>
+github-workflow job get --namespace <OWNER_OR_ORG> --repo <REPO> --workflow <WORKFLOW_ID_OR_FILE>
+github-workflow job build --namespace <OWNER_OR_ORG> --repo <REPO> --workflow <WORKFLOW_ID_OR_FILE> [--ref <BRANCH_OR_TAG>]
+github-workflow build get --namespace <OWNER_OR_ORG> --repo <REPO> --number <RUN_ID>
+github-workflow build console --namespace <OWNER_OR_ORG> --repo <REPO> --number <RUN_ID>
+github-workflow queue get --namespace <OWNER_OR_ORG> --repo <REPO> --number <RUN_ID>
+```
+
+Treat workflow definitions and workflow runs as the provider-native implementation of the shared `ci.*` contract.
+
+## Obsidian Skill
+
+Use the packaged `obsidian` launcher through sibling-skill discovery when Obsidian is the selected `docs` provider.
+
+Common commands:
+```
+obsidian config get
+obsidian config set --vault-path <PATH>
+obsidian content search --query <TEXT>
+obsidian content get --path <PATH>
+obsidian content create --space <SPACE> --title <TITLE> --body <TEXT> [--parent-ref <PATH_SEGMENT>]
+obsidian content update --path <PATH> --body <TEXT>
+obsidian content label-add --path <PATH> --label <LABEL>
+```
+
+Treat YAML frontmatter tags as the provider-native implementation of the shared `docs.content.label.add` contract.
 
 ## Jira Skill
 
@@ -237,6 +426,36 @@ jenkins queue get --id <ID>
 jenkins queue cancel --id <ID>
 jenkins system info
 ```
+
+## Quality Gate Provider Selection
+
+Scenario skills that gate on SonarQube and/or Fortify (`deployment-verification`, `release-orchestration`, `gate-remediation`) use a shared `QUALITY_GATE_PROVIDERS` input with the same semantics:
+
+- `none` — skip the quality-gate step entirely.
+- `auto` (default when omitted) — discover installed+configured providers silently. Use only providers that are both installed and configured. If none are installed, skip the step and note that no providers are available.
+- explicit value (`sonarqube`, `fortify`, or both) — use only the listed providers.
+
+Preflight `config get` for SonarQube and/or Fortify only when the resolved provider set includes them. Follow `safety-rules.md` preflight rules.
+
+For each active provider, per repo:
+
+**SonarQube** — read the gate for the project/branch scope:
+
+```
+sonarqube quality-gate get --project {{SONAR_PROJECT_KEY}} --branch {{BRANCH}}
+```
+
+Derive `SONAR_PROJECT_KEY` from the repo slug; ask the user when it cannot be conservatively inferred (SonarQube project keys do not always match repo names).
+
+**Fortify** — query the latest scan for the application:
+
+```
+bash <fortify-launcher> query issues --application-name {{FORTIFY_APP_NAME}} --version "latest" --output json
+```
+
+Derive `FORTIFY_APP_NAME` from the repo slug; ask the user when it cannot be conservatively inferred (Fortify application names do not always match repo names). If the query returns issues with severity `critical` or `high`, mark the Fortify gate as FAILED.
+
+Aggregate results per repo and surface an overall PASS/FAIL.
 
 ## Pentest Routing
 

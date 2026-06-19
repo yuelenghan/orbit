@@ -2,6 +2,23 @@
 
 These rules apply to ALL Orbit skills. Read this file before executing any workflow.
 
+Before resolving the first stop boundary, read only the Missing-Input Stop Rule section of this file; the remaining sections apply after the boundary is resolved.
+
+## Missing-Input Stop Rule
+
+When the current phase or execution path is still missing required user inputs, stop and ask for them before running reads or writes that depend on those inputs.
+
+Prompt shape rules:
+- ask in one plain-text message
+- ask only for the smallest still-missing set for the current phase or path
+- keep the prompt short; do not reprint the full input table
+- defer optional fields and later-phase fields until that path is actually entered
+- if the user's natural-language request already gives a value clearly enough to use, treat that field as resolved instead of asking them to restate it
+
+If a skill needs a different first-turn boundary, it may tighten the stop order or the exact fields to ask for, but it should still keep only the scenario-specific field list and exception in its own `SKILL.md`.
+
+Skill-specific Critical Prompt-Shape Override / Critical first-turn boundary rules sections take precedence over the shared Missing-Input Stop Rule for the fields they name. For all other fields, the shared rule still applies.
+
 ## Trigger-Only Validation Mode
 
 If the user explicitly says the current request is only a skill trigger test, or explicitly forbids shell commands and remote calls for the current check, stay in prompt-level validation mode only.
@@ -81,7 +98,13 @@ If any selected providers are unconfigured, STOP before starting the workflow. C
 ```
 jira config set --base-url <JIRA_BASE_URL> --token <PAT>
 bitbucket config set --base-url <BITBUCKET_BASE_URL> --token <PAT>
+github config get
+github config set --base-url <GITHUB_BASE_URL> --token <PAT>
+gitlab config set --base-url <GITLAB_BASE_URL> --token <PAT>
+github-issue config set --base-url <GITHUB_BASE_URL> --token <PAT>
+github-workflow config set --base-url <GITHUB_BASE_URL> --token <PAT>
 confluence config set --base-url <CONFLUENCE_BASE_URL> --token <PAT>
+obsidian config set --vault-path <VAULT_PATH>
 jenkins config set --base-url <JENKINS_BASE_URL> --user <USER> --token <API_TOKEN>
 fortify config set --ssc-url <SSC_URL> --ssc-token <SSC_TOKEN>
 sonarqube config set --base-url <SONARQUBE_BASE_URL> --token <PAT>
@@ -100,7 +123,7 @@ Rules:
 
 All write operations MUST follow this sequence:
 
-1. **Display first** — show the full content that will be written (Jira issue body, Confluence page HTML, PR description text) to the user
+1. **Display first** — show the full content that will be written (tracker ticket body, docs content body, PR description text) to the user
 2. **Wait for confirmation** — do NOT proceed until the user explicitly confirms
 3. **Execute** — only after confirmation, run the write command
 4. **Report result** — show the created/updated resource (key, URL, page ID)
@@ -111,18 +134,37 @@ Write operations include:
 - `jira issue assign`
 - `jira issue transition apply`
 - `jira issue comment add` / `jira issue comment update` / `jira issue comment delete`
+- `github-issue issue create` / `github-issue issue update`
+- `github-issue issue assign`
 - `confluence page create` / `confluence page update` / `confluence page delete`
 - `confluence comment create` / `confluence comment reply` / `confluence comment update` / `confluence comment delete`
+- `obsidian content create` / `obsidian content update` / `obsidian content label-add`
 - `bitbucket pr create` / `bitbucket pr update` / `bitbucket pr merge` / `bitbucket pr decline`
 - `bitbucket pr comment` / `bitbucket pr review-comment` / `bitbucket pr reply-comment`
 - `bitbucket pr approve` / `bitbucket pr resolve-thread` / `bitbucket pr unresolve-thread`
 - `bitbucket repo file-upsert`
+- `github pr create` / `github pr update`
+- `github pr comment` / `github pr review-comment`
+- `github pr approve`
+- `gitlab pr create` / `gitlab pr update`
+- `gitlab pr comment` / `gitlab pr review-comment`
+- `gitlab pr approve`
+- `github-workflow job build`
 
 ## Error Stop Rules
 
 - **403 / 404 on write**: STOP immediately. Do not retry. Report the error to the user with the exact command that failed. Likely cause: insufficient permissions or wrong resource ID.
 - **403 / 404 on read**: do not blindly retry the same read. If a documented lower-privilege alternative can answer the same question, switch to it once and continue while reporting the limitation. If no documented alternative exists, stop that route and report the exact command that failed.
 - **Empty query results**: Do NOT proceed with empty data. Inform the user what was searched and what came back empty. Offer a fallback (e.g., "Sprint has no issues — verify the Sprint ID" or "No matching bugs found — try a different label or date range").
+
+## Isolated Validation HOME
+
+When the current run is using an isolated `HOME` (for example under `skill-test/report/.../home`), treat `HOME/.config` as the only allowed config root.
+
+Rules:
+- Do not inspect, copy, or infer config from another `HOME` or the real user profile.
+- If a required CLI config is missing under the isolated `HOME`, stop immediately with only that CLI's config stop message. Do not widen the config search or fall back to another `HOME`.
+- When later-phase CLIs become required and are unconfigured under the isolated `HOME`, stop at that stage instead of inspecting another `HOME`.
 
 ## Deduplication Before Create
 
@@ -134,18 +176,21 @@ jira issue search --jql "project = <PROJECT> AND labels = <LABEL> AND summary ~ 
 
 If a match is found, show the existing ticket to the user instead of creating a duplicate. Only create if the user confirms no match exists.
 
-## Deduplication Before Confluence Page Create
+## Deduplication Before Docs Writeback
 
-Before creating any Confluence page, search for existing pages with the same key/title:
+Before creating docs content on the selected docs provider, search for existing content with the same logical key or title.
+Current Confluence example:
 
 ```
 confluence search content --cql "title ~ '<keyword>' AND space = '<SPACE>'" --type page --limit 5
 ```
 
-If a matching page is found:
+If the selected docs provider is Confluence and a matching page is found:
 1. Fetch the existing page with version info: `confluence page get --id <PAGE_ID> --expand version`
 2. Show the existing page to the user and ask: **update the existing page** or **create a new page**?
-3. If **update**: use `confluence page update --id <PAGE_ID> --title "<title>" --body "<HTML>" --version <current_version + 1>` (version = existing page version number + 1)
-4. If **create new**: proceed with `confluence page create` as normal
+3. If **update**: use `confluence page update --id <PAGE_ID> --title "<title>" --body "<HTML>" --version <current_version + 1>` (version = existing page version number + 1), then set `TARGET_PAGE_ID = <PAGE_ID>` for any same-run follow-up page actions
+4. If **create new**: proceed with `confluence page create` as normal, then set `TARGET_PAGE_ID = <NEW_PAGE_ID>` for any same-run follow-up page actions
 
-Only skip directly to `page create` if the search returns no matches.
+Only skip directly to the provider-specific create command if the search returns no matches.
+
+For follow-up page actions in the same workflow — labels, comments, attachments, watches, or properties — operate on `TARGET_PAGE_ID` instead of duplicating separate create/update page-id variables.

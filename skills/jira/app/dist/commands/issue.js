@@ -3,6 +3,9 @@ import { CliError } from '../lib/errors.js';
 import { createJiraClient } from '../jira/client.js';
 import { createIssueService } from '../services/issue-service.js';
 export const SUPPORTED_ISSUE_ACTIONS = ['get', 'search', 'create', 'update', 'delete', 'bulk-create', 'transition', 'comment', 'assign', 'link', 'watcher', 'vote', 'worklog', 'attachment', 'property', 'remote-link', 'link-get', 'link-delete', 'notify', 'subtasks', 'edit-meta', 'archive', 'restore', 'pinned-comments', 'subtask-move', 'bulk-archive'];
+const ISSUE_ACTION_ALIASES = {
+    edit: 'update',
+};
 const ISSUE_ACTION_SUMMARIES = {
     get: 'Get one issue by key',
     search: 'Search issues with JQL',
@@ -30,6 +33,9 @@ const ISSUE_ACTION_SUMMARIES = {
     'pinned-comments': 'List pinned comments on an issue',
     'subtask-move': 'Move subtasks of an issue',
     'bulk-archive': 'Bulk-archive issues',
+};
+const ISSUE_ALIAS_SUMMARIES = {
+    edit: 'Alias for update',
 };
 const ISSUE_ACTION_HELP = {
     get: [
@@ -628,6 +634,12 @@ function assertOptionalIssueFieldValues(argv, context) {
         assertOptionValueProvided(argv, option, context);
     }
 }
+function normalizeIssueAction(action) {
+    if (!action) {
+        return action;
+    }
+    return ISSUE_ACTION_ALIASES[action] ?? action;
+}
 export function getIssueHelp(action, subaction) {
     if (!action) {
         return [
@@ -638,15 +650,18 @@ export function getIssueHelp(action, subaction) {
             '',
             'Actions:',
             ...SUPPORTED_ISSUE_ACTIONS.map((supportedAction) => `  ${supportedAction.padEnd(17)} ${ISSUE_ACTION_SUMMARIES[supportedAction]}`),
+            ...Object.keys(ISSUE_ACTION_ALIASES).map((alias) => `  ${alias.padEnd(17)} ${ISSUE_ALIAS_SUMMARIES[alias]}`),
         ].join('\n');
     }
+    const normalizedAction = normalizeIssueAction(action);
     if (subaction) {
-        return ISSUE_SUBACTION_HELP[`${action}:${subaction}`];
+        return ISSUE_SUBACTION_HELP[`${normalizedAction}:${subaction}`];
     }
-    return ISSUE_ACTION_HELP[action];
+    return ISSUE_ACTION_HELP[normalizedAction];
 }
 export async function runIssueCommand(argv, deps) {
-    const [action, ...rest] = argv;
+    const [rawAction, ...rest] = argv;
+    const action = normalizeIssueAction(rawAction);
     if (!action) {
         throw new CliError('VALIDATION_ERROR', 'issue command requires an action');
     }

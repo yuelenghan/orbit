@@ -15,7 +15,7 @@ Use these markers for every finding in code review:
 
 | Marker | Category | Action |
 |--------|----------|--------|
-| 🔴 | Confirmed high risk | Fix immediately, create Jira ticket |
+| 🔴 | Confirmed high risk | Fix immediately, create tracker ticket when that provider is installed |
 | 🟡 | Suspected false positive | Provide structured evidence; final decision is HUMAN |
 | 🔵 | Low priority | Backlog as tech debt |
 
@@ -30,7 +30,7 @@ For suspected false positives, provide structured evidence:
 |--------|--------|---------|
 | ✅ | Ready | AC complete, design doc present, estimate reasonable |
 | ⚠️ | AC incomplete | Missing or unverifiable acceptance criteria (include draft suggestions) |
-| ❌ | Missing design doc | No linked Confluence page found |
+| ❌ | Missing design doc | No linked docs record found |
 | 📊 | Risk alert | Estimate deviation > 50% vs historical data, or Sprint capacity overload |
 
 ## Data Quality Filters

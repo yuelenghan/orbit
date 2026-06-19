@@ -1,6 +1,6 @@
 {
   "name": "jira",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": "Orbit contributors",
   "type": "module",
   "description": "Distributable jira skill runtime package"

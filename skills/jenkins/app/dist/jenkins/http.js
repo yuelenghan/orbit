@@ -68,6 +68,12 @@ export async function request(options) {
         body = searchParams.toString();
         headers['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
     }
+    else if (options.rawBody !== undefined) {
+        body = options.rawBody;
+        if (options.contentType) {
+            headers['Content-Type'] = options.contentType;
+        }
+    }
     else if (options.body !== undefined) {
         body = JSON.stringify(options.body);
         headers['Content-Type'] = 'application/json';

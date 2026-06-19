@@ -28,3 +28,15 @@ The installed sibling skill set is the runtime configuration.
 - if the scenario explicitly allows concurrent routes, that question may offer a route set such as `quality`, `security_scan`, or both
 - if no provider route exists but a documented fallback route exists, use the fallback
 - otherwise stop
+
+## Normalized input rule
+
+When a shared scenario contract passes repo, tracker, or docs context through a provider workflow, use the normalized input names from `common-input-contract.md`.
+Do not reintroduce provider-specific names as primary scenario fields for those shared capability inputs.
+
+## GitHub provider
+
+- GitHub is a repo provider route, so its use follows the same Required / Optional / One of rules above.
+- When GitHub is selected, keep GitHub-specific fallback routes and provider-native link resolution separate from the general provider-selection rules.
+- When a scenario asks for GitHub input only, do not substitute Bitbucket route names or fields.
+- Apply the normalized input rule above to GitHub flows as well.

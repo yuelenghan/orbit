@@ -1,0 +1,37 @@
+{
+  "version": "0.1.0",
+  "commitSha": "unknown",
+  "generatedAt": "2026-05-30T00:00:00Z",
+  "files": {
+    "README.txt": {
+      "sha256": "27d816a33f45a40ef951dca14d9a78b4c6ee3d1ac34f704b82fe2cd294847145"
+    },
+    "SKILL.md": {
+      "sha256": "939a972be6a4274dab3c2c8ad21e0496c70b5a69a7c2d3b45c7170471b6657d6"
+    },
+    "app/dist/cli.js": {
+      "sha256": "de8e3f92f4b5331df5b0fa346aefca60b09e974243ed1307aec9e0053d5e0558"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "23640ed7512dfa90ce6203340cb8a7027e263ba6abc86d464672a8d8469fa0f6"
+    },
+    "assets/version.json": {
+      "sha256": "37fd99e862ec2020e3e3e7bee4711eb1fb022427257508e9dc9f678c614ee43d"
+    },
+    "bin/github-workflow": {
+      "sha256": "b1fc871038cbc1ef046c8e16135fd0974d073d9a5b7ef02762ebb8c95b268cf1"
+    },
+    "bin/github-workflow.cmd": {
+      "sha256": "610c0113ce480d9a1a753e75891ab0962899204dca576275014df2beb428cb88"
+    },
+    "package.json": {
+      "sha256": "08462c0779b85aa872d1c36982794d82bed08ff5b4d2425613aa8dcad3db9cde"
+    },
+    "references/commands.md": {
+      "sha256": "8e040d30513bdf74b979b6692bc2a2f251bedb0d7e1c8b42ac61fc00e0cf1f65"
+    },
+    "references/usage.md": {
+      "sha256": "99ac0dad2160789b32472a9c73091c3d4448a75dd9c0df116c41b4f09401c811"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "0.1.0",
+  "commitSha": "unknown",
+  "generatedAt": "2026-05-30T00:00:00Z",
+  "files": {
+    "README.txt": {
+      "sha256": "0a50475d80a5547c489de8fe94848fa843799d0a7d8abf7291269b89c81c845c"
+    },
+    "SKILL.md": {
+      "sha256": "84315e39f18c9a7ee26afcefb0b0e463de8b1da0bd0053c8218f0f70e875df89"
+    },
+    "app/dist/cli.js": {
+      "sha256": "1b50ecb1006d2d89cedc6d9bad7cf0ad362e86ef0d4ff2439b03bf137fa391f2"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "74370088ad41694d7994ad0a946fdca5ae815fcd0488a67ab0045be9eac54b0b"
+    },
+    "assets/version.json": {
+      "sha256": "b02f2b9ce74070cee68cd93fe743df567f5fa1b26914381cd61e94e5edc3294e"
+    },
+    "bin/gitlab": {
+      "sha256": "b1fc871038cbc1ef046c8e16135fd0974d073d9a5b7ef02762ebb8c95b268cf1"
+    },
+    "bin/gitlab.cmd": {
+      "sha256": "610c0113ce480d9a1a753e75891ab0962899204dca576275014df2beb428cb88"
+    },
+    "package.json": {
+      "sha256": "06f9b1cd505052d247ad57c0f7e6920ab4249d8310e26c8634538346df34ee8b"
+    },
+    "references/commands.md": {
+      "sha256": "51649cd5f4ba321b43e9c2f9e8a56363330219ba06a5273de9176d5f7f613e5d"
+    },
+    "references/usage.md": {
+      "sha256": "928d6d38ee1e981c6995d378b823807281e8f3f3acf827349d427631c1c4a2f5"
+    }
+  }
+}

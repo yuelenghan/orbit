@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+ENTRY="$ROOT_DIR/app/dist/cli.js"
+if [ ! -f "$ENTRY" ]; then
+  echo "missing app payload: $ENTRY" >&2
+  exit 1
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "missing runtime executable: node" >&2
+  exit 1
+fi
+exec node "$ENTRY" "$@"

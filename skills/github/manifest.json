@@ -1,0 +1,97 @@
+{
+  "version": "0.1.0",
+  "commitSha": "unknown",
+  "generatedAt": "2026-06-19T00:00:00.000Z",
+  "files": {
+    "README.txt": {
+      "sha256": "4f1ba7027cb129865c76303c08f3752f01a93f66ba8ee7b455774de99d5014f4"
+    },
+    "SKILL.md": {
+      "sha256": "2904ebd7644924d985e858a243f8ad4770df45bc9209103d9b7fda287597ea03"
+    },
+    "app/dist/cli.js": {
+      "sha256": "916a17f71e36c047cdae9e53c485f29c6cfa339921c294351308fdc1dff48ebc"
+    },
+    "app/dist/commands/branch.js": {
+      "sha256": "2dcef40404a73b74b0fabe3d00a134da8bee1dc59755cbcdc52065ae18f3db2c"
+    },
+    "app/dist/commands/commit.js": {
+      "sha256": "8e4b1f9c5a4a22befb7fc444a475e0729ec6f1dca076d99f42b6c825ff09d942"
+    },
+    "app/dist/commands/config.js": {
+      "sha256": "03ddca73959b17d0318fe9d13503459a3a17a00984359c5096ee5b118850f6ae"
+    },
+    "app/dist/commands/pull-request.js": {
+      "sha256": "0a86de28a41d26344bbabe935774dd8f8a1532274ef82af15ec459206d284cc0"
+    },
+    "app/dist/commands/repository.js": {
+      "sha256": "69f267092cb5d75b17fbe7d270720679ca9ae75c799c415166135d4050fd8193"
+    },
+    "app/dist/commands/runtime.js": {
+      "sha256": "5e3d0dc977c14ed82ac89b5a3324a3aae982da2bd84832b44b860c97d12dfcaf"
+    },
+    "app/dist/config/env.js": {
+      "sha256": "53c94ebde5bb82c584056f19a3811f5d295f81cf8ddf7ac39318bda9cf2d366a"
+    },
+    "app/dist/config/store.js": {
+      "sha256": "717fe32123ad938e973395bb3275bca05aab84065309d6891bc11eb7e1eba1a3"
+    },
+    "app/dist/github/client.js": {
+      "sha256": "4ac11b3bfb565e92df7cabf4c5fbe0bb78659602bdcbc40a9036261ad2d42476"
+    },
+    "app/dist/github/http.js": {
+      "sha256": "a25c1b605d59ab8639a3614af956e127fdd14b110c2eaca8973dcd22d78f42ef"
+    },
+    "app/dist/lib/errors.js": {
+      "sha256": "4c0fb539a76149e42bada8bb631a757a3404925ed6045a335b0e02a023438b54"
+    },
+    "app/dist/lib/output.js": {
+      "sha256": "35069b5c816a581019de55572c5005f6d8b277d64958618401a23211d8675330"
+    },
+    "app/dist/lib/package-version.js": {
+      "sha256": "b654ed0a459903d9ef477a9b9e011082a483425f9cf7b5c0cedf406bb9211bbb"
+    },
+    "app/dist/lib/pagination.js": {
+      "sha256": "dcbace4af7992993e14bb9fe7a7af02354fe2dcc629d0909194ffcf8e467c750"
+    },
+    "app/dist/runtime/metadata.js": {
+      "sha256": "028a4b85dc1ee3665a5969d3347e24b0d3f262cb3486eab95014461987d4b33c"
+    },
+    "app/dist/services/branch.js": {
+      "sha256": "afbdbfc2c8823605836dbaeec50dc4f7b0b4ab1dce9c92e8e66aad3e920264d9"
+    },
+    "app/dist/services/commit.js": {
+      "sha256": "93441761328c12daa4f4bb8b70ce63c1bfae215aab50d12906411494a751e5e1"
+    },
+    "app/dist/services/pull-request.js": {
+      "sha256": "821439f7fbd97f3527d5d521b0b2a5e2fe59a62659798684e6e9331947e5637d"
+    },
+    "app/dist/services/repository.js": {
+      "sha256": "20cbd9623d1c18c32af000e33a3e19c560dbf0b5ad631ff944f0007bf67f671c"
+    },
+    "assets/runtime-bootstrap.env": {
+      "sha256": "5652b29c991210c0deadc36bed408126e12fd226c3e7eee0a1544030dabb6fb8"
+    },
+    "assets/version.json": {
+      "sha256": "51fac1db8cdf81d87c53aa2926d368e076ab311a8616194e7706e3d8d1c94ead"
+    },
+    "bin/github": {
+      "sha256": "d5c62f89dff8e3ed399fe4d0182d24cb9ab34836fb6ca43e8ee199cf9c7dc86d"
+    },
+    "bin/github.cmd": {
+      "sha256": "55dcbc2406cfb55e0637c48530e44c3cc73b491c4c02d7baa3ccd45e43a11948"
+    },
+    "examples/common-workflows.md": {
+      "sha256": "f2caedea456e648df897bed514c8681ce300468dbaba12047705c020ea3c9eaf"
+    },
+    "package.json": {
+      "sha256": "7779178ac499d1549c2c18ae254a161925a40a6586661cf558f22e83ad0229d6"
+    },
+    "references/commands.md": {
+      "sha256": "67dc3f64a245d8d59df398e73adc8ed3fa7a47481300a4fe51dc51515ca76030"
+    },
+    "references/usage.md": {
+      "sha256": "4f6dc75a887e04e2deceecfe31db262d50e9e2075807c2f4c4bcf38a7eed2f66"
+    }
+  }
+}

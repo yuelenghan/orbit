@@ -10,6 +10,8 @@ metadata:
 
 # Bitbucket Skill
 
+This skill is one implementation of the `repo` capability in the Orbit shared provider framework. Core repository, branch, and pull request operations live here; `repo required-reviewers`, `jira pr-issues`, `jira issue-commits`, and similar bridge flows are optional Bitbucket-specific enhancements layered on top.
+
 Use this skill to operate **Bitbucket Data Center** repositories, branches, and pull requests through the packaged launcher and local CLI runtime.
 
 ## Runtime and execution
@@ -35,7 +37,7 @@ The launcher first reuses a compatible system Node runtime when available (curre
 - Do **not** call Bitbucket REST API directly from the skill layer.
 - The CLI may use explicitly allowlisted plugin endpoints when the project scope permits them, including the Jenkins branch trigger endpoint for `build jenkins-trigger`.
 
-## Output and error handling expectations
+## Provider-specific caveats
 
 - Prefer stable, structured CLI output that downstream agents can parse reliably.
 - Distinguish read actions and write actions explicitly.
@@ -74,14 +76,41 @@ Domain:
 - `repo`
 
 Provides:
-- `repo.pr.get`
-- `repo.pr.list`
-- `repo.pr.diff`
-- `repo.pr.comment`
+- `repo.config.get`
+- `repo.config.set`
+- `repo.repo.list`
+- `repo.repo.search`
+- `repo.repo.get`
 - `repo.repo.content`
+- `repo.repo.default-branch.get`
+- `repo.branch.list`
+- `repo.branch.create`
+- `repo.pr.list`
+- `repo.pr.get`
+- `repo.pr.changes`
+- `repo.pr.diff`
+- `repo.pr.activities`
+- `repo.pr.create`
+- `repo.pr.update`
+- `repo.pr.comment`
+- `repo.pr.review-comment`
+- `repo.pr.approve`
+- `repo.commit.list`
+- `repo.commit.get`
+- `repo.commit.changes`
+- `repo.commit.pull-requests`
+- `repo.repo.required-reviewers`
+- `repo.pr.linked-work-items`
+- `repo.issue.linked-commits-via-repo`
+- project-scoped pull request aggregation
+- provider-specific workflow helpers
 
 Config check:
 - `bitbucket config get`
+
+## Config check
+
+Run `bitbucket config get` when configuration state is unknown or before the first provider-scoped task in a new session.
 
 ## Supporting files
 

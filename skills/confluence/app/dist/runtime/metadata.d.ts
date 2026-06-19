@@ -1,5 +1,5 @@
 export declare const NODE_RUNTIME_VERSION = "v22.14.0";
-export declare const DEFAULT_RUNTIME_BASE_URL = "https://mirrors.aliyun.com/nodejs-release";
+export declare const DEFAULT_RUNTIME_BASE_URL = "https://nodejs.org/dist";
 export declare const RUNTIME_BOOTSTRAP_MODE = "download-on-demand";
 export declare const SUPPORTED_RUNTIME_TARGETS: readonly [{
     readonly id: "darwin-arm64";

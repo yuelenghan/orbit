@@ -16,7 +16,7 @@ Use `${SONARQUBE_SKILL_DIR}/bin/sonarqube` to execute local commands.
 `${SONARQUBE_SKILL_DIR}` is a documentation placeholder, not a guaranteed shell environment variable.
 Do not execute `${SONARQUBE_SKILL_DIR}/bin/sonarqube` literally when the host has not resolved that placeholder. Resolve `BIN` to a real launcher path once before the first CLI call.
 The packaged launcher prefers a compatible system Node runtime first. If the current machine does not have one, it will reuse a bundled runtime from older packages when present, otherwise it will download the configured Node runtime into the local cache on first run.
-The default bootstrap mirror is `https://mirrors.aliyun.com/nodejs-release`, and the packaged bootstrap metadata covers `darwin-arm64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
+The default bootstrap mirror is `https://nodejs.org/dist`, and the packaged bootstrap metadata covers `darwin-arm64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
 
 ## Scope and boundaries
 
@@ -29,18 +29,30 @@ Use only the current packaged-skill environment. Do not override `HOME`, `CODEX_
 Do not call SonarQube REST APIs directly with `curl`, `node`, `python`, custom `fetch`, or raw `/api/...` requests. If a business command still fails after configuration, use `sonarqube runtime doctor` or another packaged CLI command before any deeper debugging.
 Do not use historical `report/*/sonarqube/*` artifacts as a substitute for the current CLI result unless the user explicitly asks for historical comparison.
 
+Keep project-specific scan, branch, and issue-query caveats in `references/usage.md` instead of expanding this skill into a command catalog.
+
 ## Capability Domain
 
 Domain:
 - `quality`
 
 Provides:
+- `quality.config.get`
+- `quality.config.set`
+- `quality.project.search`
+- `quality.analysis.status`
 - `quality.analysis.result`
+- `quality.quality-gate.get`
 - `quality.issue.search`
-- `quality.project.export_findings`
+- `quality.project.export-findings`
+- provider-specific workflow helpers
 
 Config check:
 - `sonarqube config get`
+
+## Config check
+
+Run `sonarqube config get` when configuration state is unknown or before the first provider-scoped task in a new session.
 
 ## Supporting files
 

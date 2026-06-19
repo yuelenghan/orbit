@@ -9,7 +9,7 @@
       "sha256": "3a2d9aebb12bd328578861fc7e6f9beadfb652f4107eb8045239891da9aa5194"
     },
     "SKILL.md": {
-      "sha256": "838642d984f20a6c220158b64a3c5471accb93247b60b33b8dd327f9b94baae3"
+      "sha256": "fb4a60b85599d8e692b3b87b1127caa9f426f10bf770f25d398f33259b6a72ea"
     },
     "app/dist/src/cli.js": {
       "sha256": "97e5a9dfa77d83586d88cdced6f44547d5b4859db54c502759638bacab479560"
@@ -111,7 +111,7 @@
       "sha256": "a469104f91671549c7c7d16118675a0af791310ac25cf4f7c550fdc146c2ef00"
     },
     "app/dist/src/runtime/metadata.js": {
-      "sha256": "5d32d1786a46dbcf1c8d6957cb29fd37bc8a0166d70f20c1a7d330b575c1b1fb"
+      "sha256": "50909c2b57008ff3cfc671fac769d2348e05faa9dfb926a5083925470afdfefe"
     },
     "app/dist/src/services/alm-integration-service.js": {
       "sha256": "4b8450c5bdb8873495146f7dd741a31029c9536033220bba7920e5d11f95ec0e"
@@ -183,10 +183,10 @@
       "sha256": "32da217510954683afbaeca2fa646c5279dba06759296c7126f28a8514215f2c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "1c881857d11cb9c8e7ddb6185c5bef35881a6278209fc17b51e3576609e2e204"
+      "sha256": "0046687977012193058785e48307954c50bb6af118f52543c8514d5f557fbab2"
     },
     "assets/version.json": {
-      "sha256": "920def41965d8f047f0ea5f08937d43f8d52203ce8046fffe3c4549ccae48af3"
+      "sha256": "82c94c04e791b656839f28b68da397962a47484da5d3cb84d1a7ebe06a431c7f"
     },
     "bin/sonarqube": {
       "sha256": "4384b351004f4b2ad539df93b1a1dab6e802f3d22430ce534650eebce0d00323"
@@ -195,10 +195,10 @@
       "sha256": "3d9ac3de19aaa2049ab3033b301a961f267d7b4cd472e735c7ba1312d7adbb2d"
     },
     "examples/common-workflows.md": {
-      "sha256": "bd10ae94a9a24832bbc1621fce2942a432d0232f989c03b8ee85d99dd382fdb4"
+      "sha256": "cf49888eac7fcfb6696cdef4a99b1103caf84195ad82d5eb58f74f10cd0b38a8"
     },
     "package.json": {
-      "sha256": "319251edc3a48a26a31f2c0109b0a96d54c873d142cebeb45992492f5ef55afd"
+      "sha256": "f714a67e75fe82494e149b819e2c753d42480518155b8ecb55a4b0c578985f92"
     },
     "references/api-coverage-baseline.json": {
       "sha256": "cbd502a57d5f2bce9c32956b4bfbf4d6c94fed15c2e964ca2da32d5afa0f862a"
@@ -207,7 +207,7 @@
       "sha256": "42d5b1087037427f2d42230af0658d3f5516f629832e583087874ff82c9abb7d"
     },
     "references/usage.md": {
-      "sha256": "3dd6a589372a62349fc24b8551a546a3f782d160f7adaee5bd9a31fd4a0a05bf"
+      "sha256": "7e3fc01205ff48021ffc35e7973fbfec202db8510139c1ff001c638b5bf283f5"
     }
   }
 }

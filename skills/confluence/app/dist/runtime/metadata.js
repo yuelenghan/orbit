@@ -1,5 +1,5 @@
 export const NODE_RUNTIME_VERSION = 'v22.14.0';
-export const DEFAULT_RUNTIME_BASE_URL = 'https://mirrors.aliyun.com/nodejs-release';
+export const DEFAULT_RUNTIME_BASE_URL = 'https://nodejs.org/dist';
 export const RUNTIME_BOOTSTRAP_MODE = 'download-on-demand';
 export const SUPPORTED_RUNTIME_TARGETS = [
     {

@@ -6,7 +6,7 @@ Run commands only through `${SONARQUBE_SKILL_DIR}/bin/sonarqube`.
 Do not bypass the packaged launcher with `node dist/cli.js`, `curl`, `python`, ad hoc `fetch`, or raw SonarQube `/api/...` requests.
 Do not override `HOME` or `CODEX_HOME`, and do not read another user's `~/.config/sonarqube*` files, unless the user explicitly asks to switch environments.
 The packaged launcher prefers a compatible system Node runtime first. If one is not available, it will fall back to a bundled runtime from older packages when present, otherwise it bootstraps the required Node runtime into the local cache on first run.
-The default bootstrap mirror is `https://mirrors.aliyun.com/nodejs-release`, and the packaged bootstrap targets are `darwin-arm64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
+The default bootstrap mirror is `https://nodejs.org/dist`, and the packaged bootstrap targets are `darwin-arm64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
 
 ## Project references
 

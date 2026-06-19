@@ -109,6 +109,11 @@ type ReviewFinding =
   | { scope: 'pr'; body: string }
 ```
 
+## Framework positioning
+
+- `repo required-reviewers`, `jira pr-issues`, and `jira issue-commits` are Bitbucket-specific enhancements that extend the shared `repo` capability.
+- They are layered on top of the core repository and pull request flow rather than redefining the base provider contract.
+
 ## Skill-layer boundaries
 
 - Keep API access centralized in the packaged launcher and CLI runtime.

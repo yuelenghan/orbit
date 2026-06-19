@@ -12,7 +12,6 @@ Orbit is a repository of reusable skills for AI agents. Most directories under `
 - Most skills are documentation-first packages: `SKILL.md` defines the agent contract, while `references/` and `examples/` hold command references and operating guidance.
 - Some integration skills are packaged CLIs with launchers in `bin/` and compiled runtime code under `app/dist/` (for example `skills/bitbucket`, `skills/jira`). Their packaged README files document installation/runtime behavior.
 - `skills/repo-understanding` is the main source-code-heavy skill. It includes a Node.js CLI entrypoint, local-cache logic, structure indexing, query actions, and automated tests.
-- `docs/superpowers/{plans,specs}/` contains repository evolution notes and design docs; these are reference material, not runtime entrypoints.
 - `LICENSES/` and per-skill `LICENSES/NOTICE.txt` files matter when adapting or redistributing third-party material.
 
 ## Architecture overview
@@ -27,14 +26,22 @@ Orbit is organized as a catalog of independent skills rather than a monolithic a
 
 This means many behavior changes are made by editing skill contracts and shared references together, not by changing executable code in one place.
 
+### Capability-first routing model
+
+Scenario skills declare normalized capability needs such as `repo`, `tracker`, `docs`, `ci`, `security_scan`, and `quality` (`skills/using-orbit/references/capability-contracts.md`) rather than binding directly to provider names like Jira, GitHub, Bitbucket, or GitLab. Shared inputs are normalized in `skills/using-orbit/references/common-input-contract.md` (`REPO_PROVIDER`, `REPO_NAMESPACE`, `REPO_NAME`, `PR_NUMBER`, and related fields), and actual provider choice is deferred to `skills/using-orbit/references/provider-resolution.md`. When editing scenario flows, preserve that provider-agnostic layer instead of reintroducing provider-specific field names into shared contracts.
+
 ### Scenario skills vs packaged provider skills
 
 There are two major kinds of skills in this repo:
 
 1. Scenario/workflow skills such as `using-orbit`, `change-implementation`, `code-review`, `sprint-kickoff`, and `knowledge-capture`. These are primarily prompt contracts plus references.
-2. Packaged provider/integration skills such as `bitbucket`, `jira`, `confluence`, `jenkins`, `fortify`, and `sonarqube`. These ship executable launchers (`bin/`) plus runtime payloads (`app/dist/`, assets, manifests).
+2. Packaged provider/integration skills such as `bitbucket`, `jira`, `github`, `gitlab`, `github-issue`, `github-workflow`, `confluence`, `obsidian`, `jenkins`, `fortify`, and `sonarqube`. These ship executable launchers (`bin/`) plus runtime payloads (`app/dist/`, assets, manifests).
 
-Workflow skills depend on provider skills conceptually through documented capability resolution, not through local source imports. When adjusting workflow behavior, inspect both the scenario skill and the referenced shared rules before changing commands or required inputs.
+Workflow skills depend on provider skills conceptually through documented capability resolution, not through local source imports. Not every request should route through `using-orbit`: `jenkins` is the main direct-use packaged skill for controller/job/build operations, and `repo-understanding` is the direct local-analysis helper. When adjusting workflow behavior, inspect both the scenario skill and the referenced shared rules before changing commands or required inputs.
+
+### Packaged provider runtime model
+
+Packaged provider skills are self-contained CLIs: the launcher in `bin/` detects platform/runtime requirements, prefers a compatible system Node, bootstraps a cached runtime when necessary, then execs the compiled entrypoint under `app/dist/cli.js` (for example `skills/github/bin/github`). Treat each package's `README.txt` as the source of truth for installation and local verification, while `SKILL.md` defines agent behavior and boundaries. Fortify is a carve-out on macOS/Linux: prefer `bash "<path>/bin/fortify"` because extracted packages may lose executable bits.
 
 ### `repo-understanding` execution model
 
@@ -47,7 +54,7 @@ Workflow skills depend on provider skills conceptually through documented capabi
 - Local cache management: `skills/repo-understanding/scripts/lib/cache-paths.mjs`
 - Tests: `skills/repo-understanding/tests/repo-understanding.test.mjs`
 
-The CLI always emits JSON to stdout and supports four actions: `refresh`, `search`, `explain`, and `diff-impact`. `refresh` builds or updates a repository-local cache under `~/.config/repo-understanding/`; later query actions operate from that cache plus repository facts.
+The CLI always emits JSON to stdout and supports four actions: `refresh`, `search`, `explain`, and `diff-impact`. `refresh` builds or updates a repository-local cache under `~/.config/repo-understanding/`; later query actions load that persisted structure/semantic state and fail with `REFRESH_REQUIRED` until the cache exists.
 
 `structure-index.mjs` builds a repository model from file inventory, language heuristics, import resolution, and path-based classification. It turns files into nodes like `file`, `test`, `config`, `pipeline`, and `script`, then derives layers and edges such as `imports`, `contains`, `tested_by`, and `configures`. If you change indexing behavior, inspect both the library code and the test fixture expectations.
 
@@ -63,17 +70,23 @@ When editing a skill, preserve these boundaries instead of silently broadening s
 
 ## Common commands
 
-## Inspect repository-level docs
+### Inspect repository-level docs
 
 ```bash
 find . -maxdepth 2 \( -name "README.md" -o -name "CONTRIBUTING.md" -o -name "SECURITY.md" -o -name "CLAUDE.md" \)
 ```
 
-## `repo-understanding` development commands
+### Survey skill packages with launchers or tests
+
+```bash
+find ./skills -maxdepth 3 \( -name "SKILL.md" -o -name "README.txt" -o -path "*/bin/*" -o -path "*/tests/*" \) | sort
+```
+
+### `repo-understanding` development commands
 
 Run from the repository root.
 
-### Refresh cache
+#### Refresh cache
 
 ```bash
 node skills/repo-understanding/scripts/repo_understanding_cli.mjs refresh /path/to/repo --mode full
@@ -81,7 +94,7 @@ node skills/repo-understanding/scripts/repo_understanding_cli.mjs refresh /path/
 node skills/repo-understanding/scripts/repo_understanding_cli.mjs refresh /path/to/repo --mode semantic-only --annotations-file /tmp/semantic-annotations.json
 ```
 
-### Search / explain / diff impact
+#### Search / explain / diff impact
 
 ```bash
 node skills/repo-understanding/scripts/repo_understanding_cli.mjs search /path/to/repo "login token refresh timeout"
@@ -90,29 +103,45 @@ node skills/repo-understanding/scripts/repo_understanding_cli.mjs explain /path/
 node skills/repo-understanding/scripts/repo_understanding_cli.mjs diff-impact /path/to/repo --base-ref origin/master
 ```
 
-### Run tests
+#### Run tests
 
 ```bash
 node --test skills/repo-understanding/tests/repo-understanding.test.mjs
 ```
 
-### Run a single test by name
+#### Run a single test by name
 
 ```bash
 node --test --test-name-pattern "buildStructureIndex" skills/repo-understanding/tests/repo-understanding.test.mjs
 ```
 
-## Packaged integration skill verification
+### Packaged integration skill verification
 
 These skills ship their own launchers. Use the local packaged launcher rather than assuming a globally installed command.
 
 ```bash
+./skills/github/bin/github version
+./skills/github/bin/github doctor
+./skills/gitlab/bin/gitlab version
+./skills/gitlab/bin/gitlab doctor
+./skills/github-issue/bin/github-issue version
+./skills/github-issue/bin/github-issue doctor
+./skills/github-workflow/bin/github-workflow version
+./skills/github-workflow/bin/github-workflow doctor
 ./skills/bitbucket/bin/bitbucket version
 ./skills/bitbucket/bin/bitbucket doctor
 ./skills/jira/bin/jira version
+./skills/jira/bin/jira doctor
+./skills/jenkins/bin/jenkins version
+./skills/jenkins/bin/jenkins doctor
+./skills/confluence/bin/confluence version
+./skills/obsidian/bin/obsidian version
+./skills/obsidian/bin/obsidian doctor
+bash ./skills/fortify/bin/fortify config get
+bash ./skills/fortify/bin/fortify fcli -- --help
 ```
 
-See each packaged skill's `README.txt` and `references/commands.md` for the real command surface.
+For normal task execution, prefer the shortest task-specific command path instead of starting with diagnostics. See each packaged skill's `README.txt` and `references/commands.md` for the real command surface.
 
 ## What is *not* currently present at repo root
 
@@ -130,8 +159,9 @@ As of the current repository state, there is no root-level `package.json`, lockf
 - Workflow orchestration - `using-orbit`, `change-implementation`, `gate-remediation`
 - Engineering context and review - `repo-understanding`, `code-review`
 - Delivery workflows - `sprint-kickoff`, `delivery-metrics`, `knowledge-capture`
+- Release and operations workflows - `release-orchestration`, `deployment-verification`, `incident-response`, `monitor-check`
 - Security workflows - `security-fix-guide`, `pentest`, `api-pentest`, `network-pentest`, `cloud-pentest`
-- Packaged integrations - `jira`, `bitbucket`, `jenkins`, `confluence`, `sonarqube`, `fortify`
+- Packaged integrations - `jira`, `bitbucket`, `github`, `gitlab`, `github-issue`, `github-workflow`, `jenkins`, `confluence`, `obsidian`, `sonarqube`, `fortify`
 
 ## Repository-specific instructions
 
@@ -147,7 +177,8 @@ As of the current repository state, there is no root-level `package.json`, lockf
 ## Files worth reading first for common tasks
 
 - Routing or workflow selection: `skills/using-orbit/SKILL.md`
+- Skill authoring and contract deduplication: `skills/using-orbit/references/scenario-skill-shape.md`, `skills/using-orbit/references/provider-skill-shape.md`
 - Shared safety/provider behavior: `skills/using-orbit/references/safety-rules.md`
 - Local repository analysis changes: `skills/repo-understanding/SKILL.md`, `skills/repo-understanding/references/commands.md`, `skills/repo-understanding/scripts/`
 - Jira-to-code automation flow: `skills/change-implementation/SKILL.md`
-- Packaged Bitbucket/Jira command surface: `skills/bitbucket/references/commands.md`, `skills/jira/references/commands.md`
+- Packaged repo/tracker/ci/docs command surface: `skills/bitbucket/references/commands.md`, `skills/github/references/commands.md`, `skills/gitlab/references/commands.md`, `skills/jira/references/commands.md`, `skills/github-issue/references/commands.md`, `skills/github-workflow/references/commands.md`, `skills/confluence/references/commands.md`, `skills/obsidian/references/commands.md`

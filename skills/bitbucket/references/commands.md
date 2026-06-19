@@ -481,6 +481,12 @@ Use the packaged launcher through `${BITBUCKET_SKILL_DIR}` so commands work from
 - `jira entity-link --project <KEY>` — get entity link for a project.
 - `jira pr-issues --project <KEY> --repo <slug> --id <pullRequestId>` — get Jira issues for a pull request.
 
+## Bitbucket-specific enhancements
+
+- `repo required-reviewers --project <KEY> --repo <slug> [--source-ref <ref>] [--target-ref <ref>] [--source-repo-id <id>] [--target-repo-id <id>]` — compute required reviewers for pull request creation.
+- `jira pr-issues --project <KEY> --repo <slug> --id <pullRequestId>` — get Jira issues for a pull request.
+- `jira issue-commits --issue-key <key> [--max-changes <n>]` — get commits for a Jira issue key.
+
 ## Mirroring operations
 
 - `mirror farm-nodes` — list mirror farm nodes.

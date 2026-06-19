@@ -26,6 +26,12 @@ On `darwin-arm64`, the launcher first reuses a compatible system Node and otherw
 On `darwin-arm64`, the launcher also reuses a compatible system Java first, falls back to a bundled JRE only for old packages, and otherwise bootstraps the configured Java runtime into a local cache.
 On `darwin-arm64`, query and passthrough commands bootstrap the official `fcli.jar` into the local cache when the jar is not already available.
 
+## Scope and boundaries
+
+- Fortify SSC reads and read-only passthrough only through the packaged launcher.
+- Do not invoke raw `ssc`, raw `fcli`, or direct HTTP calls from the skill layer.
+- Keep config recovery and passthrough guard rails in `references/usage.md`.
+
 Legacy top-level query compatibility is preserved through the packaged launcher, and the explicit `query issues` form is supported.
 Use `query projects --severity` only for cross-project severity summaries.
 For SSC inventory reads like "获取 Fortify 上的所有项目", "列出 Fortify 的全部项目", or "列出某个项目的所有版本", prefer the read-only passthrough path:
@@ -41,12 +47,19 @@ Domain:
 - `security_scan`
 
 Provides:
-- `security_scan.findings.list`
+- `security_scan.config.get`
+- `security_scan.config.set`
 - `security_scan.project.list`
+- `security_scan.findings.list`
 - `security_scan.passthrough.read`
+- provider-specific workflow helpers
 
 Config check:
 - `fortify config get`
+
+## Config check
+
+Run `fortify config get` when configuration state is unknown or before the first provider-scoped task in a new session.
 
 ## Supporting files
 

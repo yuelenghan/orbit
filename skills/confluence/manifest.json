@@ -1,7 +1,7 @@
 {
   "version": "1.1.50",
   "commitSha": "unknown",
-  "generatedAt": "2026-05-21T05:53:33.207Z",
+  "generatedAt": "2026-06-19T00:00:00.000Z",
   "files": {
     "app/dist/cli-help.d.ts": {
       "sha256": "7cc20d649f64a0862d5d8e4325ac1d6f30ff66eefe88c1a1c044862dfcfe7daf"
@@ -160,10 +160,10 @@
       "sha256": "b84fc29cdf1bac603cf44443c49bba642ef065d5d3654382a508ade8dec27a23"
     },
     "app/dist/runtime/metadata.d.ts": {
-      "sha256": "2b7e32084c80ebfe94f10845311f35080612e389a05e798f407681f083fce927"
+      "sha256": "c9cb94f2a6f7da9102d0f689390129ff24f9727c8ae16d82bcc1c46e7ed48c0a"
     },
     "app/dist/runtime/metadata.js": {
-      "sha256": "4c4d0d5293300d946129f39fa0f20711b09414db8d25f7f8c736a32f55669312"
+      "sha256": "2e4415db7dbbc15f12f7a9c8254e86e1b6ca72cb9f7b9b886da046ff5d9d0cf4"
     },
     "app/dist/services/admin-service.d.ts": {
       "sha256": "c0da3229deb500c8b59ec66dcea69440cf64634da68bc921a21fc611ca0660d7"
@@ -319,10 +319,10 @@
       "sha256": "45f8689392de309c64f40017932164a57ed48b343d9ae3cc7d48cbcba6776b9c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "864fe82bc0bf6a2091cd1667bb509f2950e606cd091aa5cd7d26fb1c16aa7144"
+      "sha256": "e4af11d4796b17a62347bcbd263c8cdf7dfbca15c67c75408afd65bb6238bfd7"
     },
     "assets/version.json": {
-      "sha256": "44582c2b6829e09999783ba93407c0c5a304489e5eb9dc5673fbfa3e03360709"
+      "sha256": "774f7c0752e41d5381389ef055792134f3ecc455ec319051f23038bf0aaf9775"
     },
     "bin/confluence": {
       "sha256": "a95e3235512131ff05f5e99f7b37d3e83670dbff37a6429f383c7d06922b5754"
@@ -331,13 +331,13 @@
       "sha256": "ec757b41665ad70e0bdc17bba6174986b5b3ab96fb52c2d01a2828718b92b8ab"
     },
     "examples/common-workflows.md": {
-      "sha256": "be60a85a3cd72db281341c5925a5572774876480229e6c3dbf3939b8acbe5f6d"
+      "sha256": "100aab7b308c4097ab23d726bd86acd895a69d7a229d7d6e0cd833a49fcf036b"
     },
     "LICENSES/NOTICE.txt": {
       "sha256": "88134b9f47e40e723f68fd5ffe59aace9ecc9a1e88bd80e1309ec6edc8df756f"
     },
     "package.json": {
-      "sha256": "804b6cec8f3e33f39a611b25b4606496e75abcc783b8c8a3251fe12449ce52ae"
+      "sha256": "e35b972c8ccaa9af989db70d4b8c09d6ad9b001175797f5ebf770251dbc0fef8"
     },
     "README.txt": {
       "sha256": "aebbd29498100734106f465c20d7de43408cbf0f4ed00fbd701b1495dc5ba519"
@@ -349,7 +349,7 @@
       "sha256": "31179204761c1c955e2498ea645b73e4336949178c1468e1cd0e579a00ea3fc6"
     },
     "SKILL.md": {
-      "sha256": "1447e8c0699fcb1a5bbe867d18447b36661b8b3ec18c366c089cc4c5934723b5"
+      "sha256": "17d6806fa27e25111c3d80775abe9a4ac928ae4e75cc8c8831cdc424ea610f5d"
     }
   }
 }

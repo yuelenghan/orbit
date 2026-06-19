@@ -10,7 +10,9 @@ metadata:
 
 Use this skill as a thin repository-understanding surface for AI agents.
 
-## Required Inputs
+This skill is a source-first local analysis helper and a code-heavy carve-out within Orbit. It is not a scenario router and should keep its local-only CLI and cache lifecycle intact.
+
+## Inputs
 
 | Variable | Required | Description | Example |
 |----------|----------|-------------|---------|

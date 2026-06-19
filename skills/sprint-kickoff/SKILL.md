@@ -10,7 +10,7 @@ metadata:
 
 Analyze the current Sprint's readiness by scanning the backlog, checking AC quality, comparing historical velocity, and generating a readiness result inline or in the docs platform when a `docs` provider is installed.
 
-Trigger-only routing guard: if the prompt already asks for Sprint readiness or AC completeness for a Sprint, treat `sprint-kickoff` as selected. Do not turn the turn into a host-platform audit, skill-installation audit, or host-entry troubleshooting. If the user forbids shell, do not run shell commands even for local inspection. Do not invoke `list_mcp_resources`, `list_mcp_resource_templates`, `list_apps`, `get_app_state`, `computer-use`, `browser`, or similar host discovery. Do not ask the user to restate the skill name or trigger path. Ask only for the missing planning inputs such as `SPRINT_ID`, `PROJECT_KEY`, and optional docs writeback fields when they are truly needed.
+Trigger-only routing guard: if the prompt already asks for Sprint readiness or AC completeness for a Sprint, treat `sprint-kickoff` as selected. Do not turn the turn into a host-platform audit, skill-installation audit, or host-entry troubleshooting. If the user forbids shell, do not run shell commands even for local inspection. Do not invoke `list_mcp_resources`, `list_mcp_resource_templates`, `list_apps`, `get_app_state`, `computer-use`, `browser`, or similar host discovery. Do not ask the user to restate the skill name or trigger path. Ask only for the missing planning inputs such as `SPRINT_ID`, `TRACKER_PROJECT`, and optional docs writeback fields when they are truly needed.
 
 For trigger-only validation, do not reread installed skill files or references through shell just to confirm those inputs. Use this input table directly.
 
@@ -27,35 +27,54 @@ Optional:
 | Variable | Required | Description | Example |
 |----------|----------|-------------|---------|
 | `SPRINT_ID` | Yes | Target Sprint ID | `149212` |
-| `PROJECT_KEY` | Yes | Jira project key | `PROJ` |
-| `CONF_SPACE` | Conditional | Confluence space key when docs writeback is used | `PROJ` |
-| `REPORT_PARENT_ID` | Conditional | Parent page ID when docs writeback is used | `1531709516` |
+| `TRACKER_PROJECT` | Yes | Tracker project key for the active provider | `PROJ` |
+| `DOCS_SPACE` | Conditional | Docs space, container, or workspace identifier when docs writeback is used | `PROJ` |
+| `DOCS_PARENT_REF` | Conditional | Parent page, folder, or document identifier when docs writeback is used | `1531709516` |
 | `SIMILAR_LABEL` | No | Label for finding similar historical Stories | `joyclaw` |
 
-Ask the user for all missing required inputs in a single plain-text message. Present the parameter table above and wait for their response. Request `CONF_SPACE` and `REPORT_PARENT_ID` only when a `docs` provider is installed and a docs writeback path will be used. Do NOT use interactive selection prompts — these are free-text values (IDs, keys, slugs) that the user types directly.
+Ask the user for all missing required inputs in a single plain-text message. Present the parameter table above and wait for their response. Request `DOCS_SPACE` and `DOCS_PARENT_REF` only when a `docs` provider is installed and a docs writeback path will be used. Do NOT use interactive selection prompts — these are free-text values (IDs, keys, slugs) that the user types directly.
 
 Trigger-only validation mode: if the user explicitly says this is only a skill trigger test, follow `../using-orbit/references/safety-rules.md` and ask only for the missing inputs from the table above, including docs writeback fields only when they are actually needed. Do not ask for host platform, skill name, trigger entry, report language, or generic success criteria.
+
+## Missing-input collection rules
+
+Ask for all missing required inputs in one plain-text message.
+Prefer the smallest missing set that unblocks the selected route.
+Use normalized shared field names from `../using-orbit/references/common-input-contract.md` whenever the input belongs to the shared capability contract.
+Avoid provider-specific aliases when the shared field name already expresses the same fact.
 
 ## Before You Start
 
 Read `../using-orbit/references/safety-rules.md`, `../using-orbit/references/cli-patterns.md`, and `../using-orbit/references/output-conventions.md` for shared conventions that apply to all steps below.
 
+Keep repository-wide write-confirmation, input-normalization, and provider-resolution rules in the shared references instead of duplicating the full protocol here.
+
 ### Preflight Configuration Check
 
 Follow the capability-based preflight protocol in `../using-orbit/references/safety-rules.md`.
 `tracker` is required for backlog reads.
-If no `docs` provider is installed, skip design-document discovery and any Confluence write path, then report that limitation explicitly.
+If no `docs` provider is installed, skip design-document discovery and any docs-provider write path, then report that limitation explicitly.
 
-### Step 1: Read Sprint Backlog
+### Step 1: Read Tracker Sprint Backlog
 
 Get Sprint metadata:
 ```
 jira agile sprint get --id {{SPRINT_ID}}
 ```
 
+GitHub Issue provider example (milestone-backed Sprint):
+```
+github-issue sprint get --namespace <OWNER_OR_ORG> --repo <REPO> --id {{SPRINT_ID}}
+```
+
 Get all issues in the Sprint:
 ```
 jira agile sprint issues --id {{SPRINT_ID}}
+```
+
+GitHub Issue provider example:
+```
+github-issue sprint issues --namespace <OWNER_OR_ORG> --repo <REPO> --id {{SPRINT_ID}}
 ```
 
 If the Agile endpoint response is paginated or the reported total is greater than the returned issue count, immediately switch to a full Sprint JQL read and use that full issue list as the source of truth for all subsequent checks:
@@ -86,14 +105,19 @@ Check the following (AC completeness rules):
 
 If no `docs` provider is installed, skip this step. Record design-document checks as skipped and continue with Step 4.
 
-For each Story, search Confluence for linked documents using the exact issue key phrase so unrelated pages that merely contain the numeric suffix do not count as a design-document match.
+For each Story, search the selected docs provider for linked documents using the exact issue key phrase so unrelated records that merely contain the numeric suffix do not count as a design-document match.
 
-If `CONF_SPACE` is available for this run, search that space first:
+If `DOCS_SPACE` is available for this run, search that space first:
 ```
-confluence search content --cql "space = '{{CONF_SPACE}}' AND text ~ '\"<ISSUE_KEY>\"'" --type page --limit 5
+confluence search content --cql "space = '{{DOCS_SPACE}}' AND text ~ '\"<ISSUE_KEY>\"'" --type page --limit 5
 ```
 
-If `CONF_SPACE` is not available, fall back to:
+Obsidian provider example:
+```
+obsidian content search --query "<ISSUE_KEY>"
+```
+
+If `DOCS_SPACE` is not available, fall back to:
 ```
 confluence search content --cql "text ~ '\"<ISSUE_KEY>\"'" --type page --limit 5
 ```
@@ -104,7 +128,7 @@ If no results, mark the Story as "missing design document".
 
 Search recently completed Sprints for total Story Points:
 ```
-jira issue search --jql "project = {{PROJECT_KEY}} AND issuetype = Story AND statusCategory = Done AND sprint in closedSprints() ORDER BY resolved DESC" --max-results 100
+jira issue search --jql "project = {{TRACKER_PROJECT}} AND issuetype = Story AND statusCategory = Done AND sprint in closedSprints() ORDER BY resolved DESC" --max-results 100
 ```
 
 Group by Sprint, calculate completed Points per Sprint, take the average as rolling Velocity baseline.
@@ -116,7 +140,7 @@ For each Story, search for similar completed Stories:
 **If `SIMILAR_LABEL` was not provided by the user, skip this entire step.** Note in the report: "No SIMILAR_LABEL specified, historical estimate comparison skipped."
 
 ```
-jira issue search --jql "project = {{PROJECT_KEY}} AND issuetype = Story AND statusCategory = Done AND labels = {{SIMILAR_LABEL}} ORDER BY resolved DESC" --max-results 10
+jira issue search --jql "project = {{TRACKER_PROJECT}} AND issuetype = Story AND statusCategory = Done AND labels = {{SIMILAR_LABEL}} ORDER BY resolved DESC" --max-results 10
 ```
 
 **If 0 results:** skip estimate comparison. Note in the report: "No historical similar Stories (label={{SIMILAR_LABEL}}), cannot compare estimates. Suggest first-time manual calibration."
@@ -148,7 +172,7 @@ Compile analysis into a report using these status markers (see `../using-orbit/r
 
 - ✅ **Ready** — AC complete, design doc present, estimate reasonable
 - ⚠️ **AC Incomplete** — list missing items + generate AC draft suggestions
-- ❌ **Missing Design Doc** — list Stories with no linked Confluence page when a `docs` provider is installed
+- ❌ **Missing Design Doc** — list Stories with no linked docs record when a `docs` provider is installed
 - 📊 **Risk Alert** — estimate deviation > 50%, Sprint capacity vs team Velocity comparison
 
 If no `docs` provider is installed, generate the readiness result inline and mark design-document checks plus docs writeback as skipped.
@@ -173,24 +197,24 @@ jira issue assign --key <ISSUE_KEY> --user <USER>
 
 Ask the user for each Story's assignee. Skip if user declines.
 
-### Step 9: Write Readiness Report to Confluence (optional, requires user confirmation)
+### Step 9: Write Readiness Report to Docs Provider (optional, requires user confirmation)
 
 Run this step only when a `docs` provider is installed and the user wants docs writeback. Otherwise the inline result from Step 6 is the final report.
 
 **Follow `../using-orbit/references/safety-rules.md` write confirmation protocol.**
 
-**Follow `../using-orbit/references/safety-rules.md` Confluence deduplication protocol.** Before creating, search for existing report:
+**Follow `../using-orbit/references/safety-rules.md` docs writeback deduplication protocol.** Before creating, search for existing report on the selected docs provider:
 ```
-confluence search content --cql "title ~ 'Sprint {{SPRINT_ID}}' AND title ~ '就绪度报告' AND space = '{{CONF_SPACE}}'" --type page --limit 5
+confluence search content --cql "title ~ 'Sprint {{SPRINT_ID}}' AND title ~ '就绪度报告' AND space = '{{DOCS_SPACE}}'" --type page --limit 5
 ```
 
-If a matching page is found, follow the Confluence deduplication protocol in `../using-orbit/references/safety-rules.md` — fetch the existing page version and ask the user whether to **update** the existing page or **create** a new one.
+If a matching docs record is found, follow the docs writeback deduplication protocol in `../using-orbit/references/safety-rules.md` — fetch the existing record version when the provider supports it and ask the user whether to **update** the existing record or **create** a new one.
 
 Display report content first, then after confirmation:
 
 To create:
 ```
-confluence page create --space {{CONF_SPACE}} --title "Sprint {{SPRINT_ID}} 就绪度报告" --parent-id {{REPORT_PARENT_ID}} --body "<report HTML content>"
+confluence page create --space {{DOCS_SPACE}} --title "Sprint {{SPRINT_ID}} 就绪度报告" --parent-id {{DOCS_PARENT_REF}} --body "<report HTML content>"
 ```
 
 To update an existing page:

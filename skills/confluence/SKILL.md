@@ -44,13 +44,21 @@ Domain:
 - `docs`
 
 Provides:
-- `docs.page.search`
-- `docs.page.get`
-- `docs.page.create`
-- `docs.page.update`
+- `docs.config.get`
+- `docs.config.set`
+- `docs.content.search`
+- `docs.content.get`
+- `docs.content.create`
+- `docs.content.update`
+- `docs.content.label.add`
+- provider-specific workflow helpers
 
 Config check:
 - `confluence config get`
+
+## Config check
+
+Run `confluence config get` when configuration state is unknown or before the first provider-scoped task in a new session.
 
 ## Supporting files
 
@@ -67,7 +75,7 @@ Use help probes to correct uncertainty, not to rediscover the whole CLI from scr
 
 Keep the config bootstrap exception: do not run `config set --help` before saving recovered config.
 
-## Missing config recovery
+## Provider-specific caveats
 
 When a packaged CLI command fails with `CONFIG_ERROR`, collect only the missing values and recover configuration in the skill flow.
 

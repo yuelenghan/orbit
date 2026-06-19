@@ -6,10 +6,10 @@
       "sha256": "e2ae14c6d6bba3167a0886ff6ac283ce5ebff67d2d4feba1bca3f0308c536a3c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "0fd560248f62750596f40e054421734c86e3f07858763bb6a83322b63f873566"
+      "sha256": "97267533c2451bad9e8e2ef9018a8de2089f6a7dfbd189737b8f6c81b009cf83"
     },
     "assets/version.json": {
-      "sha256": "a3a84be592c51815a1a7cd4587cfae06536d11944e0b4cd74fea4430b593243d"
+      "sha256": "73c2f0ef68691d666903a0ef4fca52795883a8feac6af29ad806f2d5d0a60136"
     },
     "bin/fortify": {
       "sha256": "09be96e813dff66bda550aaae297d3609d276621f3147e46e8cee7b8a74c5c55"
@@ -18,13 +18,13 @@
       "sha256": "4bcfb255696e27f1598ed310a353520e5e099bca9eea6405d52fdc441cfabfa8"
     },
     "examples/common-workflows.md": {
-      "sha256": "2b6490ddb318b40d56551e0d909632996cbd2c64861a19cf448aff60d8d07187"
+      "sha256": "0b6a42ee4fe715bb10387a34938f73c6b6b019a1761998759847ba077fd88f6c"
     },
     "LICENSES/NOTICE.txt": {
       "sha256": "317de0538c266f81f5470caaa733fa47a2a3c0590242755b10504aa857fae047"
     },
     "package.json": {
-      "sha256": "4fdb8070b0b15c00974caf99a89bd31156e4908a363d03d27b6e6bb6a2bbed54"
+      "sha256": "6dac02c331800a0a60d4dae2b6f7fbb197ee2d07fd559ad964f8df6dde47d4c1"
     },
     "README.txt": {
       "sha256": "78f522666710eedc8a61de5bd24af5509f85d4d26644a7a214e3d3a7482b2655"
@@ -33,13 +33,13 @@
       "sha256": "8601455cdf8c5a5bfd62f05ea80024586fd506f616dfda592549c8569df05ac3"
     },
     "references/commands.md": {
-      "sha256": "3260516feac4894857508430a35d07d40d56c3d05ff3cf4661d2c211f16b1778"
+      "sha256": "d131055507ea0ae179a4857a32826abd40309af1a7069f0383f02927c16e9374"
     },
     "references/usage.md": {
-      "sha256": "94473e0d2f30cfe25d16a40012981a109b5c9bd3a0211a916505cccf9e05ea48"
+      "sha256": "9b28ae9bf6c777c47bf926f5b39e7906d517ec4f6d19c541c4606f421972756c"
     },
     "SKILL.md": {
-      "sha256": "c60dc5a85990b0e723c84c7fc808875ca0e9383187dff33c18f75f9825a6b523"
+      "sha256": "141b13e485711dea3939e1d8440bea4dffc2450c81c4fbe8cca5e5e84a522380"
     }
   },
   "author": "Orbit contributors"

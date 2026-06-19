@@ -41,7 +41,7 @@ function prepareFixtureRepo({ initializeGit = true } = {}) {
 
   if (initializeGit) {
     runGit(tempRoot, ["init"]);
-    runGit(tempRoot, ["branch", "-M", "master"]);
+    runGit(tempRoot, ["symbolic-ref", "HEAD", "refs/heads/master"]);
     runGit(tempRoot, ["config", "user.name", "Codex Test"]);
     runGit(tempRoot, ["config", "user.email", "codex@example.com"]);
     runGit(tempRoot, ["add", "."]);
@@ -97,6 +97,16 @@ function hasEdge(structureIndex, source, target, kind) {
     edge.kind === kind,
   );
 }
+
+test("prepareFixtureRepo initializes fixtures on master", () => {
+  const repoRoot = prepareFixtureRepo();
+  const headRef = spawnSync("git", ["-C", repoRoot, "symbolic-ref", "--short", "HEAD"], {
+    encoding: "utf8",
+  });
+
+  assert.equal(headRef.status, 0, headRef.stderr.trim() || headRef.stdout.trim());
+  assert.equal(headRef.stdout.trim(), "master");
+});
 
 test("ensureRepoCache uses the test-local state root and creates expected directories", () => {
   const repoRoot = prepareFixtureRepo();

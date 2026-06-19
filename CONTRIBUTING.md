@@ -27,6 +27,9 @@ If you add or update a skill:
 - avoid private, internal, or environment-specific identifiers
 - preserve attribution and license notices when adapting third-party open-source work
 - keep the contribution consistent with the existing repository structure
+- keep scenario skills aligned with `skills/using-orbit/references/scenario-skill-shape.md`
+- keep packaged provider skills aligned with `skills/using-orbit/references/provider-skill-shape.md`
+- keep shared capability rules in shared references instead of copying them into every `SKILL.md`
 
 ## Pull request guidance
 

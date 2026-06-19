@@ -1,6 +1,6 @@
 ---
 name: security-fix-guide
-description: Use when triaging SAST/SCA findings from pasted reports or repo-linked Fortify or SonarQube results, including trigger-only validations that should skip shell or host-resource discovery and collect only missing triage inputs.
+description: Use when triaging SAST/SCA findings from pasted reports or repo-linked security-scan or quality provider results, including trigger-only validations that should skip shell or host-resource discovery and collect only missing triage inputs.
 metadata:
   author: Orbit contributors
   version: "1.0.14"
@@ -10,7 +10,7 @@ metadata:
 
 Analyze security scan results from pasted reports or direct provider queries, classify alerts, generate fix suggestions for confirmed vulnerabilities, and optionally create tracker tickets for tracking.
 
-Trigger-only routing guard: if the prompt already names SonarQube, Fortify, BlackDuck, or a pasted scan report, treat `security-fix-guide` as selected and infer the matching route when the source is explicit. Do not turn the turn into a host-platform audit, provider-skill audit, or host-entry troubleshooting. If the user forbids shell, do not run shell commands even for local inspection. Do not invoke `list_mcp_resources`, `list_mcp_resource_templates`, `list_apps`, `get_app_state`, `computer-use`, `browser`, or similar host discovery. Do not ask whether to test `bitbucket`, `sonarqube`, `fortify`, or the scenario skill separately. Ask only for the missing common and mode-specific triage inputs.
+Trigger-only routing guard: if the prompt already names a supported quality or security-scan source such as SonarQube, Fortify, BlackDuck, or a pasted scan report, treat `security-fix-guide` as selected and infer the matching route when the source is explicit. Do not turn the turn into a host-platform audit, provider-skill audit, or host-entry troubleshooting. If the user forbids shell, do not run shell commands even for local inspection. Do not invoke `list_mcp_resources`, `list_mcp_resource_templates`, `list_apps`, `get_app_state`, `computer-use`, `browser`, or similar host discovery. Do not ask whether to test provider skills or the scenario skill separately. Ask only for the missing common and route-specific triage inputs.
 
 For trigger-only validation, do not reread installed skill files or references through shell just to confirm those inputs. Use this input table directly.
 
@@ -33,11 +33,12 @@ One of:
 
 | Variable | Required | Description | Example |
 |----------|----------|-------------|---------|
-| `INPUT_MODE` | Yes | One of `report`, `fortify`, `sonarqube`. Map `report` to `report_mode`, `fortify` to `security_scan`, and `sonarqube` to `quality` | `fortify` |
-| `BB_PROJECT` | Yes | Bitbucket project key | `sample` |
-| `BB_REPO` | Yes | Repository slug | `sample-repo` |
+| `INPUT_MODE` | Yes | One of `report`, `security_scan`, or `quality`. Map `report` to `report_mode`, `security_scan` to the selected security-scan provider route, and `quality` to the selected quality provider route | `security_scan` |
+| `REPO_PROVIDER` | Yes | Selected repo provider | `Bitbucket` |
+| `REPO_NAMESPACE` | Yes | Repository namespace or project key | `sample` |
+| `REPO_NAME` | Yes | Repository name or slug | `sample-repo` |
 | `BRANCH_REF` | Yes | Branch or commit ref for source code | `refs/heads/develop` |
-| `JIRA_PROJECT` | Conditional | Jira project key when a `tracker` provider is installed and fix tickets will be created | `PROJ` |
+| `TRACKER_PROJECT` | Conditional | Tracker project key when a `tracker` provider is installed and fix tickets will be created | `PROJ` |
 | `SCAN_REPORT` | Conditional | Scan report content (paste or file path) when `INPUT_MODE=report` | `/tmp/fortify-report.txt` |
 | `FORTIFY_APPLICATION` | Conditional | Fortify SSC application name when `INPUT_MODE=fortify` | `sample-service` |
 | `FORTIFY_VERSION` | Conditional | Fortify SSC application version | `latest` |
@@ -47,15 +48,24 @@ One of:
 | `SONAR_STATUSES` | No | Optional status filters for `sonarqube issue search` | `OPEN,CONFIRMED` |
 | `SONAR_TYPES` | No | Optional type filters for `sonarqube issue search` | `VULNERABILITY,BUG` |
 
-Ask the user for all missing required inputs in a single plain-text message. Present only the common inputs plus the mode-specific fields for the selected `INPUT_MODE`. Request `JIRA_PROJECT` only when a `tracker` provider is installed and ticket creation will be used. If the user explicitly mentions Fortify or SonarQube and provides the mode-specific identifier, infer `INPUT_MODE` from the request; only ask the user to choose a mode when the source is ambiguous. Keep `INPUT_MODE=report` for `report_mode`, `INPUT_MODE=fortify` for `security_scan`, and `INPUT_MODE=sonarqube` for `quality`.
+Ask the user for all missing required inputs in a single plain-text message. Present only the common inputs plus the route-specific fields for the selected `INPUT_MODE`. Request `TRACKER_PROJECT` only when a `tracker` provider is installed and ticket creation will be used. If the user explicitly mentions a current Fortify or SonarQube source and provides the route-specific identifier, infer `INPUT_MODE` from the request; only ask the user to choose a mode when the source is ambiguous. Keep `INPUT_MODE=report` for `report_mode`, `INPUT_MODE=security_scan` for `security_scan`, and `INPUT_MODE=quality` for `quality`.
 
 Trigger-only validation mode: if the user explicitly says this is only a skill trigger test, follow `../using-orbit/references/safety-rules.md` and ask only for the missing common and mode-specific inputs for the selected route. Do not ask for host platform, skill name, trigger entry, report language, generic success criteria, offline evidence carriers, raw issue lists, latest analysis timestamps, or source excerpts unless the current phase explicitly requires them as inputs.
 
-If the prompt already provides a SonarQube project and the repository identity, infer `INPUT_MODE=sonarqube`. In that case, trigger-only validation normally needs only the remaining common fields such as `BRANCH_REF`, plus `BB_PROJECT` only when the project key is still ambiguous. Do not demand SonarQube snapshots, issue exports, or pasted findings during trigger-only validation.
+If the prompt already provides a SonarQube project and the repository identity, infer `INPUT_MODE=quality`. In that case, trigger-only validation normally needs only the remaining common fields such as `BRANCH_REF`, plus `REPO_PROVIDER`, `REPO_NAMESPACE`, and `REPO_NAME` only when the repository identity is still ambiguous. Do not demand SonarQube snapshots, issue exports, or pasted findings during trigger-only validation.
+
+## Missing-input collection rules
+
+Ask for all missing required inputs in one plain-text message.
+Prefer the smallest missing set that unblocks the selected route.
+Use normalized shared field names from `../using-orbit/references/common-input-contract.md` whenever the input belongs to the shared capability contract.
+Avoid provider-specific aliases when the shared field name already expresses the same fact.
 
 ## Before You Start
 
 Read `../using-orbit/references/safety-rules.md`, `../using-orbit/references/cli-patterns.md`, and `../using-orbit/references/output-conventions.md` for shared conventions that apply to all steps below.
+
+Keep repository-wide write-confirmation, input-normalization, and provider-resolution rules in the shared references instead of duplicating the full protocol here.
 
 ### Preflight Configuration Check
 
@@ -67,7 +77,9 @@ For direct-query runs, verify only the selected provider route. `report_mode` ru
 Use these provider-specific commands as examples after provider resolution:
 ```
 bitbucket config get
+gitlab config get
 jira config get
+github-issue config get
 fortify config get
 sonarqube config get
 ```
@@ -84,13 +96,13 @@ Choose one route for finding collection:
 
 If the current environment only installs a `quality` provider such as `sonarqube`, skip the `security_scan` route entirely.
 If the current environment only installs a `security_scan` provider such as `fortify`, skip the `quality` route entirely.
-Use `INPUT_MODE=report` for `report_mode`, `INPUT_MODE=fortify` for `security_scan`, and `INPUT_MODE=sonarqube` for `quality`.
+Use `INPUT_MODE=report` for `report_mode`, `INPUT_MODE=security_scan` for `security_scan`, and `INPUT_MODE=quality` for `quality`.
 
 **Report route (`report_mode`, `INPUT_MODE=report`):**
 - If `{{SCAN_REPORT}}` is a file path (not pasted content), read the file first to obtain the report content.
 - Parse the report into a normalized alert list.
 
-**Security-scan direct-query route (`security_scan`, `INPUT_MODE=fortify`):**
+**Security-scan direct-query route (`security_scan`, `INPUT_MODE=security_scan`):**
 - Prefer the structured read command:
 ```
 fortify query issues --application-name {{FORTIFY_APPLICATION}} --version {{FORTIFY_VERSION}} --output json
@@ -99,7 +111,7 @@ fortify query issues --application-name {{FORTIFY_APPLICATION}} --version {{FORT
 - If the structured query cannot express the required read, fall back to the read-only `fortify ssc -- ...` or `fortify fcli -- ...` commands documented in `../using-orbit/references/cli-patterns.md`.
 - Normalize the Fortify payload into the same alert list shape used for report mode.
 
-**Quality direct-query route (`quality`, `INPUT_MODE=sonarqube`):**
+**Quality direct-query route (`quality`, `INPUT_MODE=quality`):**
 - First read the latest scan summary:
 ```
 sonarqube analysis result --project {{SONAR_PROJECT}}
@@ -114,8 +126,20 @@ sonarqube issue search --projects {{SONAR_PROJECT}} --resolved false
 - Normalize the SonarQube payload into the same alert list shape used for report mode.
 
 For each finding that includes a source file path, read the corresponding source code:
+
+Bitbucket example:
 ```
-bitbucket repo content --project {{BB_PROJECT}} --repo {{BB_REPO}} --path "<file path>" --at {{BRANCH_REF}}
+bitbucket repo content --project {{REPO_NAMESPACE}} --repo {{REPO_NAME}} --path "<file path>" --at {{BRANCH_REF}}
+```
+
+GitHub example:
+```
+github repo content --namespace {{REPO_NAMESPACE}} --repo {{REPO_NAME}} --path "<file path>" --at {{BRANCH_REF}}
+```
+
+GitLab example:
+```
+gitlab repo content --namespace {{REPO_NAMESPACE}} --repo {{REPO_NAME}} --path "<file path>" --at {{BRANCH_REF}}
 ```
 
 If a finding has no source file path, note that limitation and continue classification with scanner metadata alone.
@@ -163,12 +187,22 @@ If a `tracker` provider is installed but the user does not want ticket creation 
 
 First check for existing tickets:
 ```
-jira issue search --jql "project = {{JIRA_PROJECT}} AND labels = security AND summary ~ '<vulnerability type>' AND summary ~ '<filename>'" --max-results 5
+jira issue search --jql "project = {{TRACKER_PROJECT}} AND labels = security AND summary ~ '<vulnerability type>' AND summary ~ '<filename>'" --max-results 5
+```
+
+GitHub Issue provider example:
+```
+github-issue issue search --namespace <OWNER_OR_ORG> --repo <REPO> --query "security <vulnerability type> <filename>"
 ```
 
 If a match is found, show the existing ticket instead of creating a duplicate. If no match is found, display the ticket to create, then after confirmation:
 ```
-jira issue create --project {{JIRA_PROJECT}} --type Bug --summary "[Security] <vulnerability type> — <filename>:<line>" --description "<problem description + fix code + impact scope>" --fields-json '{"priority":{"name":"<Blocker|Critical|High>"},"labels":["security"]}'
+jira issue create --project {{TRACKER_PROJECT}} --type Bug --summary "[Security] <vulnerability type> — <filename>:<line>" --description "<problem description + fix code + impact scope>" --fields-json '{"priority":{"name":"<Blocker|Critical|High>"},"labels":["security"]}'
+```
+
+GitHub Issue provider example:
+```
+github-issue issue create --namespace <OWNER_OR_ORG> --repo <REPO> --title "[Security] <vulnerability type> — <filename>:<line>" --description "<problem description + fix code + impact scope>" --labels "security"
 ```
 
 ### Step 6: Generate Summary Report
@@ -176,7 +210,7 @@ jira issue create --project {{JIRA_PROJECT}} --type Bug --summary "[Security] <v
 Output format:
 
 **Security Scan Analysis Report**
-- Source: `report` / `fortify` / `sonarqube`
+- Source: `report` / selected `security_scan` provider / selected `quality` provider
 - Overview: X alerts → Y confirmed high risk / Z suspected false positives / W low priority
 - 🔴 High risk list (with fix code)
 - 🟡 False positive list (with structured evidence, pending human confirmation)
@@ -189,4 +223,4 @@ Output format:
 - Security alert classification report (confirmed / false positive / low priority)
 - Fix code suggestions for each high-risk alert
 - Dependency vulnerability upgrade plans + compatibility analysis
-- Optional tracker fix tickets (Jira when that provider is installed); otherwise note that ticket creation was skipped
+- Optional tracker fix tickets (when a tracker provider is installed); otherwise note that ticket creation was skipped

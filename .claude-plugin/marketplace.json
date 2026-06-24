@@ -1,0 +1,14 @@
+{
+  "name": "orbit",
+  "description": "Marketplace for the Orbit reusable AI-agent skill repository.",
+  "owner": {
+    "name": "yuelenghan"
+  },
+  "plugins": [
+    {
+      "name": "orbit",
+      "source": "./",
+      "description": "Reusable skills for AI agents: repository understanding, review, delivery, release/ops, security, and tool integrations."
+    }
+  ]
+}

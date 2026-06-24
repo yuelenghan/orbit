@@ -1,0 +1,7 @@
+{
+  "name": "orbit",
+  "description": "Reusable skills for AI agents: repository understanding, review, delivery, release/ops, security, and tool integrations.",
+  "author": {
+    "name": "yuelenghan"
+  }
+}

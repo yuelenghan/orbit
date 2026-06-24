@@ -41,6 +41,59 @@ Orbit currently focuses on / Orbit 当前聚焦于：
 
 ## Installation / 安装
 
+### Install via plugin marketplace / 通过 plugin marketplace 安装
+
+Orbit ships native plugin metadata for several agent hosts. Prefer this when your host supports it.
+
+Orbit 为多个智能体宿主提供了原生 plugin 元数据,宿主支持时优先用这种方式。
+
+**Claude Code**
+
+```text
+/plugin marketplace add https://github.com/yuelenghan/orbit.git
+/plugin install orbit@orbit
+/reload-plugins
+```
+
+Skills are then invoked through the plugin namespace, e.g. `/orbit:using-orbit`.
+
+**Codex**
+
+```bash
+codex plugin marketplace add https://github.com/yuelenghan/orbit.git --sparse .agents/plugins
+```
+
+Restart Codex, open Plugins, and install `orbit` from the `Orbit` marketplace. Update later with:
+
+```bash
+codex plugin marketplace upgrade orbit
+```
+
+**Copilot CLI**
+
+```bash
+copilot plugin marketplace add https://github.com/yuelenghan/orbit.git
+copilot plugin install orbit@orbit
+```
+
+Or install directly without registering a marketplace first:
+
+```bash
+copilot plugin install https://github.com/yuelenghan/orbit.git
+```
+
+Update later with `copilot plugin update orbit@orbit`, and list installed plugins with `copilot plugin list`.
+
+**OpenClaw**
+
+OpenClaw loads skills as `SKILL.md` folders under its workspace, so copy the skill directories in:
+
+```bash
+mkdir -p ~/.openclaw/workspace/skills && cp -R skills/* ~/.openclaw/workspace/skills/
+```
+
+Orbit's `SKILL.md` skills are already OpenClaw-compatible. Skills that need env vars or binaries can later declare them via the `metadata.openclaw` frontmatter block per the OpenClaw skill-format reference.
+
 ### Install all skills / 安装全部 skill
 
 If you want the simplest setup, copy the entire `skills/` directory into your host skill installation location.

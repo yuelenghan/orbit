@@ -4,7 +4,7 @@
 
 1. Resolve `BIN` to the actual launcher path for this session.
 2. The launcher first reuses a compatible system Node runtime when available (currently Node `>= 20`), and only downloads the required runtime into the local cache when the machine does not already have one.
-3. Supported bootstrap targets: `darwin-arm64`, `linux-arm64`, `linux-x64`, `win32-x64`.
+3. Supported bootstrap targets: `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64`, `win32-x64`.
 4. Run `BIN version`.
 5. Run `BIN doctor`.
 

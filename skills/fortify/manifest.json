@@ -3,22 +3,22 @@
   "commitSha": "a4732411f4d886133fa840ec95cdae93a19c80d8",
   "files": {
     "app/dist/cli.js": {
-      "sha256": "e2ae14c6d6bba3167a0886ff6ac283ce5ebff67d2d4feba1bca3f0308c536a3c"
+      "sha256": "b508e98d36161ca59735de13139454d73fde5dfef793898c5f1576ae9b81a53f"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "97267533c2451bad9e8e2ef9018a8de2089f6a7dfbd189737b8f6c81b009cf83"
+      "sha256": "3bd6c1d01bf545e847fa303cb60bfe8c2124089f25c6f6692c227510e12bcb3d"
     },
     "assets/version.json": {
       "sha256": "73c2f0ef68691d666903a0ef4fca52795883a8feac6af29ad806f2d5d0a60136"
     },
     "bin/fortify": {
-      "sha256": "09be96e813dff66bda550aaae297d3609d276621f3147e46e8cee7b8a74c5c55"
+      "sha256": "6e66b52a902a59fc0ab758e0ac439ce9c577658ed573ea2368b36fdbfd85bbe0"
     },
     "bin/fortify.cmd": {
-      "sha256": "4bcfb255696e27f1598ed310a353520e5e099bca9eea6405d52fdc441cfabfa8"
+      "sha256": "227d4080d3c394e3f0f3dc88a3edb68ab160a87199925ecf10245a738900260b"
     },
     "examples/common-workflows.md": {
-      "sha256": "0b6a42ee4fe715bb10387a34938f73c6b6b019a1761998759847ba077fd88f6c"
+      "sha256": "94744f9a7c0c9cdb1c00572ba95e876a28b6c3ae8ba614176a42e032addbfdaa"
     },
     "LICENSES/NOTICE.txt": {
       "sha256": "317de0538c266f81f5470caaa733fa47a2a3c0590242755b10504aa857fae047"
@@ -27,19 +27,19 @@
       "sha256": "6dac02c331800a0a60d4dae2b6f7fbb197ee2d07fd559ad964f8df6dde47d4c1"
     },
     "README.txt": {
-      "sha256": "78f522666710eedc8a61de5bd24af5509f85d4d26644a7a214e3d3a7482b2655"
+      "sha256": "043906b704e38364297b77ade31e14834c9512d28a1c02d02d836e6a7cff6648"
     },
     "references/api-coverage-baseline.json": {
       "sha256": "8601455cdf8c5a5bfd62f05ea80024586fd506f616dfda592549c8569df05ac3"
     },
     "references/commands.md": {
-      "sha256": "d131055507ea0ae179a4857a32826abd40309af1a7069f0383f02927c16e9374"
+      "sha256": "d4021cffd39a6c5af6780a283b64a64541f1dd09e63ce3d2070071354925f9db"
     },
     "references/usage.md": {
-      "sha256": "9b28ae9bf6c777c47bf926f5b39e7906d517ec4f6d19c541c4606f421972756c"
+      "sha256": "205627102aa2a7d2e4457f684b0e854858168805454a3b1fac98337c2c2a832c"
     },
     "SKILL.md": {
-      "sha256": "141b13e485711dea3939e1d8440bea4dffc2450c81c4fbe8cca5e5e84a522380"
+      "sha256": "5f394334ca0f249102ba1139755d1cc6c6529c8f8559604d891cf460c44b54a0"
     }
   },
   "author": "Orbit contributors"

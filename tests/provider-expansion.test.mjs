@@ -79,6 +79,81 @@ test('README lists the new packaged integrations', async () => {
   assert.match(content, /`obsidian`/);
 });
 
+test('README documents Windows manual install commands', async () => {
+  const content = await readFile(join(REPO_ROOT, 'README.md'), 'utf8');
+
+  assert.match(content, /# PowerShell/);
+  assert.match(content, /New-Item -ItemType Directory -Force/);
+  assert.match(content, /Copy-Item -Recurse -Force/);
+  assert.match(content, /\$env:USERPROFILE\\\.openclaw\\workspace\\skills/);
+  assert.match(content, /\$env:USERPROFILE\\\.claude\\skills/);
+  assert.match(content, /\$env:USERPROFILE\\\.codex\\skills/);
+});
+
+test('packaged runtime metadata covers macOS and Windows targets', async () => {
+  const providers = [
+    { name: 'bitbucket', prefix: 'BITBUCKET', metadata: 'app/dist/runtime/metadata.js' },
+    { name: 'confluence', prefix: 'CONFLUENCE', metadata: 'app/dist/runtime/metadata.js' },
+    { name: 'fortify', prefix: 'FORTIFY' },
+    { name: 'github', prefix: 'GITHUB', metadata: 'app/dist/runtime/metadata.js' },
+    { name: 'jenkins', prefix: 'JENKINS', metadata: 'app/dist/runtime/metadata.js' },
+    { name: 'jira', prefix: 'JIRA', metadata: 'app/dist/runtime/metadata.js' },
+    { name: 'sonarqube', prefix: 'SONARQUBE', metadata: 'app/dist/src/runtime/metadata.js' },
+  ];
+
+  for (const provider of providers) {
+    const envContent = await readFile(join(REPO_ROOT, `skills/${provider.name}/assets/runtime-bootstrap.env`), 'utf8');
+    assert.match(
+      envContent,
+      new RegExp(`${provider.prefix}_RUNTIME_SUPPORTED_TARGETS=.*darwin-arm64.*darwin-x64.*win32-x64`),
+      `${provider.name} runtime targets should include both macOS architectures and Windows x64`,
+    );
+    assert.match(envContent, new RegExp(`${provider.prefix}_RUNTIME_SHA256_DARWIN_X64=`));
+    assert.match(envContent, new RegExp(`${provider.prefix}_RUNTIME_SHA256_WIN32_X64=`));
+
+    if (provider.metadata) {
+      const metadataContent = await readFile(join(REPO_ROOT, `skills/${provider.name}/${provider.metadata}`), 'utf8');
+      assert.match(metadataContent, /id: 'darwin-x64'/);
+      assert.match(metadataContent, /platform: 'darwin'/);
+      assert.match(metadataContent, /arch: 'x64'/);
+      assert.match(metadataContent, /sha256: 'deb5b211c25f3f803cd49c1c3fc3964e6c3725546d7d9608d994270388dcbf02'/);
+    }
+  }
+});
+
+test('download-on-demand POSIX launchers accept Intel macOS', async () => {
+  const launchers = ['bitbucket', 'confluence', 'github', 'jenkins', 'jira', 'sonarqube'];
+
+  for (const name of launchers) {
+    const launcherContent = await readFile(join(REPO_ROOT, `skills/${name}/bin/${name}`), 'utf8');
+    assert.match(launcherContent, /x86_64\|amd64\)/, `${name} launcher should match Intel macOS`);
+    assert.match(launcherContent, new RegExp(`${name.toUpperCase().replace(/-/g, '_')}_RUNTIME_SHA256_DARWIN_X64`));
+  }
+});
+
+test('Fortify launcher supports Windows and both macOS architectures', async () => {
+  const envContent = await readFile(join(REPO_ROOT, 'skills/fortify/assets/runtime-bootstrap.env'), 'utf8');
+  const posixLauncher = await readFile(join(REPO_ROOT, 'skills/fortify/bin/fortify'), 'utf8');
+  const windowsLauncher = await readFile(join(REPO_ROOT, 'skills/fortify/bin/fortify.cmd'), 'utf8');
+  const cliContent = await readFile(join(REPO_ROOT, 'skills/fortify/app/dist/cli.js'), 'utf8');
+
+  assert.match(envContent, /FORTIFY_RUNTIME_SUPPORTED_TARGETS=darwin-arm64,darwin-x64,win32-x64/);
+  assert.match(envContent, /FORTIFY_RUNTIME_SHA256_DARWIN_X64=deb5b211c25f3f803cd49c1c3fc3964e6c3725546d7d9608d994270388dcbf02/);
+  assert.match(envContent, /FORTIFY_RUNTIME_SHA256_WIN32_X64=55b639295920b219bb2acbcfa00f90393a2789095b7323f79475c9f34795f217/);
+  assert.match(envContent, /FORTIFY_JAVA_RUNTIME_URL_DARWIN_X64=/);
+  assert.match(envContent, /FORTIFY_JAVA_RUNTIME_SHA256_DARWIN_X64=b341fb8ed5b70d49066b98176bc98e30f55082192403deb60e0cd5948b6e7923/);
+  assert.match(envContent, /FORTIFY_JAVA_RUNTIME_URL_WIN32_X64=/);
+  assert.match(envContent, /FORTIFY_JAVA_RUNTIME_SHA256_WIN32_X64=be26677aaa20b39a62edcaab4c8857a8b76673b0f45abc0b6143b142b62717e4/);
+
+  assert.doesNotMatch(windowsLauncher, /currently supports only/);
+  assert.match(windowsLauncher, /FORTIFY_SKILL_JAVA_RUNTIME/);
+  assert.match(windowsLauncher, /Expand-Archive/);
+  assert.match(posixLauncher, /Darwin:x86_64\|Darwin:amd64/);
+  assert.match(posixLauncher, /FORTIFY_JAVA_RUNTIME_URL_DARWIN_X64/);
+  assert.match(cliContent, /target: 'darwin-x64'/);
+  assert.doesNotMatch(cliContent, /Use the packaged skill on darwin-arm64/);
+});
+
 test('gitlab CLI prints help with repo groups', async () => {
   const { runCli } = await loadModule('skills/gitlab/app/dist/cli.js');
   const result = await captureStreams(() => runCli([]));

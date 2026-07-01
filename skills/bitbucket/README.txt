@@ -10,7 +10,7 @@ Usage:
 - Windows: `${BITBUCKET_SKILL_DIR}\bin\bitbucket.cmd <command>`
 - The launcher first reuses a compatible system Node runtime when available (currently Node `>= 20`).
 - If no compatible system runtime is available, the launcher downloads and caches the required Node runtime on first use.
-- Supported bootstrap targets: `darwin-arm64`, `linux-arm64`, `linux-x64`, `win32-x64`.
+- Supported bootstrap targets: `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64`, `win32-x64`.
 
 Verification:
 - Run `./bin/bitbucket version` and `./bin/bitbucket doctor` after installation or when diagnosing runtime issues.

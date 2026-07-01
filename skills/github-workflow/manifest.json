@@ -10,13 +10,13 @@
       "sha256": "939a972be6a4274dab3c2c8ad21e0496c70b5a69a7c2d3b45c7170471b6657d6"
     },
     "app/dist/cli.js": {
-      "sha256": "de8e3f92f4b5331df5b0fa346aefca60b09e974243ed1307aec9e0053d5e0558"
+      "sha256": "428e626d341c813790f28808c4f1b5bf6fe1e172722f783caf78e3c7fefba54a"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "23640ed7512dfa90ce6203340cb8a7027e263ba6abc86d464672a8d8469fa0f6"
+      "sha256": "feaaccb33ff6d379c07598c446a3445d0a3ac667ab4be4e7bb7a594a67f83b9e"
     },
     "assets/version.json": {
-      "sha256": "37fd99e862ec2020e3e3e7bee4711eb1fb022427257508e9dc9f678c614ee43d"
+      "sha256": "05a547c2e2f24f2c858a708e18b225d8216c8038efa8e406ed07a29757268007"
     },
     "bin/github-workflow": {
       "sha256": "b1fc871038cbc1ef046c8e16135fd0974d073d9a5b7ef02762ebb8c95b268cf1"

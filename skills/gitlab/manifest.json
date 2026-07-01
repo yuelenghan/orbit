@@ -10,13 +10,13 @@
       "sha256": "84315e39f18c9a7ee26afcefb0b0e463de8b1da0bd0053c8218f0f70e875df89"
     },
     "app/dist/cli.js": {
-      "sha256": "1b50ecb1006d2d89cedc6d9bad7cf0ad362e86ef0d4ff2439b03bf137fa391f2"
+      "sha256": "0be26e593095bdac204f99973fe3b36592ee032883c7a27e476feb2ab614296a"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "74370088ad41694d7994ad0a946fdca5ae815fcd0488a67ab0045be9eac54b0b"
+      "sha256": "fc5538853f6b37b2993ffb3813b7cf178aaacc8158607b9afccd5f921e71c500"
     },
     "assets/version.json": {
-      "sha256": "b02f2b9ce74070cee68cd93fe743df567f5fa1b26914381cd61e94e5edc3294e"
+      "sha256": "e91131987db8d3156aa9949feee03cd94a91bcdb4249b7024f448807f25d7157"
     },
     "bin/gitlab": {
       "sha256": "b1fc871038cbc1ef046c8e16135fd0974d073d9a5b7ef02762ebb8c95b268cf1"

@@ -11,6 +11,14 @@ export const SUPPORTED_RUNTIME_TARGETS = [
         sha256: '4e845cb71b4e897289312743b2e31c405a8a48720655404d82a4dce23fc43527',
     },
     {
+        id: 'darwin-x64',
+        platform: 'darwin',
+        arch: 'x64',
+        executableName: 'node',
+        archiveExtension: 'tar.xz',
+        sha256: 'deb5b211c25f3f803cd49c1c3fc3964e6c3725546d7d9608d994270388dcbf02',
+    },
+    {
         id: 'linux-arm64',
         platform: 'linux',
         arch: 'arm64',

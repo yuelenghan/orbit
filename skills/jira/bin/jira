@@ -12,11 +12,18 @@ ARCHIVE_EXT=""
 
 case "$OS" in
   Darwin)
-    if [ "$ARCH" = "arm64" ]; then
-      TARGET="darwin-arm64"
-      TARGET_SEGMENT="darwin-arm64"
-      ARCHIVE_EXT="tar.xz"
-    fi
+    case "$ARCH" in
+      arm64|aarch64)
+        TARGET="darwin-arm64"
+        TARGET_SEGMENT="darwin-arm64"
+        ARCHIVE_EXT="tar.xz"
+        ;;
+      x86_64|amd64)
+        TARGET="darwin-x64"
+        TARGET_SEGMENT="darwin-x64"
+        ARCHIVE_EXT="tar.xz"
+        ;;
+    esac
     ;;
   Linux)
     case "$ARCH" in
@@ -108,6 +115,9 @@ if [ -z "$RUNTIME" ]; then
     case "$TARGET" in
       darwin-arm64)
         EXPECTED_SHA="$JIRA_RUNTIME_SHA256_DARWIN_ARM64"
+        ;;
+      darwin-x64)
+        EXPECTED_SHA="$JIRA_RUNTIME_SHA256_DARWIN_X64"
         ;;
       linux-arm64)
         EXPECTED_SHA="$JIRA_RUNTIME_SHA256_LINUX_ARM64"

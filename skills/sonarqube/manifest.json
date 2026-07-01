@@ -9,7 +9,7 @@
       "sha256": "3a2d9aebb12bd328578861fc7e6f9beadfb652f4107eb8045239891da9aa5194"
     },
     "SKILL.md": {
-      "sha256": "fb4a60b85599d8e692b3b87b1127caa9f426f10bf770f25d398f33259b6a72ea"
+      "sha256": "1672223d2bb4d4706de3c01494ed580378596351320fbfd97b0c0233ba81a01d"
     },
     "app/dist/src/cli.js": {
       "sha256": "97e5a9dfa77d83586d88cdced6f44547d5b4859db54c502759638bacab479560"
@@ -111,7 +111,7 @@
       "sha256": "a469104f91671549c7c7d16118675a0af791310ac25cf4f7c550fdc146c2ef00"
     },
     "app/dist/src/runtime/metadata.js": {
-      "sha256": "50909c2b57008ff3cfc671fac769d2348e05faa9dfb926a5083925470afdfefe"
+      "sha256": "619575f8a10bd9d33b5469a3382264350dbc1695bec77422d1a3f260965a4192"
     },
     "app/dist/src/services/alm-integration-service.js": {
       "sha256": "4b8450c5bdb8873495146f7dd741a31029c9536033220bba7920e5d11f95ec0e"
@@ -183,13 +183,13 @@
       "sha256": "32da217510954683afbaeca2fa646c5279dba06759296c7126f28a8514215f2c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "0046687977012193058785e48307954c50bb6af118f52543c8514d5f557fbab2"
+      "sha256": "f5911463acea3e696cd957031685b8c1e331bc58848b7b3f87ce40d669744117"
     },
     "assets/version.json": {
       "sha256": "82c94c04e791b656839f28b68da397962a47484da5d3cb84d1a7ebe06a431c7f"
     },
     "bin/sonarqube": {
-      "sha256": "4384b351004f4b2ad539df93b1a1dab6e802f3d22430ce534650eebce0d00323"
+      "sha256": "8a878780c04e05ced3dc795e5f0b0324940d44eaba9466859328ce10999c89c8"
     },
     "bin/sonarqube.cmd": {
       "sha256": "3d9ac3de19aaa2049ab3033b301a961f267d7b4cd472e735c7ba1312d7adbb2d"
@@ -207,7 +207,7 @@
       "sha256": "42d5b1087037427f2d42230af0658d3f5516f629832e583087874ff82c9abb7d"
     },
     "references/usage.md": {
-      "sha256": "7e3fc01205ff48021ffc35e7973fbfec202db8510139c1ff001c638b5bf283f5"
+      "sha256": "31509dd7af0e4b7acc48bd549a1df0a10ae286134e7e9b42f03da86f6a345358"
     }
   }
 }

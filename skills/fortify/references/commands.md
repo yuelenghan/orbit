@@ -1,5 +1,12 @@
 # Fortify Commands
 
+Use the platform launcher for every command:
+
+- macOS/Linux: `bash "<skill-root>/bin/fortify" ...`
+- Windows: `<skill-root>\bin\fortify.cmd ...`
+
+The examples below show the macOS/Linux command form. On Windows, replace `bash "<skill-root>/bin/fortify"` with `<skill-root>\bin\fortify.cmd` and keep the remaining arguments unchanged.
+
 ## Read stored config metadata
 
 ```bash

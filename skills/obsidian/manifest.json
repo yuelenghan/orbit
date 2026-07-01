@@ -10,13 +10,13 @@
       "sha256": "cebf2b32c36f780d5a2ad7138bbac5c2a6f787661d9e573d0d4bfdd01c1d7620"
     },
     "app/dist/cli.js": {
-      "sha256": "4bd6d5e8dae97ba59c91fb453bf034a33e373aa76f21efe63a73d12af6e6d784"
+      "sha256": "ba5b7c587d72d75fcf765e9eca8a09b02c0b3d5f6afdab656039145a77a7a88c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "2efb82ab9222ab57b805a30ad8617c6573b3ed9301ff004bd7181fde40485555"
+      "sha256": "915464f44a4376bd86e3bfcb0d4158e64052e636c66c1d40b695144d9b32ac7f"
     },
     "assets/version.json": {
-      "sha256": "364a9a636db52e8ad3d0b9d3358ef72a10dfa30ed15f1c24ad914a066b2904f6"
+      "sha256": "e48e01a26fb6725ef5fd0602fd827be9cb214d4a2ea6c79813fa7578fbd4edb1"
     },
     "bin/obsidian": {
       "sha256": "b1fc871038cbc1ef046c8e16135fd0974d073d9a5b7ef02762ebb8c95b268cf1"

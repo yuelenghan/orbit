@@ -16,7 +16,7 @@ Use `${SONARQUBE_SKILL_DIR}/bin/sonarqube` to execute local commands.
 `${SONARQUBE_SKILL_DIR}` is a documentation placeholder, not a guaranteed shell environment variable.
 Do not execute `${SONARQUBE_SKILL_DIR}/bin/sonarqube` literally when the host has not resolved that placeholder. Resolve `BIN` to a real launcher path once before the first CLI call.
 The packaged launcher prefers a compatible system Node runtime first. If the current machine does not have one, it will reuse a bundled runtime from older packages when present, otherwise it will download the configured Node runtime into the local cache on first run.
-The default bootstrap mirror is `https://nodejs.org/dist`, and the packaged bootstrap metadata covers `darwin-arm64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
+The default bootstrap mirror is `https://nodejs.org/dist`, and the packaged bootstrap metadata covers `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64`, and `win32-x64`.
 
 ## Scope and boundaries
 

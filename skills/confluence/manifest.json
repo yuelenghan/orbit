@@ -70,7 +70,7 @@
       "sha256": "6268a1c9a9eb848c8c5f06b8bdbc75ca6950672aa0722f6f524a78a9bc37590c"
     },
     "app/dist/commands/runtime.d.ts": {
-      "sha256": "d05d8f2983dfc6f551885b48de9fb137bc4ec12e56a2c95a5fcff11be69381fd"
+      "sha256": "4af85dbdd1b6cb009ffa073b25dba6ad051c486594b28bbd17142b77ddb2bf2a"
     },
     "app/dist/commands/runtime.js": {
       "sha256": "467c689e097f929a3dc259b788ec182eb57268b235cce49991243e3463c59c62"
@@ -160,10 +160,10 @@
       "sha256": "b84fc29cdf1bac603cf44443c49bba642ef065d5d3654382a508ade8dec27a23"
     },
     "app/dist/runtime/metadata.d.ts": {
-      "sha256": "c9cb94f2a6f7da9102d0f689390129ff24f9727c8ae16d82bcc1c46e7ed48c0a"
+      "sha256": "38a74de6e9232d445b7760e00ae17b7a5fa9235981d301ae63c382a2157034c2"
     },
     "app/dist/runtime/metadata.js": {
-      "sha256": "2e4415db7dbbc15f12f7a9c8254e86e1b6ca72cb9f7b9b886da046ff5d9d0cf4"
+      "sha256": "474ab88bf696863eefea2d47c386f95481ef194e9f0b3d2a6778d5fc1dcd934f"
     },
     "app/dist/services/admin-service.d.ts": {
       "sha256": "c0da3229deb500c8b59ec66dcea69440cf64634da68bc921a21fc611ca0660d7"
@@ -319,13 +319,13 @@
       "sha256": "45f8689392de309c64f40017932164a57ed48b343d9ae3cc7d48cbcba6776b9c"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "e4af11d4796b17a62347bcbd263c8cdf7dfbca15c67c75408afd65bb6238bfd7"
+      "sha256": "5b722345a4c221c6029a8212335839bde5bbe252b0ea5d26913dc107ad0e7a7b"
     },
     "assets/version.json": {
-      "sha256": "774f7c0752e41d5381389ef055792134f3ecc455ec319051f23038bf0aaf9775"
+      "sha256": "dbb3a017a174ad0716bf6ad73c24cdcd6542f545ccd15bac12e2fb5f8862c3ba"
     },
     "bin/confluence": {
-      "sha256": "a95e3235512131ff05f5e99f7b37d3e83670dbff37a6429f383c7d06922b5754"
+      "sha256": "35d691c2fa960bd3b425019681b6677c0fd953a1d15a18f35d9a24fdc4c8c6df"
     },
     "bin/confluence.cmd": {
       "sha256": "ec757b41665ad70e0bdc17bba6174986b5b3ab96fb52c2d01a2828718b92b8ab"

@@ -17,14 +17,14 @@ Use this skill to query Fortify SSC issues, list matching projects by severity, 
 Run the packaged launcher from the extracted skill root:
 
 - macOS/Linux: `bash "<skill-root>/bin/fortify"`
-- Windows: `<skill-root>\bin\fortify.cmd` (only after the package bundles a Windows runtime)
+- Windows: `<skill-root>\bin\fortify.cmd`
 
 Do not call `app/dist/cli.js` directly from the skill layer. Use the packaged launcher so the launcher-managed Node runtime and launcher-managed Java runtime stay in the execution path.
 For query and passthrough commands, use the packaged launcher so it can also resolve the official cached `fcli.jar`.
 Do not tell the user to install or invoke Node, Java, Python, or `fcli` separately for the packaged launcher flow.
-On `darwin-arm64`, the launcher first reuses a compatible system Node and otherwise bootstraps the packaged Node version into a local cache.
-On `darwin-arm64`, the launcher also reuses a compatible system Java first, falls back to a bundled JRE only for old packages, and otherwise bootstraps the configured Java runtime into a local cache.
-On `darwin-arm64`, query and passthrough commands bootstrap the official `fcli.jar` into the local cache when the jar is not already available.
+On `darwin-arm64`, `darwin-x64`, and `win32-x64`, the launcher first reuses a compatible system Node and otherwise bootstraps the packaged Node version into a local cache.
+On `darwin-arm64`, `darwin-x64`, and `win32-x64`, the launcher also reuses a compatible system Java first, falls back to a bundled JRE only for old packages, and otherwise bootstraps the configured Java runtime into a local cache.
+On `darwin-arm64`, `darwin-x64`, and `win32-x64`, query and passthrough commands bootstrap the official `fcli.jar` into the local cache when the jar is not already available.
 
 ## Scope and boundaries
 
@@ -38,6 +38,8 @@ For SSC inventory reads like "获取 Fortify 上的所有项目", "列出 Fortif
 
 - `bash "<skill-root>/bin/fortify" fcli -- ssc app list -o json`
 - `bash "<skill-root>/bin/fortify" fcli -- ssc appversion list -q 'application.name=="sample-service"' --include active,inactive -o json`
+
+On Windows, use `<skill-root>\bin\fortify.cmd` with the same arguments.
 
 Use `references/usage.md` for config recovery, stable error handling, passthrough guard rails, and severity fallback behavior.
 

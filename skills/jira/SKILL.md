@@ -26,7 +26,7 @@ Do not call `node dist/cli.js` directly.
 Do not start with `version`, `doctor`, or `--help` when the user already asked for a concrete Jira read or write task, unless the launcher itself is failing.
 When exact command syntax is unclear, use the packaged launcher with `<group> --help` or `<group> <action> --help` before guessing flags.
 The launcher first reuses a compatible system Node runtime when available (currently Node `>= 20`), and only downloads the required runtime into the local cache when the machine does not already have one.
-Supported bootstrap targets: `darwin-arm64`, `linux-arm64`, `linux-x64`, `win32-x64`.
+Supported bootstrap targets: `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64`, `win32-x64`.
 
 Rules:
 - Use only local jira CLI commands.

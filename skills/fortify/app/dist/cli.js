@@ -97,7 +97,7 @@ function unsupportedPlatformError(system, machine) {
   return new FortifyCliError(
     'UNSUPPORTED_PLATFORM',
     `Published fortify.zip does not support ${system}/${machine}.`,
-    'Use the packaged skill on darwin-arm64, or publish a build that supports the current platform runtime target.',
+    'Use the packaged skill on macOS arm64, macOS x64, or Windows x64, or publish a build that supports the current platform runtime target.',
   )
 }
 
@@ -179,6 +179,15 @@ function detectHostRuntime() {
       system: 'darwin',
       machine: process.arch,
       target: 'darwin-arm64',
+      nodeBinName: 'node',
+      javaBinName: 'java',
+    }
+  }
+  if (process.platform === 'darwin' && ['x64'].includes(process.arch)) {
+    return {
+      system: 'darwin',
+      machine: process.arch,
+      target: 'darwin-x64',
       nodeBinName: 'node',
       javaBinName: 'java',
     }

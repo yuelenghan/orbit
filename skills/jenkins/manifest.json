@@ -7,7 +7,7 @@
       "sha256": "84559238db2881807c398f73381600d1d0b5435250b8f5fe08c3f9d761235935"
     },
     "README.txt": {
-      "sha256": "ff3282f3a7b998582732e37f289c0fb9f336e6d86c7263080e270d7d296bd72d"
+      "sha256": "d884274fc398734466f03f71004b8b2cfdb0be26ca41db1b29ee21893855b8f1"
     },
     "SKILL.md": {
       "sha256": "07a8d83a07a2ebbbaf20ce64ad57d9101184e7027229a6bd51b5259bfacda24f"
@@ -61,7 +61,7 @@
       "sha256": "75c8e2f812cd1cbdf82ce065b0f2b2aafba55ea1d187dfed579a54a6dc2ff017"
     },
     "app/dist/runtime/metadata.js": {
-      "sha256": "13643a222615b26275b7cf2d3262bf15f81971c5cad94c36eda6e45e99371be2"
+      "sha256": "7d3c37a702352a242d55e743ec60f2af6bf3c7a4abbff5b489060c655e805024"
     },
     "app/dist/services/build-service.js": {
       "sha256": "1003a47c5bf437f22a693be4b7cc4f2e38ca321f64a017973a966929e23d9061"
@@ -76,13 +76,13 @@
       "sha256": "634e5c5f430ff24f8c30a15d92efc6231397eb476142b12d17ec296656dbf7a8"
     },
     "assets/runtime-bootstrap.env": {
-      "sha256": "10cbd5178ca1716ce10f5bf31c61efc9adb08a74395ecdfc3df6a02b84ceeef3"
+      "sha256": "0567d3986a1be2ec7688145eb3c56ff058f30b5bee8183094712abcdfb3505b5"
     },
     "assets/version.json": {
-      "sha256": "1f40470b90c0a386dc728bb4395c6d5185f200a3c146db2aee2d3c6ec84946f0"
+      "sha256": "db13f1f0594cb20cebdf01680d0fb06b7f89c86a20a3a3c2eaeb6708c65ec7be"
     },
     "bin/jenkins": {
-      "sha256": "93d0f40dd910e7f7403b0e2ef9cf28dab11af46d009dba5002a663071cd6d500"
+      "sha256": "4c9acddf6b597759cb2a796c90aefff3293e6ba8b7f2544c40df0d2b87ba8ea5"
     },
     "bin/jenkins.cmd": {
       "sha256": "e434ffaf8df435708a3d8a32d6bd6845cb20453e95d06bdbcf4ab5aa82c7f048"
@@ -100,7 +100,7 @@
       "sha256": "166a364c74cb00041a9ecb5fab7745755825d95d4fec6c299860cb97f4ededc9"
     },
     "references/usage.md": {
-      "sha256": "19dbfe3acc7cf773473141d8f8bed54e154f966872b3af41066055f700f58129"
+      "sha256": "1128b68ee8cc23dd983f5714dc58632a32687a7b4c66edec3db766825dfca327"
     }
   }
 }

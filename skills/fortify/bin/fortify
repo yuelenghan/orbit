@@ -32,8 +32,15 @@ case "$SYSTEM_NAME:$MACHINE_NAME" in
     JAVA_BIN="$ROOT_DIR/runtimes/darwin-arm64/jre/bin/java"
     BUNDLED_RUNTIME="$ROOT_DIR/runtimes/darwin-arm64/node"
     ;;
+  Darwin:x86_64|Darwin:amd64|Darwin:x64)
+    TARGET="darwin-x64"
+    TARGET_SEGMENT="darwin-x64"
+    ARCHIVE_EXT="tar.xz"
+    JAVA_BIN="$ROOT_DIR/runtimes/darwin-x64/jre/bin/java"
+    BUNDLED_RUNTIME="$ROOT_DIR/runtimes/darwin-x64/node"
+    ;;
   *)
-    echo "unsupported platform: $SYSTEM_NAME/$MACHINE_NAME. Published fortify.zip currently supports only the darwin-arm64 runtime target." >&2
+    echo "unsupported platform: $SYSTEM_NAME/$MACHINE_NAME" >&2
     exit 1
     ;;
 esac
@@ -238,6 +245,10 @@ if [ -z "$JAVA_RUNTIME" ]; then
       JAVA_DOWNLOAD_URL="${FORTIFY_JAVA_RUNTIME_URL:-${FORTIFY_JAVA_RUNTIME_URL_DARWIN_ARM64:-}}"
       JAVA_EXPECTED_SHA="${FORTIFY_JAVA_RUNTIME_SHA256_DARWIN_ARM64:-}"
       ;;
+    darwin-x64)
+      JAVA_DOWNLOAD_URL="${FORTIFY_JAVA_RUNTIME_URL:-${FORTIFY_JAVA_RUNTIME_URL_DARWIN_X64:-}}"
+      JAVA_EXPECTED_SHA="${FORTIFY_JAVA_RUNTIME_SHA256_DARWIN_X64:-}"
+      ;;
     *)
       JAVA_DOWNLOAD_URL=""
       JAVA_EXPECTED_SHA=""
@@ -380,7 +391,20 @@ if [ -z "$RUNTIME" ]; then
 
     TEMP_ARCHIVE="${ARCHIVE_PATH}.download"
     DOWNLOAD_URL="${MIRROR_URL}/${FORTIFY_RUNTIME_VERSION}/${ARCHIVE_NAME}"
-    EXPECTED_SHA="$FORTIFY_RUNTIME_SHA256_DARWIN_ARM64"
+    EXPECTED_SHA=""
+
+    case "$TARGET" in
+      darwin-arm64)
+        EXPECTED_SHA="$FORTIFY_RUNTIME_SHA256_DARWIN_ARM64"
+        ;;
+      darwin-x64)
+        EXPECTED_SHA="$FORTIFY_RUNTIME_SHA256_DARWIN_X64"
+        ;;
+      *)
+        echo "unsupported platform: $SYSTEM_NAME/$MACHINE_NAME" >&2
+        exit 1
+        ;;
+    esac
 
     "$CURL_BIN" -fsSL "$DOWNLOAD_URL" -o "$TEMP_ARCHIVE"
     ACTUAL_SHA="$("$SHASUM_BIN" -a 256 "$TEMP_ARCHIVE" 2>/dev/null || true)"

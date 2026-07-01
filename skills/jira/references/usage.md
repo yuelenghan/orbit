@@ -4,7 +4,7 @@ Resolve `BIN` to the packaged launcher path for this session instead of calling 
 
 Runtime behavior:
 - The launcher first reuses a compatible system Node runtime when available (currently Node `>= 20`), and only downloads the required runtime into the local cache when the machine does not already have one.
-- Supported bootstrap targets: `darwin-arm64`, `linux-arm64`, `linux-x64`, `win32-x64`.
+- Supported bootstrap targets: `darwin-arm64`, `darwin-x64`, `linux-arm64`, `linux-x64`, `win32-x64`.
 - Use `JIRA_RUNTIME_BASE_URL` to override the default runtime mirror when a different mirror source is required.
 
 Execution policy:

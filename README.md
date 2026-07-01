@@ -92,6 +92,12 @@ OpenClaw loads skills as `SKILL.md` folders under its workspace, so copy the ski
 mkdir -p ~/.openclaw/workspace/skills && cp -R skills/* ~/.openclaw/workspace/skills/
 ```
 
+```powershell
+# PowerShell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.openclaw\workspace\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\* "$env:USERPROFILE\.openclaw\workspace\skills\"
+```
+
 Orbit's `SKILL.md` skills are already OpenClaw-compatible. Skills that need env vars or binaries can later declare them via the `metadata.openclaw` frontmatter block per the OpenClaw skill-format reference.
 
 ### Install all skills / 安装全部 skill
@@ -115,6 +121,24 @@ mkdir -p ~/.claude/skills && cp -R skills/* ~/.claude/skills/
 mkdir -p ~/.codex/skills && cp -R skills/* ~/.codex/skills/
 ```
 
+```powershell
+# PowerShell
+git clone https://github.com/yuelenghan/orbit.git
+Set-Location orbit
+
+# Claude Code (project-scoped / 项目级)
+New-Item -ItemType Directory -Force ".claude\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\* ".claude\skills\"
+
+# Or user-scoped / 或用户级
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\* "$env:USERPROFILE\.claude\skills\"
+
+# Codex
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\* "$env:USERPROFILE\.codex\skills\"
+```
+
 ### Install selected skills / 安装部分 skill
 
 If you only need part of Orbit, copy only the specific skill directories you want from `skills/`.
@@ -124,6 +148,12 @@ If you only need part of Orbit, copy only the specific skill directories you wan
 ```bash
 mkdir -p ~/.claude/skills
 cp -R skills/change-implementation skills/repo-understanding ~/.claude/skills/
+```
+
+```powershell
+# PowerShell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\change-implementation, .\skills\repo-understanding "$env:USERPROFILE\.claude\skills\"
 ```
 
 Each skill directory includes its own `SKILL.md`. Some skills also include additional runtime notes, license files, or attribution notices where needed.

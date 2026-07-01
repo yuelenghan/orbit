@@ -1,5 +1,7 @@
 # Common Fortify Workflows
 
+Use `bash "<skill-root>/bin/fortify" ...` on macOS/Linux and `<skill-root>\bin\fortify.cmd ...` on Windows. The examples below show the macOS/Linux command form; keep the arguments unchanged when using the Windows launcher.
+
 ## Read stored config metadata
 
 ```bash

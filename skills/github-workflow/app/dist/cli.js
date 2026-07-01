@@ -14,7 +14,7 @@ class CliError extends Error {
 
 const SKILL_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const DEFAULT_CONFIG_PATH = join(homedir(), '.config', 'github-workflow-cli', 'config.json');
-const SUPPORTED_RUNTIME_TARGETS = ['darwin-arm64', 'linux-arm64', 'linux-x64', 'win32-x64'];
+const SUPPORTED_RUNTIME_TARGETS = ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64', 'win32-x64'];
 const HELP_TOKENS = new Set(['--help', '-h']);
 
 const HELP_OUTPUT = [
